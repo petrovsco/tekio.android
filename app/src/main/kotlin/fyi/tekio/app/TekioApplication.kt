@@ -8,12 +8,12 @@ import fyi.tekio.api.Tekio
 class TekioApplication : Application() {
     val tekio: Tekio by lazy { Tekio(BuildConfig.API_URL, SealedKeyStore(this), deviceName()) }
 
-    /** The log form's draft, in the app's own private storage. */
-    val drafts: DraftStore by lazy {
-        object : DraftStore {
-            private val kept = getSharedPreferences("log-form", MODE_PRIVATE)
-            override fun read(): String? = kept.getString("draft", null)
-            override fun write(draft: String?) = kept.edit().putString("draft", draft).apply()
+    /** The log form's draft and what is folded, in the app's own private storage. */
+    val store: DeviceStore by lazy {
+        object : DeviceStore {
+            private val kept = getSharedPreferences("kept", MODE_PRIVATE)
+            override fun read(name: String): String? = kept.getString(name, null)
+            override fun write(name: String, value: String?) = kept.edit().putString(name, value).apply()
         }
     }
 

@@ -1,10 +1,13 @@
 package fyi.tekio.app
 
 import android.app.Application
+import fyi.tekio.api.Days
 import fyi.tekio.api.Entry
 import fyi.tekio.api.FinishLift
+import fyi.tekio.api.LiftPlan
 import fyi.tekio.api.Logged
 import fyi.tekio.api.Person
+import fyi.tekio.api.Plan
 import fyi.tekio.api.Refused
 import fyi.tekio.api.Wire
 import fyi.tekio.api.words
@@ -17,12 +20,15 @@ import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
+import fyi.tekio.client.models.PlannedSession
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeekView
 import fyi.tekio.client.models.WeightsView
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -54,12 +60,25 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
     override fun oneRepMax(sets: List<LiftSet>): OneRepMax? =
         view("one-rep-max", MapSerializer(String.serializer(), OneRepMax.serializer()))[sets.joinToString { it.words() }]
     override fun finish(lifts: List<FinishLift>, date: String): FinishView = view("finish", FinishView.serializer())
-    override fun rows(): StartRows = view("start", StartRows.serializer())
+
+    /** The sample's plans stand around the day it is looked at, so there is a today to log. */
+    override fun rows(): StartRows = view("start", StartRows.serializer()).run {
+        val late = ChronoUnit.DAYS.between(Days.parse(DAY), Days.parse(Days.today()))
+        copy(plans = plans.map { it.copy(date = Days.plus(it.date, late)) }, sessionPlans = sessionPlans.map { it.copy(date = Days.plus(it.date, late)) })
+    }
+    override fun week(start: String, date: String): WeekView = view("week", WeekView.serializer())
 
     private fun nothing(): Nothing = throw Refused("This is sample data: nothing is saved.")
     override fun add(entry: Entry): String = nothing()
     override fun edit(id: String, entry: Entry) = nothing()
     override fun remove(logged: Logged<*>) = nothing()
+    override fun addPlan(plan: LiftPlan, superset: String?) = nothing()
+    override fun editPlan(id: String, plan: LiftPlan, superset: String?, alone: Boolean) = nothing()
+    override fun editPlan(id: String, session: PlannedSession) = nothing()
+    override fun groupPlans(ids: List<String>, superset: String) = nothing()
+    override fun movePlans(ids: List<String>, date: String) = nothing()
+    override fun removePlan(plan: Plan) = nothing()
+    override fun forgetMissed(day: String) = nothing()
     override fun planLogged(plan: String, entry: String) = nothing()
     override fun morningHrv(ms: Double, date: String) = nothing()
     override fun checkIn(answers: CheckInAnswers, date: String) = nothing()
@@ -67,4 +86,9 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
     override fun lastSync(): SyncRun = run
     override fun askSync(): SyncRun = run
     override fun syncRun(id: Int): SyncRun = run
+
+    private companion object {
+        /** The day the fixtures' rows were written for. */
+        const val DAY = "2026-12-28"
+    }
 }

@@ -13,7 +13,7 @@ import fyi.tekio.app.ui.App
 
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels {
-        viewModelFactory { initializer { (application as TekioApplication).run { AppModel(tekio, samplePerson(this), drafts) } } }
+        viewModelFactory { initializer { (application as TekioApplication).run { AppModel(tekio, samplePerson(this), store) } } }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

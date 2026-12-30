@@ -16,14 +16,14 @@ private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Au
 
 /** Day first, the month as a word, the year only when it is another one:
  *  "8 Oct", "Wed 8 Oct", "3 Mar 2025". A chart's axis leaves the year out. */
-fun dayInWords(day: LocalDate, today: LocalDate = LocalDate.now(), weekday: Boolean = false, year: Boolean = true): String =
+fun dayInWords(day: LocalDate, today: LocalDate = Days.clock().toLocalDate(), weekday: Boolean = false, year: Boolean = true): String =
     (if (weekday) "${WEEKDAYS[day.dayOfWeek.value - 1]} " else "") +
         "${day.dayOfMonth} ${MONTHS[day.monthValue - 1]}" +
         if (!year || day.year == today.year) "" else " ${day.year}"
 
 /** A day among others: "Today", "Yesterday", "Tomorrow", else as
  *  [dayInWords] prints it. Inside a sentence the word is in lower case. */
-fun dayAmongOthers(day: String, weekday: Boolean = false, midSentence: Boolean = false, today: LocalDate = LocalDate.now()): String {
+fun dayAmongOthers(day: String, weekday: Boolean = false, midSentence: Boolean = false, today: LocalDate = Days.clock().toLocalDate()): String {
     val on = Days.parse(day)
     val word = when (ChronoUnit.DAYS.between(today, on)) {
         0L -> "Today"

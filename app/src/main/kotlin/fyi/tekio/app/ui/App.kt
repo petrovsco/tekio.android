@@ -88,6 +88,8 @@ private fun Shell(model: AppModel) {
                 is Sheet.Muscle -> MuscleSheet(model, sheet)
                 is Sheet.Quality -> QualitySheet(model, sheet)
                 is Sheet.Fold -> FoldSheet(model, sheet.kind)
+                Sheet.Week -> WeekSheet(model, listOf("Lift" to { Sheet.Lift(day = it) }))
+                is Sheet.Lift -> PlanSheet(model, sheet)
             }
         }
     }

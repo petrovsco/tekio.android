@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -75,6 +76,13 @@ const val XS = 16.0 / 12.0
 
 /** A border as CSS draws it: around the padding, not over it. */
 fun Modifier.framed(ink: Color, shape: Shape, width: Dp = 1.dp): Modifier = border(width, ink, shape).padding(width)
+
+/** Lets a box reach past its parent's padding on both sides. */
+fun Modifier.outset(by: Dp): Modifier = layout { it, limits ->
+    val more = by.roundToPx() * 2
+    val box = it.measure(limits.copy(minWidth = limits.minWidth + more, maxWidth = limits.maxWidth + more))
+    layout(box.width - more, box.height) { box.place(-more / 2, 0) }
+}
 
 /** Text that wraps like the web's `text-pretty`: no lone last word. */
 val pretty = TextStyle(lineBreak = LineBreak.Paragraph)

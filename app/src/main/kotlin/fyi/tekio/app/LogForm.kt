@@ -24,10 +24,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** Where the log form's draft is kept on the device. */
-interface DraftStore {
-    fun read(): String?
-    fun write(draft: String?)
+/** What this phone keeps for itself between openings, by name. */
+interface DeviceStore {
+    fun read(name: String): String?
+    fun write(name: String, value: String?)
 }
 
 /**
@@ -35,7 +35,7 @@ interface DraftStore {
  * and its write follows: one write at a time, in the order they were tapped, so
  * the first set of a lift makes its entry and the next ones change it.
  */
-class LogForm(private val model: AppModel, private val scope: CoroutineScope, private val store: DraftStore?) {
+class LogForm(private val model: AppModel, private val scope: CoroutineScope, private val store: DeviceStore?) {
     var draft by mutableStateOf(LogDraft(Days.today()))
         private set
     private var owner: String? = null
@@ -66,7 +66,7 @@ class LogForm(private val model: AppModel, private val scope: CoroutineScope, pr
 
     private fun change(to: (LogDraft) -> LogDraft) {
         draft = to(draft)
-        owner?.let { store?.write(draft.kept(it)) }
+        owner?.let { store?.write(DRAFT, draft.kept(it)) }
     }
     private fun lift(to: (DraftLift) -> DraftLift) = change { d -> d.change(d.lift.id, to) }
 
@@ -76,13 +76,13 @@ class LogForm(private val model: AppModel, private val scope: CoroutineScope, pr
     fun open(to: String?) {
         reset()
         owner = to
-        draft = LogDraft.read(store?.read(), to)
+        draft = LogDraft.read(store?.read(DRAFT), to)
     }
 
     /** Nobody is signed in. What was typed waits on the device for the same
      *  person, unless they signed out themselves. */
     fun close(forget: Boolean) {
-        if (forget) store?.write(null)
+        if (forget) store?.write(DRAFT, null)
         reset()
     }
 
@@ -149,6 +149,26 @@ class LogForm(private val model: AppModel, private val scope: CoroutineScope, pr
     fun fill(with: LiftFill) = lift { it.fill(with.sets, with.from) }
 
     // ── From the plan ─────────────────────────────────────────────────────
+
+    /** The plan a lift was filled from, until something else becomes of it. */
+    fun planOf(l: DraftLift): PlannedExercise? =
+        model.rows?.plans?.find { it.id == l.planId && (it.loggedAs == null || it.loggedAs == l.entryId) }
+    fun fill(with: PlannedExercise) = lift { it.fill(with.targets, null) }
+
+    /** The lift leaves the form and its plan waits on the Planned card again.
+     *  Sets already ticked come out of the log with it. */
+    fun backToPlan() {
+        val id = draft.lift.id
+        scope.launch {
+            turn.withLock {
+                val l = draft.lifts.find { it.id == id } ?: return@withLock
+                val entry = l.entryId
+                if (entry == null) model.say(BACK)
+                else if (!model.send(BACK) { it.remove(Logged(entry, Entry.Lift(draft.date, l.name.trim(), emptyList()))) }) return@withLock
+                change { it.drop(id) }
+            }
+        }
+    }
 
     /** One plan joins the form on its own, whatever superset it was planned in;
      *  one already there is shown as typed. An untouched form is replaced. */
@@ -327,6 +347,8 @@ class LogForm(private val model: AppModel, private val scope: CoroutineScope, pr
     fun answer(rest: Rest) = finish(asked?.only, rest)
 
     private companion object {
+        const val DRAFT = "draft"
+        const val BACK = "Back on the plan"
         const val LIST_ON_ITS_WAY = "The exercise list is still on its way. Try again in a moment."
     }
 }

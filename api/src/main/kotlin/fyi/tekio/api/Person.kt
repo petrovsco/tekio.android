@@ -10,10 +10,12 @@ import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
+import fyi.tekio.client.models.PlannedSession
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeekView
 import fyi.tekio.client.models.WeightsView
 
 /** A lift as the form holds it when it is finished; its sets stand in for its entry's. */
@@ -68,6 +70,30 @@ interface Person {
 
     /** Deletes the entry under `id`, which says what kind it is. */
     fun remove(logged: Logged<*>)
+
+    /** What a week's planned lifts would leave short, over the days still to come. */
+    fun week(start: String, date: String = Days.today()): WeekView
+
+    /** Plans a lift, in `superset` when it has one. */
+    fun addPlan(plan: LiftPlan, superset: String? = null)
+
+    /** Writes a planned lift again. It stays in its superset unless it is put in
+     *  another one, or `alone`. */
+    fun editPlan(id: String, plan: LiftPlan, superset: String? = null, alone: Boolean = false)
+
+    /** Writes a planned session again. */
+    fun editPlan(id: String, session: PlannedSession)
+
+    /** Puts planned lifts into one superset. */
+    fun groupPlans(ids: List<String>, superset: String)
+
+    /** Puts planned lifts on another day. */
+    fun movePlans(ids: List<String>, date: String)
+
+    fun removePlan(plan: Plan)
+
+    /** Deletes the plans of every kind from before `day` that were never logged. */
+    fun forgetMissed(day: String)
 
     /** Ticks a planned lift: it became this entry. */
     fun planLogged(plan: String, entry: String)

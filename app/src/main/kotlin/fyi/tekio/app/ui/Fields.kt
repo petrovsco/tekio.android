@@ -16,6 +16,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberDatePickerState
@@ -54,10 +55,12 @@ private fun Picked(label: String, value: String, onClick: () -> Unit, glyph: Gly
     }
 }
 
-/** The day something happened on, picked from a calendar; null is any day. */
+/** The day something happened on, picked from a calendar; null is any day.
+ *
+ *  @param from the first day there is to pick. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, from: String? = null) {
     var open by remember { mutableStateOf(false) }
     Column(modifier) {
         FieldLabel(label)
@@ -72,7 +75,10 @@ fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier:
         ),
     ) {
         // The calendar counts in UTC days, so the day goes in and out as one.
-        val state = rememberDatePickerState(LocalDate.parse(value ?: Days.today()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val first = from?.let(::utc) ?: Long.MIN_VALUE
+        val state = rememberDatePickerState(utc(value ?: Days.today()), selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= first
+        })
         DatePickerDialog(
             onDismissRequest = { open = false },
             confirmButton = {
@@ -86,6 +92,8 @@ fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier:
         ) { DatePicker(state, showModeToggle = false) }
     }
 }
+
+private fun utc(day: String): Long = LocalDate.parse(day).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
 
 /** One of a short list, in a menu. */
 @Composable

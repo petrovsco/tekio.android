@@ -26,6 +26,7 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -167,12 +168,12 @@ fun CardTitle(text: String, modifier: Modifier = Modifier, beside: (@Composable 
 /** A white card with the 1 px edge and 3 px radius (§2). The edge is under what
  *  the card holds, so a list that opens past the card is not crossed by it. */
 @Composable
-fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun Card(modifier: Modifier = Modifier, ground: Color = Ink.card, edge: Color = Ink.edge, content: @Composable () -> Unit) {
     Column(
         modifier
             .fillMaxWidth()
-            .background(Ink.edge, RoundedCornerShape(3.dp)).padding(1.dp)
-            .background(Ink.card, RoundedCornerShape(2.dp)),
+            .background(edge, RoundedCornerShape(3.dp)).padding(1.dp)
+            .background(ground, RoundedCornerShape(2.dp)),
     ) { content() }
 }
 

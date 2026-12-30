@@ -78,13 +78,16 @@ fun SetsGrid(lift: String, sets: List<SetText>, timed: Boolean, onChange: (List<
     }
 }
 
-/** The log form's sets (RFC 0106): each goes into the log when it is ticked,
- *  and an unticked one can be dragged to another place by its number (RFC 0112).
- *  A ticked one is in the log and stays where it is; the others move around it. */
+/** A lift's sets, each of which can be dragged to another place by its number
+ *  (RFC 0112). A ticked one is in the log and stays where it is; the others move
+ *  around it.
+ *
+ *  @param onTick puts a set into the log or takes it out (RFC 0106); without it
+ *    the sets are only typed. */
 @Composable
-fun TickedSets(
+fun MovableSets(
     lift: String, sets: List<DraftSet>, timed: Boolean,
-    onType: (Int, SetText) -> Unit, onTick: (Int) -> Unit, onRemove: (Int) -> Unit, onMore: () -> Unit, onMove: (Int, Int) -> Unit,
+    onType: (Int, SetText) -> Unit, onRemove: (Int) -> Unit, onMore: () -> Unit, onMove: (Int, Int) -> Unit, onTick: ((Int) -> Unit)? = null,
 ) {
     val movable = sets.size > 1
     val first = if (movable) 36 else 28
@@ -95,7 +98,7 @@ fun TickedSets(
     val from = sets.indexOfFirst { it.id == held }
     val to = if (from < 0) -1 else (from + (carried / rowHeight).roundToInt()).coerceIn(sets.indices)
     Column(Modifier.fillMaxWidth()) {
-        Heads(timed, first, done = true)
+        Heads(timed, first, done = onTick != null)
         for ((i, s) in sets.withIndex()) key(s.id) {
             // The rows between where it was and where it is step aside. Let go,
             // they are already in their new places, so nothing slides back.
@@ -120,7 +123,7 @@ fun TickedSets(
                     })
                 } else Number(i, Modifier.width(first.dp))
                 Numbers(lift, i, s.text, timed, readOnly = s.ticked) { onType(i, it) }
-                Done(i, s, s.text.filled(timed)) { onTick(i) }
+                if (onTick != null) Done(i, s, s.text.filled(timed)) { onTick(i) }
                 Box(Modifier.width(28.dp)) {
                     if (movable && !s.ticked) SmallGlyph(Glyph.Trash, "Remove set ${i + 1}") { onRemove(i) }
                 }
@@ -164,10 +167,7 @@ private fun Foot(sets: List<SetText>, timed: Boolean, onMore: () -> Unit) {
     sets.problem(timed)?.let {
         Text(it, style = type(11, Ink.accent, FontWeight.SemiBold), modifier = Modifier.padding(bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite })
     }
-    Text(
-        "+ Add set", style = type(11, weight = FontWeight.SemiBold).copy(textDecoration = TextDecoration.Underline),
-        modifier = Modifier.padding(top = 4.dp).clickable(role = Role.Button, onClick = onMore),
-    )
+    Underlined("+ Add set", Modifier.padding(top = 4.dp), onMore)
 }
 
 /** Puts a set into the log and takes it out again. Never disabled: a tap on a

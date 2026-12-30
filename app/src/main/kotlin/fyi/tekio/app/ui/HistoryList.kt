@@ -66,10 +66,7 @@ fun <T> HistoryList(
                 SelectField(kindLabel, only.kind, listOf(null) + kinds, { it ?: "All ${kindLabel}s" }, { only = only.copy(kind = it) })
             }
             if (narrowed) {
-                Text(
-                    "Clear filters", style = type(11, weight = FontWeight.SemiBold).copy(textDecoration = TextDecoration.Underline),
-                    modifier = Modifier.clickable(role = Role.Button) { only = Narrowed() },
-                )
+                Underlined("Clear filters") { only = Narrowed() }
             }
         }
         if (narrowed) Text("Showing ${visible.size} of ${items.size}", style = type(11, Ink.label), modifier = Modifier.padding(bottom = 8.dp))
@@ -99,13 +96,19 @@ private fun More(text: String, glyph: Glyph, ink: androidx.compose.ui.graphics.C
 /** A history row's day, and what can be done to it. Deleting asks first. */
 @Composable
 fun RowActions(day: String, onEdit: () -> Unit, onDelete: () -> Unit, modifier: Modifier = Modifier) {
-    var asks by remember { mutableStateOf(false) }
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(day, style = type(11, Ink.label))
         SmallGlyph(Glyph.Edit, "Edit", onEdit)
-        if (!asks) SmallGlyph(Glyph.Trash, "Delete") { asks = true }
-        else YesNo({ asks = false; onDelete() }, { asks = false })
+        Delete("Delete", onDelete)
     }
+}
+
+/** A bin that asks first. */
+@Composable
+fun Delete(says: String, onDelete: () -> Unit) {
+    var asks by remember { mutableStateOf(false) }
+    if (!asks) SmallGlyph(Glyph.Trash, says) { asks = true }
+    else YesNo({ asks = false; onDelete() }, { asks = false })
 }
 
 @Composable

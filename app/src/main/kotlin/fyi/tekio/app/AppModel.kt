@@ -17,6 +17,8 @@ import fyi.tekio.api.SignInProblem
 import fyi.tekio.api.SignedOut
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
+import fyi.tekio.api.weekOf
+import fyi.tekio.api.withoutMissed
 import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
@@ -25,10 +27,12 @@ import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
+import fyi.tekio.client.models.PlannedExercise
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeekView
 import fyi.tekio.client.models.WeightsView
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -64,13 +68,14 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data object Weights : Ask<WeightsView>({ it.weights() })
     data class Lift(val exercise: String, val entry: String? = null) : Ask<LiftView>({ it.lift(exercise, entry) })
     data class Max(val sets: List<LiftSet>) : Ask<MaxAnswer>({ MaxAnswer(it.oneRepMax(sets)) })
+    data class Week(val start: String) : Ask<WeekView>({ it.week(start) })
     data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
 }
 
 /** A one-rep max, or that these sets support none. */
 data class MaxAnswer(val max: OneRepMax?)
 
-/** A sheet over Home: what a tap there reveals. */
+/** A sheet over a screen: what a tap there reveals. */
 sealed interface Sheet {
     data object Readiness : Sheet
     data class Muscle(val name: String) : Sheet
@@ -78,6 +83,12 @@ sealed interface Sheet {
 
     /** Body weight or blood, logged behind its tile. */
     data class Fold(val kind: FoldTile.Kind) : Sheet
+
+    /** The week of plans of every kind (RFC 0114). */
+    data object Week : Sheet
+
+    /** A planned lift, to write or rewrite; a new one may start on `day`. */
+    data class Lift(val was: PlannedExercise? = null, val day: String? = null) : Sheet
 }
 
 /** A view as last read; `failed` only when there is none to show, and `fresh`
@@ -95,7 +106,7 @@ data class SyncState(val last: String? = null, val syncing: Boolean = false, val
 class AppModel(
     private val tekio: Tekio,
     private val sample: Person? = null,
-    drafts: DraftStore? = null,
+    private val store: DeviceStore? = null,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     /** Whose rows are shown; null shows the sign-in screen. */
@@ -131,7 +142,16 @@ class AppModel(
     private val views = mutableStateMapOf<Ask<*>, Viewed<*>>()
 
     /** The Weights log form. */
-    val log = LogForm(this, viewModelScope, drafts).apply { if (tekio.signedIn) open(tekio.email) }
+    val log = LogForm(this, viewModelScope, store).apply { if (tekio.signedIn) open(tekio.email) }
+
+    /** The cards folded on this phone. */
+    var folded by mutableStateOf(store?.read(FOLDED).orEmpty().split(' ').filter { it.isNotEmpty() }.toSet())
+        private set
+
+    fun fold(card: String, on: Boolean) {
+        folded = if (on) folded + card else folded - card
+        store?.write(FOLDED, folded.joinToString(" "))
+    }
 
     fun go(to: Tab) {
         tab = to
@@ -277,9 +297,14 @@ class AppModel(
     fun readRows() {
         val from = person ?: return
         work("rows", { from.rows() }, failed = { rowsFailed = rows == null }) {
-            rows = it
+            val today = Days.today()
+            val kept = it.withoutMissed(today)
+            rows = kept
             rowsFailed = false
-            log.settle(it)
+            log.settle(kept)
+            // Last week's missed plans go for good. No answer costs nothing:
+            // they are left out above, and asked about again next time.
+            if (kept != it) work("missed", { from.forgetMissed(kept.weekOf(today)) }) {}
         }
     }
 
@@ -462,6 +487,7 @@ class AppModel(
     }
 
     private companion object {
+        const val FOLDED = "folded"
         const val CHECK_EVERY_MS = 5 * 60_000L
         const val POLL_MS = 4_000L
         const val GIVE_UP_MS = 3 * 60_000L

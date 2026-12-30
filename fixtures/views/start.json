@@ -1379,8 +1379,168 @@
  },
  "exerciseAliases": [],
  "readinessInputs": [],
- "plans": [],
- "sessionPlans": [],
+ "plans": [
+  {
+   "id": "p0",
+   "date": "2026-12-27",
+   "exercise": "Leg Extension",
+   "targets": [
+    {
+     "weight": 45,
+     "reps": 12
+    },
+    {
+     "weight": 45,
+     "reps": 12
+    },
+    {
+     "weight": 45,
+     "reps": 12
+    }
+   ],
+   "plannedBy": "user"
+  },
+  {
+   "id": "p1",
+   "date": "2026-12-28",
+   "exercise": "Lat Pulldown",
+   "targets": [
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    }
+   ],
+   "plannedBy": "agent",
+   "supersetId": "8d3c1f52-0b7e-4a51-9c3e-6a4f0d2b9c21"
+  },
+  {
+   "id": "p2",
+   "date": "2026-12-28",
+   "exercise": "Leg Curl",
+   "targets": [
+    {
+     "weight": 40,
+     "reps": 10
+    },
+    {
+     "weight": 40,
+     "reps": 10
+    },
+    {
+     "weight": 40,
+     "reps": 10
+    }
+   ],
+   "plannedBy": "agent",
+   "supersetId": "8d3c1f52-0b7e-4a51-9c3e-6a4f0d2b9c21"
+  },
+  {
+   "id": "p3",
+   "date": "2026-12-28",
+   "exercise": "Bench Press",
+   "targets": [
+    {
+     "weight": 62.5,
+     "reps": 8
+    },
+    {
+     "weight": 62.5,
+     "reps": 8
+    },
+    {
+     "weight": 62.5,
+     "reps": 8
+    },
+    {
+     "weight": 55,
+     "reps": 12
+    }
+   ],
+   "plannedBy": "user"
+  },
+  {
+   "id": "p4",
+   "date": "2026-12-30",
+   "exercise": "Back Squat",
+   "targets": [
+    {
+     "weight": 92.5,
+     "reps": 5
+    },
+    {
+     "weight": 92.5,
+     "reps": 5
+    },
+    {
+     "weight": 92.5,
+     "reps": 5
+    },
+    {
+     "weight": 92.5,
+     "reps": 5
+    },
+    {
+     "weight": 92.5,
+     "reps": 5
+    }
+   ],
+   "plannedBy": "user"
+  },
+  {
+   "id": "p5",
+   "date": "2026-12-30",
+   "exercise": "Plank",
+   "targets": [
+    {
+     "weight": 0,
+     "reps": 1,
+     "seconds": 60
+    },
+    {
+     "weight": 0,
+     "reps": 1,
+     "seconds": 60
+    }
+   ],
+   "plannedBy": "user"
+  }
+ ],
+ "sessionPlans": [
+  {
+   "id": "q1",
+   "date": "2026-12-28",
+   "kind": "cardio",
+   "name": "Running",
+   "duration": 30,
+   "format": "steady",
+   "plannedBy": "user"
+  },
+  {
+   "id": "q2",
+   "date": "2026-12-29",
+   "kind": "mobility",
+   "name": "",
+   "stretches": [
+    {
+     "name": "Couch Stretch",
+     "duration": 2
+    },
+    {
+     "name": "Pigeon",
+     "duration": 2
+    }
+   ],
+   "plannedBy": "agent"
+  }
+ ],
  "profile": {
   "weekStartDay": "monday",
   "hrMaxStored": null,

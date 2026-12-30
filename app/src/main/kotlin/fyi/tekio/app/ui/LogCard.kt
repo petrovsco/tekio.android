@@ -34,6 +34,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
@@ -45,8 +46,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import fyi.tekio.api.DraftLift
@@ -64,6 +67,7 @@ import fyi.tekio.app.LogForm
 import fyi.tekio.client.models.FinishViewChange
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
+import fyi.tekio.client.models.PlannedExercise
 import kotlinx.coroutines.flow.first
 
 private val corner = RoundedCornerShape(3.dp)
@@ -87,6 +91,8 @@ fun LogCard(model: AppModel, onShow: (String) -> Unit, toTop: () -> Unit, modifi
             CardTitle("Log Exercise")
             // The switcher shows once a lift is on the form, so another one can join it.
             if (draft.lifts.size > 1 || lift.touched) Switcher(form, onShow, toTop)
+            val plan = form.planOf(lift)
+            plan?.let { FromPlan(it, lift, form) }
             Column(Modifier.zIndex(1f).padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(Modifier.zIndex(1f)) {
                     FieldLabel("Exercise")
@@ -102,17 +108,45 @@ fun LogCard(model: AppModel, onShow: (String) -> Unit, toTop: () -> Unit, modifi
                         MovementQuestion(names.movements, lift.pattern, form::movement, timed, form::hold)
                     }
                 }
-                past?.let { Past(it, lift, form) }
+                past?.let { Past(it, lift, plan, form) }
                 DateField("Date", draft.date, form::date, enabled = draft.lifts.none { it.saved })
             }
             Box(Modifier.padding(bottom = 12.dp)) {
                 key(lift.id) {
-                    TickedSets(lift.name.ifBlank { "New exercise" }, lift.sets, timed, form::type, form::tick, form::less, form::more, form::move)
+                    MovableSets(lift.name.ifBlank { "New exercise" }, lift.sets, timed, form::type, form::less, form::more, form::move, form::tick)
                 }
             }
             Best(model, lift, timed, past)
             Finish(form)
         }
+    }
+}
+
+/** The plan the form was filled from (RFC 0098), and the way back to it. Sets
+ *  already in the log would come out with it, so that is asked first. */
+@Composable
+private fun FromPlan(plan: PlannedExercise, lift: DraftLift, form: LogForm) {
+    var asks by remember(lift.id) { mutableStateOf(false) }
+    Row(
+        Modifier.padding(bottom = 10.dp).fillMaxWidth().background(Ink.plannedTint, corner).dashed(Ink.planned).padding(horizontal = 11.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val words = type(11, Ink.secondary, line = 1.375)
+        // One line always: a long name is cut short, never the way back.
+        Text(
+            buildAnnotatedString {
+                append("From today's plan: ")
+                withStyle(SpanStyle(Ink.primary, fontWeight = FontWeight.Bold)) { append(plan.exercise) }
+            },
+            style = words, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+        )
+        if (asks) {
+            Text("Take ${lift.ticked} logged set${if (lift.ticked == 1) "" else "s"} out?", style = words)
+            YesNo({ asks = false; form.backToPlan() }, { asks = false })
+        } else Text(
+            "Back to plan", style = words.copy(color = Ink.label),
+            modifier = Modifier.clickable(role = Role.Button) { if (lift.ticked > 0) asks = true else form.backToPlan() },
+        )
     }
 }
 
@@ -195,23 +229,24 @@ private fun Switcher(form: LogForm, onShow: (String) -> Unit, toTop: () -> Unit)
                 modifier = Modifier.background(Ink.card, corner).clickable(role = Role.Button) {
                     form.addLift()
                     toTop()
-                }.dashed().padding(horizontal = 9.dp, vertical = 4.dp),
+                }.dashed(Ink.label).padding(horizontal = 9.dp, vertical = 4.dp),
             )
         }
     }
 }
 
-private fun Modifier.dashed() = drawBehind {
+/** A dashed edge: a slot, or something that has not happened. */
+fun Modifier.dashed(ink: Color, corner: Dp = 3.dp) = drawBehind {
     val line = 1.dp.toPx()
     drawRoundRect(
-        Ink.label, Offset(line / 2, line / 2), Size(size.width - line, size.height - line), CornerRadius(2.5.dp.toPx()),
+        ink, Offset(line / 2, line / 2), Size(size.width - line, size.height - line), CornerRadius(corner.toPx() - line / 2),
         Stroke(line, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * line, 3 * line))),
     )
 }
 
 /** A typed name, and under it the lifts it could still become. */
 @Composable
-private fun NameField(value: String, names: LiftNames?, onChange: (String) -> Unit, onPick: (String) -> Unit) {
+fun NameField(value: String, names: LiftNames?, onChange: (String) -> Unit, onPick: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     val found = remember(value, names) { names?.suggest(value).orEmpty() }
@@ -257,12 +292,14 @@ private fun BoxScope.Under(content: @Composable () -> Unit) = Box(
 /** The sessions the sets can be filled from (RFC 0117), and the one quoted. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Past(past: Past, lift: DraftLift, form: LogForm) {
+private fun Past(past: Past, lift: DraftLift, plan: PlannedExercise?, form: LogForm) {
     val fills = past.view?.fills.orEmpty()
     // Only until the first set is in the log, and only with a choice to make.
-    if (!lift.saved && fills.distinctBy { it.id }.size > 1) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val choice = if (plan != null) fills.isNotEmpty() else fills.distinctBy { it.id }.size > 1
+    if (!lift.saved && choice) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("FILL SETS FROM", style = Type.label(9, 0.14))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            plan?.let { Pick("Plan", lift.from == null, { form.fill(it) }) }
             for (f in fills) Pick(f.label, lift.from == f.from, { form.fill(f) })
         }
     }
@@ -312,11 +349,7 @@ private fun Best(model: AppModel, lift: DraftLift, timed: Boolean, past: Past?) 
         if (!offered) return@Column
         val note = type(10, Ink.label, line = 1.375)
         when (asked) {
-            null -> Text(
-                "Estimate 1RM", style = type(11, weight = FontWeight.SemiBold),
-                modifier = Modifier.background(Ink.card, corner).clickable(role = Role.Button) { asked = Max.Asking }
-                    .framed(Ink.edge, corner).padding(horizontal = 10.dp, vertical = 3.dp),
-            )
+            null -> ActChip("Estimate 1RM") { asked = Max.Asking }
             Max.Asking -> WasItToFailure { YesNo({ asked = Max.ToFailure }, { asked = Max.Submax }) }
             Max.Submax -> about?.let { Text(it.notToFailure, style = note) }
             Max.ToFailure -> OneRepMax(model, typed)
@@ -423,6 +456,7 @@ fun LogQuestions(model: AppModel) {
 private fun dropped(l: DraftLift, form: LogForm): String {
     val timed = form.timed(l)
     val left = l.sets.count { !it.ticked && it.text.filled(timed) }
+    if (l.ticked == 0 && form.planOf(l) != null) return "It goes back to your Planned card. Nothing in your log changes."
     if (l.ticked == 0) return "It comes off the form, with what you typed for it. Nothing in your log changes."
     val stays = if (l.ticked == 1) "Its logged set stays" else "Its ${l.ticked} logged sets stay"
     val lost = when (left) {

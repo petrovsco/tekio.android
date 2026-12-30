@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,11 +34,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import fyi.tekio.api.Entry
 import fyi.tekio.api.Logged
+import fyi.tekio.api.PlanKind
 import fyi.tekio.api.logged
 import fyi.tekio.api.plain
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.Ask
+import fyi.tekio.app.Sheet
 import fyi.tekio.client.models.LiftRun
+import fyi.tekio.client.models.PlannedExercise
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -54,8 +58,27 @@ fun WeightsScreen(model: AppModel) {
         Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        // What goes to the form leaves the card above it, so the form's place is
+        // read once both are drawn again.
+        val toForm = {
+            scope.launch {
+                repeat(2) { withFrameNanos { } }
+                scroll.animateScrollTo(form)
+            }
+        }
+        val show = { plan: PlannedExercise ->
+            charted = plan.exercise
+            toForm()
+        }
+        PlannedCard(
+            model, setOf(PlanKind.Lifts), model.log.draft.lifts.mapNotNull { it.planId }.toSet(),
+            onLog = { p -> p.lift?.let { model.log.log(it); show(it) } },
+            onLogGroup = { ps -> ps.first().lift?.let { model.log.logTogether(it); show(it) } },
+            onEdit = { model.open(Sheet.Lift(it.lift)) },
+            onAdd = { model.open(Sheet.Lift(day = it)) },
+        )
         LogCard(
-            model, onShow = { charted = it }, toTop = { scope.launch { scroll.animateScrollTo(form) } },
+            model, onShow = { charted = it }, toTop = { toForm() },
             Modifier.zIndex(1f).onPlaced { form = it.positionInParent().y.roundToInt() },
         )
         val exercises = view?.exercises.orEmpty()

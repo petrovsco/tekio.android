@@ -125,6 +125,21 @@ fun Chip(text: String, onClick: () -> Unit, solid: Boolean = false, enabled: Boo
     )
 }
 
+/** A small action beside what it acts on, one that fills something in or opens it. */
+@Composable
+fun ActChip(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) = Text(
+    text, style = type(11, weight = FontWeight.SemiBold),
+    modifier = modifier.background(Ink.card, corner).clickable(role = Role.Button, onClick = onClick)
+        .framed(Ink.edge, corner).padding(horizontal = 10.dp, vertical = 3.dp),
+)
+
+/** An action in words, underlined: the way to one more of something. */
+@Composable
+fun Underlined(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) = Text(
+    text, style = type(11, weight = FontWeight.SemiBold).copy(textDecoration = TextDecoration.Underline),
+    modifier = modifier.clickable(role = Role.Button, onClick = onClick),
+)
+
 /** The one commit of a sheet, across its foot. */
 @Composable
 fun FootButton(

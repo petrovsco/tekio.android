@@ -8,6 +8,9 @@ import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
 import fyi.tekio.client.models.ApiDonationsPostRequest
 import fyi.tekio.client.models.ApiPlansLiftsIdLoggedPutRequest
+import fyi.tekio.client.models.ApiPlansLiftsPatchRequest
+import fyi.tekio.client.models.ApiPlansLiftsPostRequest
+import fyi.tekio.client.models.ApiPlansSessionsPostRequest
 import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
 import fyi.tekio.client.models.ApiSaunaPostRequest
 import fyi.tekio.client.models.ApiSleepPostRequest
@@ -24,17 +27,25 @@ import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
+import fyi.tekio.client.models.PlannedSession
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeekView
 import fyi.tekio.client.models.WeightsView
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.serialization.builtins.nullable
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonObject
 import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
  * The app's one door to the API (RFC 0096). Every read the app draws comes
@@ -174,6 +185,29 @@ class Tekio(
         }
     }
 
+    override fun week(start: String, date: String): WeekView = authed { api.getWeekView(date, start) }
+
+    override fun addPlan(plan: LiftPlan, superset: String?) {
+        authed { api.apiPlansLiftsPost(plan.sent(superset)) }
+    }
+
+    override fun editPlan(id: String, plan: LiftPlan, superset: String?, alone: Boolean): Unit = authed {
+        // Leaving a superset is said with a null, which the generated client
+        // leaves out, so this one body is written by hand.
+        if (alone) {
+            val body = Wire.json.encodeToJsonElement(plan.sent(null)).jsonObject + ("supersetId" to JsonNull)
+            byHand("/api/plans/lifts/$id") { put(JsonObject(body).toString().toRequestBody("application/json".toMediaType())) }
+        } else api.apiPlansLiftsIdPut(id, plan.sent(superset))
+    }
+
+    override fun editPlan(id: String, session: PlannedSession): Unit = authed { api.apiPlansSessionsIdPut(id, session.sent()) }
+    override fun groupPlans(ids: List<String>, superset: String) =
+        authed { api.apiPlansLiftsPatch(ApiPlansLiftsPatchRequest(ids, supersetId = UUID.fromString(superset))) }
+    override fun movePlans(ids: List<String>, date: String) = authed { api.apiPlansLiftsPatch(ApiPlansLiftsPatchRequest(ids, date = date)) }
+    override fun removePlan(plan: Plan) =
+        authed { if (plan.kind == PlanKind.Lifts) api.apiPlansLiftsIdDelete(plan.id) else api.apiPlansSessionsIdDelete(plan.id) }
+    override fun forgetMissed(day: String) = authed { api.apiPlansMissedDelete(day) }
+
     override fun planLogged(plan: String, entry: String) = authed { api.apiPlansLiftsIdLoggedPut(plan, ApiPlansLiftsIdLoggedPutRequest(entry)) }
 
     override fun morningHrv(ms: Double, date: String) {
@@ -186,12 +220,15 @@ class Tekio(
 
     // Asked by hand: the answer may be `null`, which the generated client cannot
     // say of a whole answer.
-    override fun lastSync(): SyncRun? = authed {
-        val request = Request.Builder().url("$base/api/sync/garmin").header("Accept", "application/json").build()
-        http.newCall(request).execute().use {
+    override fun lastSync(): SyncRun? = authed { Wire.json.decodeFromString(SyncRun.serializer().nullable, byHand("/api/sync/garmin")) }
+
+    /** A call the generated client cannot make; answers its body. */
+    private fun byHand(path: String, how: Request.Builder.() -> Unit = {}): String {
+        val request = Request.Builder().url(base + path).header("Accept", "application/json").apply(how).build()
+        return http.newCall(request).execute().use {
             val body = it.body.string()
-            if (!it.isSuccessful) throw said(body, it.code, IllegalStateException("/api/sync/garmin answered ${it.code}"))
-            Wire.json.decodeFromString(SyncRun.serializer().nullable, body)
+            if (!it.isSuccessful) throw said(body, it.code, IllegalStateException("$path answered ${it.code}"))
+            body
         }
     }
 
@@ -221,6 +258,11 @@ class Tekio(
 private fun Entry.Lift.sent() = ApiWeightsPostRequest(
     date, exercise, sets, supersetId?.let(UUID::fromString),
     pattern?.let { p -> ApiWeightsPostRequest.Pattern.entries.first { it.value == p.value } },
+)
+private fun LiftPlan.sent(superset: String?) = ApiPlansLiftsPostRequest(date, exercise, targets, superset?.let(UUID::fromString))
+private fun PlannedSession.sent() = ApiPlansSessionsPostRequest(
+    date, ApiPlansSessionsPostRequest.Kind.entries.first { it.value == kind.value }, name, duration, distance,
+    format?.let { f -> ApiPlansSessionsPostRequest.Format.entries.first { it.value == f.value } }, boutSeconds, stretches, notes,
 )
 private fun Entry.Bout.sent() = ApiSaunaPostRequest(date, minutes, tempC, notes)
 private fun Entry.Sleep.sent() = ApiSleepPostRequest(date, hours, quality, notes)

@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
@@ -68,6 +69,6 @@ private fun SessionRow(r: QualitySessionRow) {
 
 /** The line between rows, and above the first. */
 @Composable
-internal fun Hairline(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().height(1.dp).background(Ink.edge))
+internal fun Hairline(modifier: Modifier = Modifier, ink: Color = Ink.edge) {
+    Box(modifier.fillMaxWidth().height(1.dp).background(ink))
 }
