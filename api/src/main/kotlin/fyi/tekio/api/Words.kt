@@ -1,0 +1,66 @@
+package fyi.tekio.api
+
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
+
+// The few sentences that depend on the phone's own clock, so the API cannot
+// write them. Each is the web's, word for word (tekio.web, src/lib).
+
+private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec")
+
+/** Day first, the month as a word, the year only when it is another one:
+ *  "8 Oct", "3 Mar 2025". */
+fun dayInWords(day: LocalDate, today: LocalDate = LocalDate.now()): String =
+    "${day.dayOfMonth} ${MONTHS[day.monthValue - 1]}" + if (day.year == today.year) "" else " ${day.year}"
+
+/** "just now", "08:02", "yesterday 08:01" or "8 Oct": when Garmin last reached
+ *  Tekiō (RFC 0110). */
+fun syncWhen(finishedAt: String, now: ZonedDateTime = ZonedDateTime.now(), zone: ZoneId = now.zone): String {
+    val at = Instant.parse(finishedAt).atZone(zone)
+    if (Duration.between(at, now).seconds < 60) return "just now"
+    val clock = "%02d:%02d".format(at.hour, at.minute)
+    return when (ChronoUnit.DAYS.between(at.toLocalDate(), now.toLocalDate())) {
+        0L -> clock
+        1L -> "yesterday $clock"
+        else -> dayInWords(at.toLocalDate(), now.toLocalDate())
+    }
+}
+
+/** The morning sync runs daily, so a day without one means it was missed. */
+fun syncStale(finishedAt: String, now: Instant = Instant.now()): Boolean =
+    Duration.between(Instant.parse(finishedAt), now) > Duration.ofHours(24)
+
+/** A wait in words, rounded up so that it is never too short: "40 seconds",
+ *  "12 minutes", "3 hours". */
+fun waitFor(seconds: Int): String {
+    val (n, unit) = when {
+        seconds < 90 -> seconds to "second"
+        seconds < 90 * 60 -> (seconds + 59) / 60 to "minute"
+        else -> (seconds + 3599) / 3600 to "hour"
+    }
+    return "$n $unit${if (n == 1) "" else "s"}"
+}
+
+/** Why a code was not sent or not taken. `ended`: the code in hand is worth
+ *  nothing any more. */
+data class SignInProblem(val text: String, val ended: Boolean = false)
+
+fun signInProblem(e: Throwable): SignInProblem {
+    val none = SignInProblem("No answer from the server. Check your connection and try again.")
+    if (e !is Refused) return none
+    return when (e.code) {
+        "EMAIL_NOT_VALID" -> SignInProblem("That is not a full email address.")
+        "EMAIL_NOT_SENT" -> SignInProblem("The email could not be sent. Try again in a moment.")
+        "TOO_MANY_CODES" -> SignInProblem("You can ask for another code in ${waitFor(e.waitSeconds ?: 60)}.")
+        "WRONG_CODE" -> when (val left = e.triesLeft ?: 0) {
+            0 -> SignInProblem("That is not the code, and it was the last try. Ask for a new one.", ended = true)
+            else -> SignInProblem("That is not the code. $left ${if (left == 1) "try" else "tries"} left.")
+        }
+        "CODE_ENDED" -> SignInProblem("That code no longer works. Ask for a new one.", ended = true)
+        else -> none
+    }
+}

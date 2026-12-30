@@ -1,0 +1,64 @@
+name: Android
+
+# The app's tests, pictures of every screen, and a test build to install on a
+# phone. The test build is `fyi.tekio.app.test`: it talks to staging and is
+# signed with the test key in app/, so one build installs over the last. The
+# build for the store is signed with a key that lives outside this repository.
+
+on:
+  push:
+    branches: [develop, 'claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      # 21, because the pictures are drawn by Android 16's own code.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: api/spec is what tekio.api had at the commit it names
+        run: scripts/api-spec.sh && git diff --exit-code
+
+      - name: Test
+        run: ./gradlew :api:test :app:testDebugUnitTest
+
+      - name: Build
+        run: ./gradlew :app:assembleDebug :app:lintDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tekio-test-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: screens
+          path: app/build/shots
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: reports
+          path: |
+            app/build/reports
+            app/build/test-results
+          retention-days: 7

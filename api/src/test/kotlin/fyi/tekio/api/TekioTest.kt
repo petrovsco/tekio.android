@@ -1,0 +1,235 @@
+package fyi.tekio.api
+
+import fyi.tekio.client.infrastructure.Serializer
+import fyi.tekio.client.models.GateColumn
+import fyi.tekio.client.models.HomeView
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+
+// The app's door to the API, against a fake server. Every key, address and
+// reading is invented; views/*.json were written by @tekio/core's homeView from
+// invented rows.
+class TekioTest {
+    private lateinit var server: MockWebServer
+    private val homeJson = javaClass.getResource("/views/home.json")!!.readText()
+    private val codeId = "0b8f4c1e-5a0e-4c53-9d58-3c1f6d6f2a11"
+    private var now = 1_800_000_000L
+
+    @Before fun start() { server = MockWebServer().apply { start() } }
+    @After fun stop() { server.close() }
+
+    private fun answer(body: String, code: Int = 200) = server.enqueue(
+        MockResponse.Builder().code(code).addHeader("Content-Type", "application/json").body(body).build(),
+    )
+    private fun refuse(code: String, status: Int, more: String = "") =
+        answer("""{"error":"The sign-in said no.","code":"$code"$more}""", status)
+    private fun tekio(keys: KeyStore) = Tekio(server.url("/").toString(), keys, "Pixel – invented", clock = { now })
+    private fun sent(body: okio.ByteString?) = Json.parseToJsonElement(body!!.utf8()).jsonObject
+
+    @Test fun `a code is asked for and answered on the same device, which keeps its own key`() {
+        val keys = MemoryKeyStore()
+        val tekio = tekio(keys)
+        answer("""{"id":"$codeId","deviceKey":"device-1"}""")
+        tekio.sendCode(" someone@example.com ")
+        val asked = server.takeRequest()
+        assertEquals("someone@example.com", sent(asked.body)["email"]!!.jsonPrimitive.content)
+        assertNull(asked.headers["X-Device-Key"])
+        assertEquals("Pixel  invented", asked.headers["X-Device-Name"])
+        // What a browser adds by itself would make the API answer with a cookie.
+        assertNull(asked.headers["Origin"])
+
+        answer("""{"sessionKey":"session-1"}""")
+        tekio.answerCode("1234 5678")
+        val answered = server.takeRequest()
+        assertEquals("/api/auth/v1/codes/$codeId", answered.url.encodedPath)
+        assertEquals("device-1", answered.headers["X-Device-Key"])
+        assertEquals("1234 5678", sent(answered.body)["code"]!!.jsonPrimitive.content)
+        assertTrue(tekio.signedIn)
+        assertEquals("someone@example.com", tekio.email)
+        assertNull(tekio.asked)
+
+        // The next code is asked for with the key this device already has.
+        answer("""{"id":"$codeId"}""")
+        tekio.sendCode("someone@example.com")
+        assertEquals("device-1", server.takeRequest().headers["X-Device-Key"])
+        assertEquals("device-1", keys.deviceKey)
+    }
+
+    @Test fun `a code outlives a closed app, for as long as it works`() {
+        val keys = MemoryKeyStore(asked = AskedCode(codeId, "someone@example.com", now))
+        now += 599
+        assertEquals("someone@example.com", tekio(keys).asked!!.email)
+        now += 1
+        assertNull(tekio(keys).asked)
+    }
+
+    @Test fun `a refusal says why, with the tries and the seconds left`() {
+        val tekio = tekio(MemoryKeyStore(deviceKey = "d", asked = AskedCode(codeId, "someone@example.com", now)))
+        refuse("WRONG_CODE", 400, ""","triesLeft":2""")
+        val wrong = assertThrows(Refused::class.java) { tekio.answerCode("00000000") }
+        assertEquals("WRONG_CODE" to 2, wrong.code to wrong.triesLeft)
+        assertFalse(tekio.signedIn)
+        refuse("TOO_MANY_CODES", 429, ""","waitSeconds":40""")
+        assertEquals(40, assertThrows(Refused::class.java) { tekio.sendCode("someone@example.com") }.waitSeconds)
+        // A 502 that names its reason is an answer, not a lost server.
+        refuse("EMAIL_NOT_SENT", 502)
+        assertEquals("EMAIL_NOT_SENT", assertThrows(Refused::class.java) { tekio.sendCode("someone@example.com") }.code)
+    }
+
+    @Test fun `Home is read with the session's key, for the person's own day and night`() {
+        answer(homeJson)
+        val view = tekio(MemoryKeyStore("session-1")).home("2026-12-28", "2026-12-28")
+        val asked = server.takeRequest()
+        assertEquals("Bearer session-1", asked.headers["Authorization"])
+        assertNull(asked.headers["X-Device-Key"])
+        assertEquals("2026-12-28", asked.url.queryParameter("lastNight"))
+        assertEquals(GateColumn.Bar.GAUGE, view.readiness.columns[1].bar)
+    }
+
+    @Test fun `only SIGNED_OUT signs the app out`() {
+        val keys = MemoryKeyStore("session-1", email = "someone@example.com")
+        val tekio = tekio(keys)
+        refuse("UNAVAILABLE", 503)
+        assertThrows(NoAnswer::class.java) { tekio.home() }
+        answer("<html>", 500)
+        assertThrows(NoAnswer::class.java) { tekio.home() }
+        answer("""{"error":"Sign in again: no valid access token."}""", 401)
+        assertThrows(Refused::class.java) { tekio.home() }
+        assertTrue(tekio.signedIn)
+        refuse("SIGNED_OUT", 401)
+        assertThrows(SignedOut::class.java) { tekio.home() }
+        assertFalse(tekio.signedIn)
+        assertNull(tekio.email)
+        // And with no session there is nothing to ask.
+        val before = server.requestCount
+        assertThrows(SignedOut::class.java) { tekio.home() }
+        assertEquals(before, server.requestCount)
+    }
+
+    @Test fun `no connection is no answer, and the session stands`() {
+        val tekio = tekio(MemoryKeyStore("session-1"))
+        server.close()
+        assertThrows(NoAnswer::class.java) { tekio.home() }
+        assertTrue(tekio.signedIn)
+    }
+
+    @Test fun `a key is renewed only when the API says so`() {
+        val keys = MemoryKeyStore("session-1")
+        val tekio = tekio(keys)
+        answer("""{"userId":"u","renewalDue":false}""")
+        tekio.renewIfDue()
+        assertEquals(1, server.requestCount)
+        answer("""{"userId":"u","renewalDue":true}""")
+        answer("""{"sessionKey":"session-2"}""")
+        tekio.renewIfDue()
+        assertEquals("session-2", keys.sessionKey)
+        // Asked again too soon, the API gives none: the key in use stays.
+        answer("""{"userId":"u","renewalDue":true}""")
+        answer("{}")
+        tekio.renewIfDue()
+        assertEquals("session-2", keys.sessionKey)
+    }
+
+    @Test fun `a call that was under way when the key changed is sent again, not signed out`() {
+        val keys = object : KeyStore by MemoryKeyStore("old") {
+            var reads = 0
+            override var sessionKey: String? = "old"
+                // The third look, after the refusal, finds the renewed key.
+                get() = if (++reads > 2) "new" else field
+        }
+        refuse("SIGNED_OUT", 401)
+        answer(homeJson)
+        tekio(keys).home()
+        assertEquals("Bearer old", server.takeRequest().headers["Authorization"])
+        assertEquals("Bearer new", server.takeRequest().headers["Authorization"])
+    }
+
+    @Test fun `Garmin's last sync may be none at all`() {
+        val tekio = tekio(MemoryKeyStore("session-1"))
+        answer("null")
+        assertNull(tekio.lastSync())
+        assertEquals("Bearer session-1", server.takeRequest().headers["Authorization"])
+        answer("""{"id":7,"status":"ok","requestedAt":"2026-12-28T06:00:00.000Z","finishedAt":"2026-12-28T06:00:40.000Z"}""")
+        assertEquals("2026-12-28T06:00:40.000Z", tekio.lastSync()!!.finishedAt)
+        answer("""{"error":"Six syncs today is the most. Try again tomorrow."}""", 400)
+        assertEquals("Six syncs today is the most. Try again tomorrow.", assertThrows(Refused::class.java) { tekio.askSync() }.reason)
+    }
+
+    @Test fun `an answer this version cannot read is no answer`() {
+        answer("""{"date":7}""")
+        assertThrows(NoAnswer::class.java) { tekio(MemoryKeyStore("session-1")).home() }
+    }
+
+    @Test fun `signing out ends the session on the server, or says that it did not`() {
+        val tekio = tekio(MemoryKeyStore("session-1", deviceKey = "device-1"))
+        refuse("UNAVAILABLE", 503)
+        assertThrows(NoAnswer::class.java) { tekio.signOut() }
+        assertTrue(tekio.signedIn)
+        server.takeRequest()
+        server.enqueue(MockResponse.Builder().code(204).build())
+        tekio.signOut()
+        assertEquals("DELETE", server.takeRequest().method)
+        assertFalse(tekio.signedIn)
+    }
+}
+
+class SharedTest {
+    @Test fun `last night turns over at four in the morning`() {
+        assertEquals("2026-10-19", Days.lastNight(LocalDateTime.of(2026, 10, 20, 3, 59)))
+        assertEquals("2026-10-20", Days.lastNight(LocalDateTime.of(2026, 10, 20, 4, 0)))
+    }
+
+    @Test fun `the sync line says when, on the phone's clock`() {
+        val now = ZonedDateTime.of(2026, 12, 28, 10, 0, 0, 0, ZoneId.of("Europe/Sofia"))
+        assertEquals("just now", syncWhen("2026-12-28T07:59:30.000Z", now))
+        assertEquals("08:02", syncWhen("2026-12-28T06:02:00.000Z", now))
+        assertEquals("yesterday 23:30", syncWhen("2026-12-27T21:30:00.000Z", now))
+        assertEquals("8 Oct", syncWhen("2026-10-08T06:00:00.000Z", now))
+        assertEquals("31 Dec 2025", syncWhen("2025-12-31T06:00:00.000Z", now))
+        assertFalse(syncStale("2026-12-27T08:00:01.000Z", now.toInstant()))
+        assertTrue(syncStale("2026-12-27T07:59:59.000Z", now.toInstant()))
+    }
+
+    @Test fun `every refusal of the sign-in has the app's own words`() {
+        fun words(code: String?, tries: Int? = null, wait: Int? = null) = signInProblem(Refused("x", code, tries, wait))
+        assertEquals("You can ask for another code in 40 seconds.", words("TOO_MANY_CODES", wait = 40).text)
+        assertEquals("You can ask for another code in 12 minutes.", words("TOO_MANY_CODES", wait = 661).text)
+        assertEquals("You can ask for another code in 2 hours.", words("TOO_MANY_CODES", wait = 5401).text)
+        assertEquals("That is not the code. 1 try left.", words("WRONG_CODE", tries = 1).text)
+        assertTrue(words("WRONG_CODE", tries = 0).ended)
+        assertTrue(words("CODE_ENDED").ended)
+        assertFalse(words("EMAIL_NOT_VALID").ended)
+        assertTrue(signInProblem(NoAnswer(java.io.IOException())).text.startsWith("No answer from the server."))
+    }
+
+    @Test fun `the body map has a zone for every anchor`() {
+        val map = BodyMap.load()
+        val zoned = (map.front + map.back).map { it.muscle }.toSet()
+        assertEquals(20, map.anchors.size)
+        assertTrue(map.anchors.keys.all { it in zoned })
+    }
+
+    @Test fun `every home view decodes whole`() {
+        fun view(name: String) = Serializer.kotlinxSerializationJson
+            .decodeFromString(HomeView.serializer(), javaClass.getResource("/views/$name.json")!!.readText())
+        assertNull(view("home").plan)
+        assertTrue(view("home-plan").plan!!.reached.isNotEmpty())
+        assertTrue(view("home-held").readiness.gated)
+        assertTrue(view("home-empty").zeroData)
+        assertEquals(listOf("weight", "blood"), view("home").folds.map { it.kind.value })
+    }
+}

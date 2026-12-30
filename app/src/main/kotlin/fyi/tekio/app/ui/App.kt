@@ -1,0 +1,91 @@
+package fyi.tekio.app.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
+import fyi.tekio.app.AppModel
+import fyi.tekio.app.BuildConfig
+import fyi.tekio.app.Tab
+
+/** Signed out, the one sign-in screen; signed in, the shell and its screens. */
+@Composable
+fun App(model: AppModel) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Ink.paper)
+            .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
+    ) {
+        if (model.signedIn) Shell(model) else SignInScreen(model)
+    }
+}
+
+@Composable
+private fun Shell(model: AppModel) {
+    var menu by rememberSaveable { mutableStateOf(false) }
+    val tab = model.tab
+    // Back leaves a screen for Home, and Home for the phone.
+    BackHandler(enabled = tab != Tab.Home) { model.go(Tab.Home) }
+
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1f).statusBarsPadding()) {
+            if (BuildConfig.STAGING) StagingBanner()
+            // Home carries its own header, the wordmark; the shell's would double it.
+            if (tab != Tab.Home) Header(tab, onMenu = { menu = true }, onProfile = { model.go(Tab.Profile) })
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                Box(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
+                    when (tab) {
+                        Tab.Home -> HomeScreen(model)
+                        else -> NotHereYet(tab)
+                    }
+                }
+                model.toast?.let { Toast(it, model::toastSeen) }
+            }
+        }
+        BottomBar(tab, model::go, onMore = { menu = true })
+    }
+    Menu(menu, model, onClose = { menu = false })
+}
+
+/** Said out loud when this build is not the one people install (0037): staging
+ *  shares its database with production, so what is logged here is real. */
+@Composable
+private fun StagingBanner() {
+    Box(Modifier.fillMaxWidth().height(24.dp).background(Ink.primary), contentAlignment = Alignment.Center) {
+        Text("STAGING · WRITES TO THE LIVE DATABASE", style = Type.label(10, 0.14).copy(color = Ink.paper), maxLines = 1)
+    }
+}
+
+/** A screen the phone does not have yet, and where it is meanwhile. */
+@Composable
+private fun NotHereYet(tab: Tab) {
+    val links = LocalUriHandler.current
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Text("${tab.title} is not in the phone app yet. The web app has it.", style = Type.sub)
+        Btn("Open the web app", { links.openUri(BuildConfig.WEB_URL) }, Modifier.padding(top = 8.dp), small = true)
+    }
+}

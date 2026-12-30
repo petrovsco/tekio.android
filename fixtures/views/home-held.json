@@ -1,0 +1,450 @@
+{
+ "date": "2026-12-28",
+ "windowDays": 14,
+ "zeroData": false,
+ "readinessLabel": "readiness",
+ "verdict": {
+  "text": "Hold. Walk or mobility only.",
+  "sub": "Full blood donation today — the 48 h acute window gates the day."
+ },
+ "readiness": {
+  "gated": true,
+  "method": null,
+  "band": "OK",
+  "columns": [
+   {
+    "label": "SLEEP",
+    "bar": "fill",
+    "value": "70",
+    "pct": 70,
+    "tone": "ink"
+   },
+   {
+    "label": "HRV · 7 NIGHTS",
+    "bar": "gauge",
+    "value": "60 ms",
+    "gauge": {
+     "side": "inside",
+     "at": 0.4134498048193179,
+     "normal": {
+      "from": 0.3,
+      "to": 0.7
+     }
+    },
+    "tone": "ink",
+    "note": "your normal 60–62 ms"
+   }
+  ],
+  "note": null,
+  "hint": null
+ },
+ "banner": "Full blood donation today — the 48 h acute window holds today. The gaps below stay open.",
+ "map": {
+  "muscles": [
+   {
+    "id": "g0",
+    "name": "Chest",
+    "parentId": null,
+    "leaf": true,
+    "sets": 4,
+    "daysSince": 1,
+    "recovering": true,
+    "fillFraction": 0.2
+   },
+   {
+    "id": "g1",
+    "name": "Anterior Deltoid",
+    "parentId": null,
+    "leaf": true,
+    "sets": 2,
+    "daysSince": 1,
+    "recovering": true,
+    "fillFraction": 0.1
+   },
+   {
+    "id": "g2",
+    "name": "Lateral Deltoid",
+    "parentId": null,
+    "leaf": true,
+    "sets": 24,
+    "daysSince": 8,
+    "recovering": false,
+    "fillFraction": 1.2
+   },
+   {
+    "id": "g3",
+    "name": "Biceps",
+    "parentId": null,
+    "leaf": true,
+    "sets": 8,
+    "daysSince": 5,
+    "recovering": false,
+    "fillFraction": 0.4
+   },
+   {
+    "id": "g4",
+    "name": "Forearms",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g5",
+    "name": "Obliques",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g6",
+    "name": "Rectus Abdominis",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g7",
+    "name": "Hip Flexors",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g8",
+    "name": "Quadriceps",
+    "parentId": null,
+    "leaf": true,
+    "sets": 5,
+    "daysSince": 3,
+    "recovering": false,
+    "fillFraction": 0.25
+   },
+   {
+    "id": "g9",
+    "name": "Adductors",
+    "parentId": null,
+    "leaf": true,
+    "sets": 2.5,
+    "daysSince": 3,
+    "recovering": false,
+    "fillFraction": 0.125
+   },
+   {
+    "id": "g10",
+    "name": "Upper Back / Traps",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g11",
+    "name": "Rotator Cuff",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g12",
+    "name": "Posterior Deltoid",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g13",
+    "name": "Rhomboids",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g14",
+    "name": "Lats",
+    "parentId": null,
+    "leaf": true,
+    "sets": 16,
+    "daysSince": 5,
+    "recovering": false,
+    "fillFraction": 0.8
+   },
+   {
+    "id": "g15",
+    "name": "Triceps",
+    "parentId": null,
+    "leaf": true,
+    "sets": 2,
+    "daysSince": 1,
+    "recovering": true,
+    "fillFraction": 0.1
+   },
+   {
+    "id": "g16",
+    "name": "Erectors",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   },
+   {
+    "id": "g17",
+    "name": "Glutes",
+    "parentId": null,
+    "leaf": true,
+    "sets": 5,
+    "daysSince": 3,
+    "recovering": false,
+    "fillFraction": 0.25
+   },
+   {
+    "id": "g18",
+    "name": "Hamstrings",
+    "parentId": null,
+    "leaf": true,
+    "sets": 3,
+    "daysSince": 10,
+    "recovering": false,
+    "fillFraction": 0.15
+   },
+   {
+    "id": "g19",
+    "name": "Calves",
+    "parentId": null,
+    "leaf": true,
+    "sets": 0,
+    "daysSince": null,
+    "recovering": false,
+    "fillFraction": 0
+   }
+  ],
+  "zones": [
+   {
+    "muscle": "Upper Back / Traps",
+    "step": 0,
+    "recovering": false,
+    "pick": "Upper Back / Traps"
+   },
+   {
+    "muscle": "Anterior Deltoid",
+    "step": 1,
+    "recovering": true,
+    "pick": "Anterior Deltoid"
+   },
+   {
+    "muscle": "Lateral Deltoid",
+    "step": 3,
+    "recovering": false,
+    "pick": "Lateral Deltoid"
+   },
+   {
+    "muscle": "Chest",
+    "step": 1,
+    "recovering": true,
+    "pick": "Chest"
+   },
+   {
+    "muscle": "Biceps",
+    "step": 2,
+    "recovering": false,
+    "pick": "Biceps"
+   },
+   {
+    "muscle": "Forearms",
+    "step": 0,
+    "recovering": false,
+    "pick": "Forearms"
+   },
+   {
+    "muscle": "Obliques",
+    "step": 0,
+    "recovering": false,
+    "pick": "Obliques"
+   },
+   {
+    "muscle": "Rectus Abdominis",
+    "step": 0,
+    "recovering": false,
+    "pick": "Rectus Abdominis"
+   },
+   {
+    "muscle": "Hip Flexors",
+    "step": 0,
+    "recovering": false,
+    "pick": "Hip Flexors"
+   },
+   {
+    "muscle": "Quadriceps",
+    "step": 1,
+    "recovering": false,
+    "pick": "Quadriceps"
+   },
+   {
+    "muscle": "Adductors",
+    "step": 1,
+    "recovering": false,
+    "pick": "Adductors"
+   },
+   {
+    "muscle": "Calves",
+    "step": 0,
+    "recovering": false,
+    "pick": "Calves"
+   },
+   {
+    "muscle": "Lats",
+    "step": 3,
+    "recovering": false,
+    "pick": "Lats"
+   },
+   {
+    "muscle": "Rhomboids",
+    "step": 0,
+    "recovering": false,
+    "pick": "Rhomboids"
+   },
+   {
+    "muscle": "Rotator Cuff",
+    "step": 0,
+    "recovering": false,
+    "pick": "Rotator Cuff"
+   },
+   {
+    "muscle": "Posterior Deltoid",
+    "step": 0,
+    "recovering": false,
+    "pick": "Posterior Deltoid"
+   },
+   {
+    "muscle": "Triceps",
+    "step": 1,
+    "recovering": true,
+    "pick": "Triceps"
+   },
+   {
+    "muscle": "Erectors",
+    "step": 0,
+    "recovering": false,
+    "pick": "Erectors"
+   },
+   {
+    "muscle": "Glutes",
+    "step": 1,
+    "recovering": false,
+    "pick": "Glutes"
+   },
+   {
+    "muscle": "Hamstrings",
+    "step": 1,
+    "recovering": false,
+    "pick": "Hamstrings"
+   }
+  ],
+  "callouts": [
+   {
+    "muscle": "Calves",
+    "rank": 1,
+    "label": "1 · CALVES",
+    "sub": "never trained"
+   },
+   {
+    "muscle": "Erectors",
+    "rank": 2,
+    "label": "2 · ERECTORS",
+    "sub": "never trained"
+   },
+   {
+    "muscle": "Forearms",
+    "rank": 3,
+    "label": "3 · FOREARMS",
+    "sub": "never trained"
+   },
+   {
+    "muscle": "Hip Flexors",
+    "rank": 4,
+    "label": "4 · HIP FLEX",
+    "sub": "never trained"
+   },
+   {
+    "muscle": "Obliques",
+    "rank": null,
+    "label": "OBLIQUES",
+    "sub": "never trained"
+   }
+  ]
+ },
+ "plan": null,
+ "qualities": {
+  "untouched": "power, anaerobic, VO₂max",
+  "short": "strength, hypertrophy, muscular endurance, endurance",
+  "line": null
+ },
+ "wholeBody": [
+  {
+   "key": "vo2max",
+   "name": "VO₂MAX",
+   "label": "VO₂MAX sessions, last 14 days",
+   "note": "never",
+   "step": null,
+   "edge": "accent"
+  },
+  {
+   "key": "anaerobic_capacity",
+   "name": "ANAEROBIC",
+   "label": "ANAEROBIC sessions, last 14 days",
+   "note": "never",
+   "step": null,
+   "edge": "accent"
+  },
+  {
+   "key": "endurance",
+   "name": "ENDURANCE",
+   "label": "ENDURANCE minutes, last 14 days",
+   "note": "1 d ago",
+   "step": 2,
+   "edge": "ramp"
+  }
+ ],
+ "folds": [
+  {
+   "kind": "weight",
+   "label": "WEIGHT",
+   "value": "72.5 kg",
+   "note": "2 d ago",
+   "accent": false,
+   "logNote": null
+  },
+  {
+   "kind": "blood",
+   "label": "BLOOD",
+   "value": "today",
+   "note": "48 h hold",
+   "accent": true,
+   "logNote": "A full donation holds training for 48 h and suppresses aerobic work for ~21 d — it lands on the readiness gate, not on the map."
+  }
+ ]
+}
