@@ -11,6 +11,7 @@ import fyi.tekio.api.Plan
 import fyi.tekio.api.Refused
 import fyi.tekio.api.Wire
 import fyi.tekio.api.words
+import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
@@ -40,7 +41,7 @@ import kotlinx.serialization.builtins.serializer
  *  which the API's own code wrote from invented rows. Nothing is sent. */
 fun samplePerson(app: Application): Person? = Sample { app.assets.open(it).bufferedReader().use { f -> f.readText() } }
 
-class Sample(private val home: String = "home-plan", private val readiness: String = "readiness", private val file: (String) -> String) : Person {
+class Sample(private val home: String = "home-plan", private val readiness: String = "readiness", private val adaptations: String = "adaptations", private val file: (String) -> String) : Person {
     override val email = "sample data, nobody's"
     private val run = SyncRun(1, SyncRun.Status.OK, Instant.now().toString(), Instant.now().toString())
 
@@ -58,6 +59,7 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
         view("muscle-lifts", MapSerializer(String.serializer(), MuscleLiftsView.serializer())).getValue(name)
     override fun weights(date: String): WeightsView = view("weights", WeightsView.serializer())
     override fun cardio(date: String): CardioView = view("cardio", CardioView.serializer())
+    override fun adaptations(date: String): AdaptationsView = view(adaptations, AdaptationsView.serializer())
     override fun mobility(date: String): MobilityView = view("mobility", MobilityView.serializer())
     override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
         view("cardio-progress", MapSerializer(String.serializer(), CardioProgressView.serializer())).getValue("${lens.value}|$filter")

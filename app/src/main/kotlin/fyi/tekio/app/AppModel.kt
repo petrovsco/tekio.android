@@ -20,6 +20,7 @@ import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
 import fyi.tekio.api.weekOf
 import fyi.tekio.api.withoutMissed
+import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.FinishView
@@ -76,6 +77,7 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data class Week(val start: String) : Ask<WeekView>({ it.week(start) })
     data object Cardio : Ask<CardioView>({ it.cardio() })
     data class CardioProgress(val lens: CardioProgressView.Lens, val filter: String) : Ask<CardioProgressView>({ it.cardioProgress(lens, filter) })
+    data object Adaptations : Ask<AdaptationsView>({ it.adaptations() })
     data object Mobility : Ask<MobilityView>({ it.mobility() })
     data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
 }
@@ -88,6 +90,10 @@ sealed interface Sheet {
     data object Readiness : Sheet
     data class Muscle(val name: String) : Sheet
     data class Quality(val quality: QualityView.Quality, val name: String) : Sheet
+
+    /** How a quality is trained, and every muscle it is trained in. */
+    data class HowTo(val quality: Adaptation) : Sheet
+    data class Muscles(val quality: Adaptation) : Sheet
 
     /** Body weight or blood, logged behind its tile. */
     data class Fold(val kind: FoldTile.Kind) : Sheet

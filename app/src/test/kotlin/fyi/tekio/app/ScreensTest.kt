@@ -705,9 +705,9 @@ class ScreensTest : Screens() {
         compose.onNode(hasText("MORE")).performClick()
         compose.waitForIdle()
         shot("menu")
-        compose.onNodeWithText("Adaptations").performClick()
-        assertEquals(Tab.Adaptations, model.tab)
-        compose.onNodeWithText("Adaptations is not in the phone app yet. The web app has it.").assertIsDisplayed()
+        compose.onNodeWithText("Profile").performClick()
+        assertEquals(Tab.Profile, model.tab)
+        compose.onNodeWithText("Profile is not in the phone app yet. The web app has it.").assertIsDisplayed()
         shot("not-yet")
     }
 

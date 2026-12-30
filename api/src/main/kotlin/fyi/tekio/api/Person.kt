@@ -1,5 +1,6 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.AskFinishViewRequestLiftsInner
 import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
@@ -60,6 +61,9 @@ interface Person {
 
     /** The chart of the sessions a lens and a filter admit, in every time frame. */
     fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String = Days.today()): CardioProgressView
+
+    /** The seven qualities over the window: a map for each that lives in muscles, a band for each that does not. */
+    fun adaptations(date: String = Days.today()): AdaptationsView
 
     /** The week's stretching against its target, each stretch over time and every session. */
     fun mobility(date: String = Days.today()): MobilityView

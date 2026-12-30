@@ -75,6 +75,7 @@ private fun Shell(model: AppModel) {
                         Tab.Weights -> WeightsScreen(model)
                         Tab.Cardio -> CardioScreen(model)
                         Tab.Mobility -> MobilityScreen(model)
+                        Tab.Adaptations -> AdaptationsScreen(model)
                         else -> NotHereYet(tab)
                     }
                 }
@@ -90,6 +91,8 @@ private fun Shell(model: AppModel) {
                 Sheet.Readiness -> ReadinessSheet(model)
                 is Sheet.Muscle -> MuscleSheet(model, sheet)
                 is Sheet.Quality -> QualitySheet(model, sheet)
+                is Sheet.HowTo -> HowToSheet(model, sheet.quality)
+                is Sheet.Muscles -> MusclesSheet(model, sheet.quality)
                 is Sheet.Fold -> FoldSheet(model, sheet.kind)
                 Sheet.Week -> WeekSheet(model, tab.adds)
                 is Sheet.Lift -> PlanSheet(model, sheet)

@@ -1,5 +1,6 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.DonationEntry
@@ -28,6 +29,7 @@ import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.SpectrumBand
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.WeightsView
 import kotlinx.serialization.KSerializer
@@ -466,6 +468,10 @@ class SharedTest {
         assertEquals("Superset", log.log.first { it.group != null }.group)
         assertEquals(log.exercises.toSet(), views("lift", MapSerializer(String.serializer(), LiftView.serializer())).keys)
         assertTrue(views("lifts", LiftsView.serializer()).movements.isNotEmpty())
+        val seven = views("adaptations", AdaptationsView.serializer())
+        assertEquals(SpectrumBand.Key.entries, seven.spectrum.map { it.key })
+        assertEquals("Power", seven.howTo.qualities.power.title)
+        assertEquals(listOf(null, null, null), views("adaptations-none", AdaptationsView.serializer()).spectrum.map { it.step })
         val stretching = views("mobility", MobilityView.serializer())
         assertEquals(listOf(false, true), stretching.volume.rows.map { it.met }.distinct())
         assertEquals("left side tighter", stretching.sessions.first().stretches.last().notes)

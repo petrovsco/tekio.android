@@ -1,0 +1,2131 @@
+{
+ "date": "2026-12-28",
+ "windowDays": 14,
+ "zeroData": true,
+ "counts": "0 lifting sets · 0 cardio sessions",
+ "title": "Nothing to read yet.",
+ "sub": "",
+ "maps": {
+  "power": {
+   "shapeLine": "2 sessions/wk per muscle",
+   "muscles": [
+    {
+     "id": "g0",
+     "name": "Chest",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g1",
+     "name": "Anterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g2",
+     "name": "Lateral Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g3",
+     "name": "Biceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g4",
+     "name": "Forearms",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g5",
+     "name": "Obliques",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g6",
+     "name": "Rectus Abdominis",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g7",
+     "name": "Hip Flexors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g8",
+     "name": "Quadriceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g9",
+     "name": "Adductors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g10",
+     "name": "Upper Back / Traps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g11",
+     "name": "Rotator Cuff",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g12",
+     "name": "Posterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g13",
+     "name": "Rhomboids",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g14",
+     "name": "Lats",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g15",
+     "name": "Triceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g16",
+     "name": "Erectors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g17",
+     "name": "Glutes",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g18",
+     "name": "Hamstrings",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g19",
+     "name": "Calves",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    }
+   ],
+   "zones": [
+    {
+     "muscle": "Upper Back / Traps",
+     "step": null,
+     "recovering": false,
+     "pick": "Upper Back / Traps"
+    },
+    {
+     "muscle": "Anterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Anterior Deltoid"
+    },
+    {
+     "muscle": "Lateral Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Lateral Deltoid"
+    },
+    {
+     "muscle": "Chest",
+     "step": null,
+     "recovering": false,
+     "pick": "Chest"
+    },
+    {
+     "muscle": "Biceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Biceps"
+    },
+    {
+     "muscle": "Forearms",
+     "step": null,
+     "recovering": false,
+     "pick": "Forearms"
+    },
+    {
+     "muscle": "Obliques",
+     "step": null,
+     "recovering": false,
+     "pick": "Obliques"
+    },
+    {
+     "muscle": "Rectus Abdominis",
+     "step": null,
+     "recovering": false,
+     "pick": "Rectus Abdominis"
+    },
+    {
+     "muscle": "Hip Flexors",
+     "step": null,
+     "recovering": false,
+     "pick": "Hip Flexors"
+    },
+    {
+     "muscle": "Quadriceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Quadriceps"
+    },
+    {
+     "muscle": "Adductors",
+     "step": null,
+     "recovering": false,
+     "pick": "Adductors"
+    },
+    {
+     "muscle": "Calves",
+     "step": null,
+     "recovering": false,
+     "pick": "Calves"
+    },
+    {
+     "muscle": "Lats",
+     "step": null,
+     "recovering": false,
+     "pick": "Lats"
+    },
+    {
+     "muscle": "Rhomboids",
+     "step": null,
+     "recovering": false,
+     "pick": "Rhomboids"
+    },
+    {
+     "muscle": "Rotator Cuff",
+     "step": null,
+     "recovering": false,
+     "pick": "Rotator Cuff"
+    },
+    {
+     "muscle": "Posterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Posterior Deltoid"
+    },
+    {
+     "muscle": "Triceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Triceps"
+    },
+    {
+     "muscle": "Erectors",
+     "step": null,
+     "recovering": false,
+     "pick": "Erectors"
+    },
+    {
+     "muscle": "Glutes",
+     "step": null,
+     "recovering": false,
+     "pick": "Glutes"
+    },
+    {
+     "muscle": "Hamstrings",
+     "step": null,
+     "recovering": false,
+     "pick": "Hamstrings"
+    }
+   ],
+   "callouts": [],
+   "list": {
+    "sub": "2 sessions/wk per muscle · 14-day window · target 4 sessions",
+    "target": "4",
+    "rows": [
+     {
+      "muscle": "Adductors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Anterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Biceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Calves",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Chest",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Erectors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Forearms",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Glutes",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hamstrings",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hip Flexors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lateral Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lats",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Obliques",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Posterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Quadriceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rectus Abdominis",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rhomboids",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rotator Cuff",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Triceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Upper Back / Traps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     }
+    ]
+   }
+  },
+  "strength": {
+   "shapeLine": "6 sets/wk per muscle",
+   "muscles": [
+    {
+     "id": "g0",
+     "name": "Chest",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g1",
+     "name": "Anterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g2",
+     "name": "Lateral Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g3",
+     "name": "Biceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g4",
+     "name": "Forearms",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g5",
+     "name": "Obliques",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g6",
+     "name": "Rectus Abdominis",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g7",
+     "name": "Hip Flexors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g8",
+     "name": "Quadriceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g9",
+     "name": "Adductors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g10",
+     "name": "Upper Back / Traps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g11",
+     "name": "Rotator Cuff",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g12",
+     "name": "Posterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g13",
+     "name": "Rhomboids",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g14",
+     "name": "Lats",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g15",
+     "name": "Triceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g16",
+     "name": "Erectors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g17",
+     "name": "Glutes",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g18",
+     "name": "Hamstrings",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g19",
+     "name": "Calves",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    }
+   ],
+   "zones": [
+    {
+     "muscle": "Upper Back / Traps",
+     "step": null,
+     "recovering": false,
+     "pick": "Upper Back / Traps"
+    },
+    {
+     "muscle": "Anterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Anterior Deltoid"
+    },
+    {
+     "muscle": "Lateral Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Lateral Deltoid"
+    },
+    {
+     "muscle": "Chest",
+     "step": null,
+     "recovering": false,
+     "pick": "Chest"
+    },
+    {
+     "muscle": "Biceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Biceps"
+    },
+    {
+     "muscle": "Forearms",
+     "step": null,
+     "recovering": false,
+     "pick": "Forearms"
+    },
+    {
+     "muscle": "Obliques",
+     "step": null,
+     "recovering": false,
+     "pick": "Obliques"
+    },
+    {
+     "muscle": "Rectus Abdominis",
+     "step": null,
+     "recovering": false,
+     "pick": "Rectus Abdominis"
+    },
+    {
+     "muscle": "Hip Flexors",
+     "step": null,
+     "recovering": false,
+     "pick": "Hip Flexors"
+    },
+    {
+     "muscle": "Quadriceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Quadriceps"
+    },
+    {
+     "muscle": "Adductors",
+     "step": null,
+     "recovering": false,
+     "pick": "Adductors"
+    },
+    {
+     "muscle": "Calves",
+     "step": null,
+     "recovering": false,
+     "pick": "Calves"
+    },
+    {
+     "muscle": "Lats",
+     "step": null,
+     "recovering": false,
+     "pick": "Lats"
+    },
+    {
+     "muscle": "Rhomboids",
+     "step": null,
+     "recovering": false,
+     "pick": "Rhomboids"
+    },
+    {
+     "muscle": "Rotator Cuff",
+     "step": null,
+     "recovering": false,
+     "pick": "Rotator Cuff"
+    },
+    {
+     "muscle": "Posterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Posterior Deltoid"
+    },
+    {
+     "muscle": "Triceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Triceps"
+    },
+    {
+     "muscle": "Erectors",
+     "step": null,
+     "recovering": false,
+     "pick": "Erectors"
+    },
+    {
+     "muscle": "Glutes",
+     "step": null,
+     "recovering": false,
+     "pick": "Glutes"
+    },
+    {
+     "muscle": "Hamstrings",
+     "step": null,
+     "recovering": false,
+     "pick": "Hamstrings"
+    }
+   ],
+   "callouts": [],
+   "list": {
+    "sub": "6 sets/wk per muscle · 14-day window · target 12 sets",
+    "target": "12",
+    "rows": [
+     {
+      "muscle": "Adductors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Anterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Biceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Calves",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Chest",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Erectors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Forearms",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Glutes",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hamstrings",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hip Flexors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lateral Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lats",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Obliques",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Posterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Quadriceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rectus Abdominis",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rhomboids",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rotator Cuff",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Triceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Upper Back / Traps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     }
+    ]
+   }
+  },
+  "hypertrophy": {
+   "shapeLine": "10 sets/wk per muscle",
+   "muscles": [
+    {
+     "id": "g0",
+     "name": "Chest",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g1",
+     "name": "Anterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g2",
+     "name": "Lateral Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g3",
+     "name": "Biceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g4",
+     "name": "Forearms",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g5",
+     "name": "Obliques",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g6",
+     "name": "Rectus Abdominis",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g7",
+     "name": "Hip Flexors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g8",
+     "name": "Quadriceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g9",
+     "name": "Adductors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g10",
+     "name": "Upper Back / Traps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g11",
+     "name": "Rotator Cuff",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g12",
+     "name": "Posterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g13",
+     "name": "Rhomboids",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g14",
+     "name": "Lats",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g15",
+     "name": "Triceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g16",
+     "name": "Erectors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g17",
+     "name": "Glutes",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g18",
+     "name": "Hamstrings",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g19",
+     "name": "Calves",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    }
+   ],
+   "zones": [
+    {
+     "muscle": "Upper Back / Traps",
+     "step": null,
+     "recovering": false,
+     "pick": "Upper Back / Traps"
+    },
+    {
+     "muscle": "Anterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Anterior Deltoid"
+    },
+    {
+     "muscle": "Lateral Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Lateral Deltoid"
+    },
+    {
+     "muscle": "Chest",
+     "step": null,
+     "recovering": false,
+     "pick": "Chest"
+    },
+    {
+     "muscle": "Biceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Biceps"
+    },
+    {
+     "muscle": "Forearms",
+     "step": null,
+     "recovering": false,
+     "pick": "Forearms"
+    },
+    {
+     "muscle": "Obliques",
+     "step": null,
+     "recovering": false,
+     "pick": "Obliques"
+    },
+    {
+     "muscle": "Rectus Abdominis",
+     "step": null,
+     "recovering": false,
+     "pick": "Rectus Abdominis"
+    },
+    {
+     "muscle": "Hip Flexors",
+     "step": null,
+     "recovering": false,
+     "pick": "Hip Flexors"
+    },
+    {
+     "muscle": "Quadriceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Quadriceps"
+    },
+    {
+     "muscle": "Adductors",
+     "step": null,
+     "recovering": false,
+     "pick": "Adductors"
+    },
+    {
+     "muscle": "Calves",
+     "step": null,
+     "recovering": false,
+     "pick": "Calves"
+    },
+    {
+     "muscle": "Lats",
+     "step": null,
+     "recovering": false,
+     "pick": "Lats"
+    },
+    {
+     "muscle": "Rhomboids",
+     "step": null,
+     "recovering": false,
+     "pick": "Rhomboids"
+    },
+    {
+     "muscle": "Rotator Cuff",
+     "step": null,
+     "recovering": false,
+     "pick": "Rotator Cuff"
+    },
+    {
+     "muscle": "Posterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Posterior Deltoid"
+    },
+    {
+     "muscle": "Triceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Triceps"
+    },
+    {
+     "muscle": "Erectors",
+     "step": null,
+     "recovering": false,
+     "pick": "Erectors"
+    },
+    {
+     "muscle": "Glutes",
+     "step": null,
+     "recovering": false,
+     "pick": "Glutes"
+    },
+    {
+     "muscle": "Hamstrings",
+     "step": null,
+     "recovering": false,
+     "pick": "Hamstrings"
+    }
+   ],
+   "callouts": [],
+   "list": {
+    "sub": "10 sets/wk per muscle · 14-day window · target 20 sets",
+    "target": "20",
+    "rows": [
+     {
+      "muscle": "Adductors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Anterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Biceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Calves",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Chest",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Erectors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Forearms",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Glutes",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hamstrings",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hip Flexors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lateral Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lats",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Obliques",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Posterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Quadriceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rectus Abdominis",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rhomboids",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rotator Cuff",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Triceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Upper Back / Traps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     }
+    ]
+   }
+  },
+  "muscular_endurance": {
+   "shapeLine": "6 sets/wk per muscle",
+   "muscles": [
+    {
+     "id": "g0",
+     "name": "Chest",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g1",
+     "name": "Anterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g2",
+     "name": "Lateral Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g3",
+     "name": "Biceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g4",
+     "name": "Forearms",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g5",
+     "name": "Obliques",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g6",
+     "name": "Rectus Abdominis",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g7",
+     "name": "Hip Flexors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g8",
+     "name": "Quadriceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g9",
+     "name": "Adductors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g10",
+     "name": "Upper Back / Traps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g11",
+     "name": "Rotator Cuff",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g12",
+     "name": "Posterior Deltoid",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g13",
+     "name": "Rhomboids",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g14",
+     "name": "Lats",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g15",
+     "name": "Triceps",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g16",
+     "name": "Erectors",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g17",
+     "name": "Glutes",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g18",
+     "name": "Hamstrings",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    },
+    {
+     "id": "g19",
+     "name": "Calves",
+     "parentId": null,
+     "leaf": true,
+     "sets": 0,
+     "daysSince": null,
+     "recovering": false,
+     "fillFraction": 0
+    }
+   ],
+   "zones": [
+    {
+     "muscle": "Upper Back / Traps",
+     "step": null,
+     "recovering": false,
+     "pick": "Upper Back / Traps"
+    },
+    {
+     "muscle": "Anterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Anterior Deltoid"
+    },
+    {
+     "muscle": "Lateral Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Lateral Deltoid"
+    },
+    {
+     "muscle": "Chest",
+     "step": null,
+     "recovering": false,
+     "pick": "Chest"
+    },
+    {
+     "muscle": "Biceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Biceps"
+    },
+    {
+     "muscle": "Forearms",
+     "step": null,
+     "recovering": false,
+     "pick": "Forearms"
+    },
+    {
+     "muscle": "Obliques",
+     "step": null,
+     "recovering": false,
+     "pick": "Obliques"
+    },
+    {
+     "muscle": "Rectus Abdominis",
+     "step": null,
+     "recovering": false,
+     "pick": "Rectus Abdominis"
+    },
+    {
+     "muscle": "Hip Flexors",
+     "step": null,
+     "recovering": false,
+     "pick": "Hip Flexors"
+    },
+    {
+     "muscle": "Quadriceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Quadriceps"
+    },
+    {
+     "muscle": "Adductors",
+     "step": null,
+     "recovering": false,
+     "pick": "Adductors"
+    },
+    {
+     "muscle": "Calves",
+     "step": null,
+     "recovering": false,
+     "pick": "Calves"
+    },
+    {
+     "muscle": "Lats",
+     "step": null,
+     "recovering": false,
+     "pick": "Lats"
+    },
+    {
+     "muscle": "Rhomboids",
+     "step": null,
+     "recovering": false,
+     "pick": "Rhomboids"
+    },
+    {
+     "muscle": "Rotator Cuff",
+     "step": null,
+     "recovering": false,
+     "pick": "Rotator Cuff"
+    },
+    {
+     "muscle": "Posterior Deltoid",
+     "step": null,
+     "recovering": false,
+     "pick": "Posterior Deltoid"
+    },
+    {
+     "muscle": "Triceps",
+     "step": null,
+     "recovering": false,
+     "pick": "Triceps"
+    },
+    {
+     "muscle": "Erectors",
+     "step": null,
+     "recovering": false,
+     "pick": "Erectors"
+    },
+    {
+     "muscle": "Glutes",
+     "step": null,
+     "recovering": false,
+     "pick": "Glutes"
+    },
+    {
+     "muscle": "Hamstrings",
+     "step": null,
+     "recovering": false,
+     "pick": "Hamstrings"
+    }
+   ],
+   "callouts": [],
+   "list": {
+    "sub": "6 sets/wk per muscle · 14-day window · target 12 sets",
+    "target": "12",
+    "rows": [
+     {
+      "muscle": "Adductors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Anterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Biceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Calves",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Chest",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Erectors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Forearms",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Glutes",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hamstrings",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Hip Flexors",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lateral Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Lats",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Obliques",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Posterior Deltoid",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Quadriceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rectus Abdominis",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rhomboids",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Rotator Cuff",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Triceps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     },
+     {
+      "muscle": "Upper Back / Traps",
+      "step": 0,
+      "value": "0",
+      "note": "never",
+      "never": true
+     }
+    ]
+   }
+  }
+ },
+ "spectrum": [
+  {
+   "key": "anaerobic_capacity",
+   "step": null,
+   "edge": "blank",
+   "sub": "—",
+   "threshold": null
+  },
+  {
+   "key": "vo2max",
+   "step": null,
+   "edge": "blank",
+   "sub": "—",
+   "threshold": null
+  },
+  {
+   "key": "endurance",
+   "step": null,
+   "edge": "blank",
+   "sub": "—",
+   "threshold": null
+  }
+ ],
+ "howTo": {
+  "qualities": {
+   "power": {
+    "title": "Power",
+    "summary": "Force × velocity — explosiveness",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "30–70% 1RM (jumps & throws lighter, Olympic lifts heavier)"
+     },
+     {
+      "label": "Reps",
+      "value": "1–5 (lifts) · 3–8 (jumps, throws), explosive intent"
+     },
+     {
+      "label": "Sets",
+      "value": "3–5"
+     },
+     {
+      "label": "Rest",
+      "value": "2–5 min (full)"
+     },
+     {
+      "label": "Effort",
+      "value": "Never to fatigue — stop when the reps slow"
+     }
+    ],
+    "cue": "Jumps, throws, Olympic lifts — move with maximal intent.",
+    "note": "If you already squat heavy, an empty power fill is a smaller gap than it looks: heavy strength sets also build power in the not-yet-strong (Cormie 2010). The map still counts velocity work only — that is the part that silently disappears from a lifter's week."
+   },
+   "strength": {
+    "title": "Strength",
+    "summary": "Maximal force production",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "85–100% 1RM"
+     },
+     {
+      "label": "Reps",
+      "value": "3–5"
+     },
+     {
+      "label": "Sets",
+      "value": "3–5"
+     },
+     {
+      "label": "Rest",
+      "value": "2–5 min (full)"
+     },
+     {
+      "label": "Effort",
+      "value": "1–2 reps shy of failure"
+     }
+    ],
+    "cue": "Galpin’s 3–5 rule: 3–5 reps, 3–5 sets, 3–5 min rest, ~3–5×/week.",
+    "note": null
+   },
+   "hypertrophy": {
+    "title": "Hypertrophy",
+    "summary": "Muscle growth",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "30–80% 1RM"
+     },
+     {
+      "label": "Reps",
+      "value": "5–30 (≈8–15)"
+     },
+     {
+      "label": "Sets",
+      "value": "10–20 / muscle / week"
+     },
+     {
+      "label": "Rest",
+      "value": "30 s–2 min"
+     },
+     {
+      "label": "Effort",
+      "value": "0–4 reps shy of failure"
+     }
+    ],
+    "cue": "Drive total weekly volume with high effort per set.",
+    "note": null
+   },
+   "muscular_endurance": {
+    "title": "Muscular Endurance",
+    "summary": "Resistance to local muscle fatigue",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "40–60% 1RM"
+     },
+     {
+      "label": "Reps",
+      "value": "15–40+"
+     },
+     {
+      "label": "Sets",
+      "value": "2–4"
+     },
+     {
+      "label": "Rest",
+      "value": "Short (<60 s)"
+     },
+     {
+      "label": "Effort",
+      "value": "To / near failure"
+     }
+    ],
+    "cue": "High-rep, short-rest circuits and bodyweight work.",
+    "note": null
+   },
+   "anaerobic_capacity": {
+    "title": "Anaerobic Capacity",
+    "summary": "Glycolytic power / lactate tolerance",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "All-out"
+     },
+     {
+      "label": "Reps",
+      "value": "20 s–2 min efforts"
+     },
+     {
+      "label": "Sets",
+      "value": "4–8 rounds"
+     },
+     {
+      "label": "Rest",
+      "value": "Incomplete (1:1–1:4)"
+     },
+     {
+      "label": "Effort",
+      "value": "Maximal"
+     }
+    ],
+    "cue": "Brutal short intervals with partial recovery.",
+    "note": null
+   },
+   "vo2max": {
+    "title": "Max Aerobic (VO₂max)",
+    "summary": "Maximal oxygen uptake",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "~90–100% max HR"
+     },
+     {
+      "label": "Reps",
+      "value": "3–8 min efforts"
+     },
+     {
+      "label": "Sets",
+      "value": "4–6"
+     },
+     {
+      "label": "Rest",
+      "value": "≈1:1"
+     },
+     {
+      "label": "Effort",
+      "value": "Max you can hold evenly across reps"
+     }
+    ],
+    "cue": "Helgerud’s 4×4: 4 min at 90–95% HRmax, 3 min easy between.",
+    "note": null
+   },
+   "endurance": {
+    "title": "Long-Duration Endurance",
+    "summary": "Aerobic base / steady state",
+    "rows": [
+     {
+      "label": "Load",
+      "value": "Zone 2 (conversational)"
+     },
+     {
+      "label": "Reps",
+      "value": "30 min–hours"
+     },
+     {
+      "label": "Sets",
+      "value": "1 continuous"
+     },
+     {
+      "label": "Rest",
+      "value": "—"
+     },
+     {
+      "label": "Effort",
+      "value": "Easy, sustainable"
+     }
+    ],
+    "cue": "Talk-test pace: full sentences, a little strained. Minutes are the dose; hard intervals build mitochondria too.",
+    "note": null
+   }
+  },
+  "principle": "Power · Strength are quality-driven — heavy or fast, rest fully, stop short of failure. Hypertrophy · Muscular endurance · Anaerobic are effort-driven — accumulate hard sets, close to failure or all-out. VO₂max · Endurance are pace-driven — the hardest even pace you can repeat, or easy on purpose.",
+  "credit": "Seven adaptations after Dr. Andy Galpin (Huberman Lab guest series, 2023). Each prescription is sourced separately; named protocols carry their author."
+ }
+}

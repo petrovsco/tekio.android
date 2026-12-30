@@ -4,6 +4,7 @@ import fyi.tekio.client.apis.DefaultApi
 import fyi.tekio.client.apis.DefaultApi.LensGetCardioProgress
 import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.apis.SignInApi
+import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
@@ -158,6 +159,7 @@ class Tekio(
     override fun weights(date: String): WeightsView = authed { api.getWeightsView(date) }
     override fun lift(exercise: String, entry: String?, date: String): LiftView = authed { api.getLiftView(date, exercise, entry) }
     override fun cardio(date: String): CardioView = authed { api.getCardioView(date) }
+    override fun adaptations(date: String): AdaptationsView = authed { api.getAdaptationsView(date) }
     override fun mobility(date: String): MobilityView = authed { api.getMobilityView(date) }
     override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
         authed { api.getCardioProgress(date, LensGetCardioProgress.entries.first { it.value == lens.value }, filter) }

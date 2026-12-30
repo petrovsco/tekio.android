@@ -350,10 +350,10 @@ private fun DrawScope.leaders(placed: List<Placed>) {
     }
 }
 
-private enum class Anchor { START, MIDDLE, END }
+internal enum class Anchor { START, MIDDLE, END }
 
 /** Text placed as SVG places it: `y` is the baseline, `x` its start, middle or end. */
-private fun DrawScope.text(measurer: TextMeasurer, text: String, x: Float, y: Float, style: TextStyle, anchor: Anchor) {
+internal fun DrawScope.text(measurer: TextMeasurer, text: String, x: Float, y: Float, style: TextStyle, anchor: Anchor) {
     val layout = measurer.measure(text, style)
     val w = layout.size.width.toFloat()
     val left = when (anchor) {

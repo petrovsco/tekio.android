@@ -59,7 +59,7 @@ abstract class Screens {
     }
 
     protected fun fixture(path: String) = File("../fixtures/$path").readText()
-    protected fun sample(home: String, readiness: String = "readiness") = Sample(home, readiness, ::fixture)
+    protected fun sample(home: String, readiness: String = "readiness", adaptations: String = "adaptations") = Sample(home, readiness, adaptations, ::fixture)
 
     /** What a phone keeps between two openings of the app. */
     protected class Kept(vararg of: Pair<String, String?>) : DeviceStore {
