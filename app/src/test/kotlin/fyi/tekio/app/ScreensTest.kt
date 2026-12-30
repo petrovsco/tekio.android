@@ -702,13 +702,13 @@ class ScreensTest : Screens() {
         compose.onNodeWithText("What to do about it", useUnmergedTree = true).assertExists()
         compose.onNode(hasText("MOBILITY")).performClick()
         assertEquals(Tab.Mobility, model.tab)
-        compose.onNodeWithText("Mobility is not in the phone app yet. The web app has it.").assertIsDisplayed()
-        shot("not-yet")
         compose.onNode(hasText("MORE")).performClick()
         compose.waitForIdle()
         shot("menu")
         compose.onNodeWithText("Adaptations").performClick()
         assertEquals(Tab.Adaptations, model.tab)
+        compose.onNodeWithText("Adaptations is not in the phone app yet. The web app has it.").assertIsDisplayed()
+        shot("not-yet")
     }
 
     @Test fun `signing in with a code`() {

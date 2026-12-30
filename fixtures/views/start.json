@@ -569,7 +569,142 @@
    "avgHr": 153
   }
  ],
- "mobility": [],
+ "mobility": [
+  {
+   "id": "mo1",
+   "date": "2026-12-28",
+   "duration": 9,
+   "exercises": [
+    {
+     "name": "Couch Stretch",
+     "duration": 6,
+     "notes": "",
+     "muscleGroups": [
+      "Hip Flexors",
+      "Quadriceps"
+     ]
+    },
+    {
+     "name": "Pigeon",
+     "duration": 3,
+     "notes": "left side tighter",
+     "muscleGroups": [
+      "Glutes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mo2",
+   "date": "2026-12-26",
+   "duration": 5.5,
+   "exercises": [
+    {
+     "name": "Hamstring Fold",
+     "duration": 4,
+     "notes": "",
+     "muscleGroups": [
+      "Hamstrings"
+     ]
+    },
+    {
+     "name": "Dead Hang",
+     "duration": 1.5,
+     "notes": "",
+     "muscleGroups": [
+      "Lats",
+      "Forearms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mo3",
+   "date": "2026-12-23",
+   "duration": 8,
+   "exercises": [
+    {
+     "name": "Couch Stretch",
+     "duration": 5,
+     "notes": "",
+     "muscleGroups": [
+      "Hip Flexors",
+      "Quadriceps"
+     ]
+    },
+    {
+     "name": "Ankle Rocks",
+     "duration": 3,
+     "notes": "",
+     "muscleGroups": []
+    }
+   ]
+  },
+  {
+   "id": "mo4",
+   "date": "2026-12-19",
+   "duration": 8,
+   "exercises": [
+    {
+     "name": "Couch Stretch",
+     "duration": 4,
+     "notes": "",
+     "muscleGroups": [
+      "Hip Flexors",
+      "Quadriceps"
+     ]
+    },
+    {
+     "name": "Pigeon",
+     "duration": 4,
+     "notes": "",
+     "muscleGroups": [
+      "Glutes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mo5",
+   "date": "2026-12-12",
+   "duration": 7,
+   "exercises": [
+    {
+     "name": "Couch Stretch",
+     "duration": 4,
+     "notes": "",
+     "muscleGroups": [
+      "Hip Flexors",
+      "Quadriceps"
+     ]
+    },
+    {
+     "name": "Hamstring Fold",
+     "duration": 3,
+     "notes": "",
+     "muscleGroups": [
+      "Hamstrings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mo6",
+   "date": "2026-12-04",
+   "duration": 2,
+   "exercises": [
+    {
+     "name": "Couch Stretch",
+     "duration": 2,
+     "notes": "",
+     "muscleGroups": [
+      "Hip Flexors",
+      "Quadriceps"
+     ]
+    }
+   ]
+  }
+ ],
  "muscleGroups": [
   {
    "id": "g0",
@@ -1566,7 +1701,13 @@
    "weeklyMinutesTarget": 150
   }
  },
- "exerciseAliases": [],
+ "exerciseAliases": [
+  {
+   "alias": "Kneeling Quad Stretch",
+   "canonicalName": "Couch Stretch",
+   "isOwn": false
+  }
+ ],
  "readinessInputs": [],
  "plans": [
   {

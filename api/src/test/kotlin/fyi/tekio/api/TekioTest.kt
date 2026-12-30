@@ -5,6 +5,7 @@ import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.GateColumn
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.MobilityView
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -465,6 +466,9 @@ class SharedTest {
         assertEquals("Superset", log.log.first { it.group != null }.group)
         assertEquals(log.exercises.toSet(), views("lift", MapSerializer(String.serializer(), LiftView.serializer())).keys)
         assertTrue(views("lifts", LiftsView.serializer()).movements.isNotEmpty())
+        val stretching = views("mobility", MobilityView.serializer())
+        assertEquals(listOf(false, true), stretching.volume.rows.map { it.met }.distinct())
+        assertEquals("left side tighter", stretching.sessions.first().stretches.last().notes)
         val sessions = views("cardio", CardioView.serializer())
         assertEquals(setOf("cardio", "sport"), sessions.sessions.map { it.kind.value }.toSet())
         val charts = views("cardio-progress", MapSerializer(String.serializer(), CardioProgressView.serializer()))

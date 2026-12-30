@@ -1,6 +1,8 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.ApiPlansSessionsPostRequestStretchesInner
 import fyi.tekio.client.models.CardioEntry
+import fyi.tekio.client.models.ExerciseAlias
 import fyi.tekio.client.models.PlannedSession
 import fyi.tekio.client.models.SportEntry
 import fyi.tekio.client.models.SportType
@@ -26,7 +28,7 @@ fun minutesInWords(minutes: Double): String = clock((minutes * 60).roundToInt())
 fun secondsTyped(text: String): Int? = (minutesTyped(text) * 60).roundToInt().takeIf { it > 0 }
 
 /** A box that may stay empty: its number, and whether what is in it is one. */
-private class Box(text: String) {
+internal class Box(text: String) {
     val value = typed(text)?.takeIf { it > 0 }
     val ok = text.isBlank() || typed(text) != null
 }
@@ -149,13 +151,16 @@ fun PlannedSession.cardio() = CardioDraft(
 fun PlannedSession.sport() = SportDraft(name, duration = duration?.let(::minutesInWords).orEmpty())
 
 /** The names a field offers under itself for what is typed so far. A name in any
- *  alphabet is matched by its letters and digits alone. */
-fun List<String>.offered(typed: String): List<String> {
+ *  alphabet is matched by its letters and digits alone, and by its other
+ *  spellings where it has some. */
+fun List<String>.offered(typed: String, aliases: List<ExerciseAlias> = emptyList()): List<LiftNames.Match> {
     fun key(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
-    return filter { it != typed && key(typed) in key(it) }.take(8)
+    val sought = key(typed)
+    val spellings = aliases.groupBy({ key(it.canonicalName) }, { it.alias })
+    return asSequence().filter { it != typed }.mapNotNull { match(it, spellings[key(it)].orEmpty(), sought, ::key) }.take(SUGGESTED).toList()
 }
 
-/** A planned cardio or sport session as it is typed (RFC 0104).
+/** A planned session as it is typed (RFC 0104).
  *
  *  @property type a cardio type; an assistant may have planned one of its own. */
 data class PlanDraft(
@@ -167,13 +172,14 @@ data class PlanDraft(
     val distance: String = "",
     val format: PlannedSession.Format? = null,
     val bout: String = "",
+    val stretches: List<StretchDraft> = listOf(StretchDraft()),
     val notes: String = "",
 ) {
     /** @param day where it opens: a missed plan opens on today, to be moved. */
     constructor(p: PlannedSession, day: String) : this(
         p.kind, day, if (p.kind == PlannedSession.Kind.CARDIO) p.name else CardioEntry.Type.RUNNING.value,
         if (p.kind == PlannedSession.Kind.SPORT) p.name else "", p.duration?.let(::plain).orEmpty(), p.distance?.let(::plain).orEmpty(),
-        p.format, p.boutSeconds?.let(::clock).orEmpty(), p.notes.orEmpty(),
+        p.format, p.boutSeconds?.let(::clock).orEmpty(), p.drafts(), p.notes.orEmpty(),
     )
 
     /** The plan, or null while it has no name or a box holds no number. A new
@@ -182,14 +188,18 @@ data class PlanDraft(
      *  @param was the plan this rewrites. */
     fun plan(was: PlannedSession? = null): PlannedSession? {
         val cardio = kind == PlannedSession.Kind.CARDIO
-        val name = if (cardio) type else sport.trim()
+        val mobility = kind == PlannedSession.Kind.MOBILITY
+        // Mobility has no name of its own: its stretches say what it is.
+        val name = if (mobility) "" else if (cardio) type else sport.trim()
         val long = Box(minutes)
         val far = Box(distance)
-        if (name.isEmpty() || !long.ok || (cardio && !far.ok)) return null
+        val named = stretches.filter { it.name.isNotBlank() }
+        if (if (mobility) named.isEmpty() || named.any { !it.ok } else name.isEmpty() || !long.ok || (cardio && !far.ok)) return null
         val typed = PlannedSession(
-            day, kind, name, "", long.value, notes = notes.trim().ifEmpty { null },
+            day, kind, name, "", long.value.takeIf { !mobility }, notes = notes.trim().ifEmpty { null },
             distance = far.value.takeIf { cardio }, format = format.takeIf { cardio },
             boutSeconds = if (cardio && format == PlannedSession.Format.INTERVALS) secondsTyped(bout) else null,
+            stretches = if (mobility) named.map { ApiPlansSessionsPostRequestStretchesInner(it.name.trim(), it.value ?: 0.0) } else null,
         )
         return if (was == null) typed else typed.copy(id = was.id, plannedBy = was.plannedBy, loggedAs = was.loggedAs)
     }

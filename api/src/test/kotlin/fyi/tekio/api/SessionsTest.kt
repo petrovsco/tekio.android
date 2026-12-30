@@ -115,9 +115,9 @@ class SessionsTest {
     @Test fun `a field offers what was typed before, in any alphabet`() {
         val before = listOf("Padel", "", "Тенис", "Padel", "Tennis").once()
         assertEquals(listOf("Padel", "Tennis", "Тенис"), before)
-        assertEquals(listOf("Тенис"), before.offered("тен"))
-        assertEquals(listOf("Padel", "Tennis"), before.offered("e").sorted())
-        assertEquals(emptyList<String>(), before.offered("Padel"))
+        assertEquals(listOf("Тенис"), before.offered("тен").map { it.name })
+        assertEquals(listOf("Padel", "Tennis"), before.offered("e").map { it.name }.sorted())
+        assertTrue(before.offered("Padel").isEmpty())
     }
 
     @Test fun `a session is written to its own route`() {

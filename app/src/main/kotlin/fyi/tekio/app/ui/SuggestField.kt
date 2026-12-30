@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import fyi.tekio.api.LiftNames
 import fyi.tekio.api.offered
+import fyi.tekio.client.models.ExerciseAlias
 
 /** A typed lift, and under it the lifts it could still become. */
 @Composable
@@ -38,12 +39,13 @@ fun NameField(value: String, names: LiftNames?, onChange: (String) -> Unit, onPi
 /** A typed name, and under it the known ones it could still become. A field that
  *  opens its list needs a place above whatever follows it (`zIndex`).
  *
+ *  @param aliases other spellings the known names are found by.
  *  @param onDone what the keyboard's Done does, when it is not to put it away. */
 @Composable
 fun SuggestField(
     label: String, value: String, known: List<String>, onChange: (String) -> Unit, placeholder: String,
-    modifier: Modifier = Modifier, onDone: (() -> Unit)? = null,
-) = Suggesting(label, value, remember(value, known) { known.offered(value).map { LiftNames.Match(it) } }, onChange, onChange, placeholder, modifier, onDone)
+    modifier: Modifier = Modifier, aliases: List<ExerciseAlias> = emptyList(), onDone: (() -> Unit)? = null,
+) = Suggesting(label, value, remember(value, known, aliases) { known.offered(value, aliases) }, onChange, onChange, placeholder, modifier, onDone)
 
 @Composable
 private fun Suggesting(

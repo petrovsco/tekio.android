@@ -20,11 +20,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import fyi.tekio.api.CardioDraft
 import fyi.tekio.api.Entry
 import fyi.tekio.api.Logged
+import fyi.tekio.api.MobilityDraft
 import fyi.tekio.api.SetText
 import fyi.tekio.api.SportDraft
+import fyi.tekio.api.StretchDraft
+import fyi.tekio.api.once
 import fyi.tekio.api.plain
 import fyi.tekio.api.problem
 import fyi.tekio.api.sets
@@ -52,6 +56,7 @@ private fun EntryForm(model: AppModel, logged: Logged<*>) = when (val entry = lo
     is Entry.Donation -> DonationForm(model, logged, entry)
     is Entry.Cardio -> CardioForm(model, logged, entry)
     is Entry.Sport -> SportForm(model, logged, entry)
+    is Entry.Mobility -> MobilityForm(model, logged, entry)
 }
 
 /** @param changed what the fields now say, or null while one of them does not
@@ -210,5 +215,28 @@ private fun SportForm(model: AppModel, logged: Logged<*>, entry: Entry.Sport) {
     // Another name here is a correction, so it brings nothing with it.
     Form(model, logged, "Edit Sport Session", rows?.let { d.entry(it.sportTypes) }) {
         if (rows != null) SportFields(d, d.day ?: entry.date, rows, { d = d.copy(sport = it) }) { d = it }
+    }
+}
+
+@Composable
+private fun MobilityForm(model: AppModel, logged: Logged<*>, entry: Entry.Mobility) {
+    var d by remember { mutableStateOf(MobilityDraft(entry)) }
+    val known = remember { model.rows?.mobility.orEmpty().flatMap { m -> m.exercises.map { it.name } }.once() }
+    Form(model, logged, "Edit Mobility Session", d.entry()) {
+        DateField("Date", d.day ?: entry.date, { d = d.copy(day = it) })
+        for ((i, s) in d.stretches.withIndex()) {
+            Column(Modifier.zIndex((d.stretches.size - i).toFloat())) {
+                Row(Modifier.zIndex(1f).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StretchName(i, s, "Exercise", known, model.rows?.exerciseAliases.orEmpty(), Modifier.weight(1f)) { d = d.with(i, s.copy(name = it)) }
+                    SmallGlyph(Glyph.Trash, "Remove exercise ${i + 1}") { d = d.copy(stretches = d.stretches.filterIndexed { j, _ -> j != i }) }
+                }
+                Row(Modifier.padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StretchMinutes("Exercise ${i + 1}", s, "Duration (min)", Modifier.weight(1f)) { d = d.with(i, it) }
+                    Field("Exercise ${i + 1}, notes", s.notes, { d = d.with(i, s.copy(notes = it)) }, Modifier.weight(1f), bare = true, placeholder = "Notes (opt.)")
+                }
+                Hairline(ink = Ink.hairline)
+            }
+        }
+        Underlined("+ Add exercise") { d = d.copy(stretches = d.stretches + StretchDraft()) }
     }
 }

@@ -46,18 +46,21 @@ class LiftNames(view: LiftsView) {
     /** The first lifts that what was typed so far could still become. */
     fun suggest(typed: String): List<Match> {
         val key = nameKey(typed)
-        return offered.asSequence().filter { it.name != typed }.mapNotNull { l ->
-            val own = nameKey(l.name)
-            if (key in own) return@mapNotNull Match(l.name)
-            val via = l.spellings.find { key in nameKey(it) } ?: return@mapNotNull null
-            // The spelling is there to explain a row that would look like a
-            // guess; a plural or a suffix explains nothing.
-            val said = nameKey(via)
-            Match(l.name, via.takeUnless { said.startsWith(own) || own.startsWith(said) })
-        }.take(SUGGESTED).toList()
+        return offered.asSequence().filter { it.name != typed }.mapNotNull { match(it.name, it.spellings, key, ::nameKey) }.take(SUGGESTED).toList()
     }
+}
 
-    private companion object {
-        const val SUGGESTED = 8
-    }
+/** How many rows a field offers under itself. */
+internal const val SUGGESTED = 8
+
+/** The row a name makes under what is typed: while `key` is in it, or in one of
+ *  its spellings, and none otherwise. */
+internal fun match(name: String, spellings: List<String>, key: String, keyed: (String) -> String): LiftNames.Match? {
+    val own = keyed(name)
+    if (key in own) return LiftNames.Match(name)
+    val via = spellings.find { key in keyed(it) } ?: return null
+    // The spelling is there to explain a row that would look like a guess; a
+    // plural or a suffix explains nothing.
+    val said = keyed(via)
+    return LiftNames.Match(name, via.takeUnless { said.startsWith(own) || own.startsWith(said) })
 }

@@ -6,14 +6,17 @@ import androidx.compose.runtime.setValue
 import fyi.tekio.api.CardioDraft
 import fyi.tekio.api.Entry
 import fyi.tekio.api.Logged
+import fyi.tekio.api.MobilityDraft
 import fyi.tekio.api.PlanKind
 import fyi.tekio.api.SignedOut
 import fyi.tekio.api.SportDraft
 import fyi.tekio.api.cardio
 import fyi.tekio.api.minutesTyped
+import fyi.tekio.api.mobility
 import fyi.tekio.api.sport
 import fyi.tekio.api.synced
 import fyi.tekio.client.models.CardioProgressView.Lens
+import fyi.tekio.client.models.MobilityView
 import fyi.tekio.client.models.PlannedSession
 import fyi.tekio.client.models.StartRows
 
@@ -65,20 +68,53 @@ class SessionForm(private val model: AppModel) {
             is Entry.Sport -> rows.synced(entry)
             else -> null
         }
-        val ticks = plan
-        model.write({ to ->
-            val id = if (synced == null) to.add(entry) else synced.id.also { to.edit(it, synced.entry) }
-            // The session is logged whether or not its plan could be ticked, so
-            // that is no reason to log it again.
-            if (ticks != null) try {
-                to.sessionLogged(ticks.id, id)
-            } catch (e: SignedOut) {
-                throw e
-            } catch (_: Exception) {
-            }
-        }, if (synced == null) "Session logged!" else "Merged with the synced session") {
+        model.log(entry, plan, synced) {
             if (entry is Entry.Sport) sport = sport.logged() else cardio = cardio.logged()
             from = null
         }
     }
 }
+
+/** The Mobility screen's log form. */
+class MobilityForm(private val model: AppModel) {
+    var draft by mutableStateOf(MobilityDraft())
+
+    /** The plan the form was filled from (RFC 0104). */
+    var plan by mutableStateOf<PlannedSession?>(null)
+        private set
+
+    /** @param view knows what each stretch works. */
+    fun fill(p: PlannedSession, view: MobilityView?) {
+        draft = p.mobility(view)
+        plan = p
+    }
+
+    fun unlink() {
+        plan = null
+    }
+
+    fun save() {
+        val entry = draft.entry() ?: return model.say(
+            if (draft.stretches.all { it.ok }) "Name a stretch and type its minutes first." else "Minutes take a number.",
+        )
+        model.log(entry, plan) {
+            draft = draft.logged()
+            plan = null
+        }
+    }
+}
+
+/** Logs what a form holds, and ticks the plan it was filled from.
+ *
+ *  @param synced the session the watch already sent, which this one completes. */
+private fun AppModel.log(entry: Entry, plan: PlannedSession?, synced: Logged<*>? = null, then: () -> Unit) = write({ to ->
+    val id = if (synced == null) to.add(entry) else synced.id.also { to.edit(it, synced.entry) }
+    // The session is logged whether or not its plan could be ticked, so that is
+    // no reason to log it again.
+    if (plan != null) try {
+        to.sessionLogged(plan.id, id)
+    } catch (e: SignedOut) {
+        throw e
+    } catch (_: Exception) {
+    }
+}, if (synced == null) "Session logged!" else "Merged with the synced session") { then() }

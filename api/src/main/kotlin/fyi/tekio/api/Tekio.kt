@@ -12,6 +12,8 @@ import fyi.tekio.client.models.ApiDonationsPostRequest
 import fyi.tekio.client.models.ApiPlansLiftsIdLoggedPutRequest
 import fyi.tekio.client.models.ApiPlansLiftsPatchRequest
 import fyi.tekio.client.models.ApiPlansLiftsPostRequest
+import fyi.tekio.client.models.ApiMobilityPostRequest
+import fyi.tekio.client.models.ApiMobilityPostRequestExercisesInner
 import fyi.tekio.client.models.ApiPlansSessionsPostRequest
 import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
 import fyi.tekio.client.models.ApiSaunaPostRequest
@@ -30,6 +32,7 @@ import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MobilityView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
@@ -155,6 +158,7 @@ class Tekio(
     override fun weights(date: String): WeightsView = authed { api.getWeightsView(date) }
     override fun lift(exercise: String, entry: String?, date: String): LiftView = authed { api.getLiftView(date, exercise, entry) }
     override fun cardio(date: String): CardioView = authed { api.getCardioView(date) }
+    override fun mobility(date: String): MobilityView = authed { api.getMobilityView(date) }
     override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
         authed { api.getCardioProgress(date, LensGetCardioProgress.entries.first { it.value == lens.value }, filter) }
     override fun oneRepMax(sets: List<LiftSet>): OneRepMax? = authed { api.askOneRepMax(AskOneRepMaxRequest(sets)).oneRepMax }
@@ -171,6 +175,7 @@ class Tekio(
             is Entry.Donation -> api.apiDonationsPost(entry.sent()).id
             is Entry.Cardio -> api.apiCardioPost(entry.sent()).id
             is Entry.Sport -> api.apiSportPost(entry.sent()).id
+            is Entry.Mobility -> api.apiMobilityPost(entry.sent()).id
         }
     }
 
@@ -184,6 +189,7 @@ class Tekio(
             is Entry.Donation -> api.apiDonationsIdPut(id, entry.sent())
             is Entry.Cardio -> api.apiCardioIdPut(id, entry.sent())
             is Entry.Sport -> api.apiSportIdPut(id, entry.sent())
+            is Entry.Mobility -> api.apiMobilityIdPut(id, entry.sent())
         }
     }
 
@@ -197,6 +203,7 @@ class Tekio(
             is Entry.Donation -> api.apiDonationsIdDelete(id)
             is Entry.Cardio -> api.apiCardioIdDelete(id)
             is Entry.Sport -> api.apiSportIdDelete(id)
+            is Entry.Mobility -> api.apiMobilityIdDelete(id)
         }
     }
 
@@ -295,6 +302,9 @@ private fun Entry.Sport.sent() = ApiSportPostRequest(
     date, sport, withTrainer, quality, notes, minutes, avgHr, competitors,
     result?.let { r -> ApiSportPostRequest.Result.entries.first { it.value == r.value } }, teammates,
     newSport?.let { ApiSportPostRequestNewSport(it.hasCompetitor, it.hasTeammate) },
+)
+private fun Entry.Mobility.sent() = ApiMobilityPostRequest(
+    date, stretches.map { ApiMobilityPostRequestExercisesInner(it.name, it.minutes, it.notes, it.muscles.ifEmpty { null }) },
 )
 private fun Entry.Donation.sent() =
     ApiDonationsPostRequest(date, ApiDonationsPostRequest.Type.entries.first { it.value == type.value }, notes)

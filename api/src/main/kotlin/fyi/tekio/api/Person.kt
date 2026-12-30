@@ -9,6 +9,7 @@ import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MobilityView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
@@ -59,6 +60,9 @@ interface Person {
 
     /** The chart of the sessions a lens and a filter admit, in every time frame. */
     fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String = Days.today()): CardioProgressView
+
+    /** The week's stretching against its target, each stretch over time and every session. */
+    fun mobility(date: String = Days.today()): MobilityView
 
     /** The one-rep max these sets support, or null when none does. */
     fun oneRepMax(sets: List<LiftSet>): OneRepMax?

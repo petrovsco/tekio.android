@@ -74,6 +74,7 @@ private fun Shell(model: AppModel) {
                         Tab.Home -> HomeScreen(model)
                         Tab.Weights -> WeightsScreen(model)
                         Tab.Cardio -> CardioScreen(model)
+                        Tab.Mobility -> MobilityScreen(model)
                         else -> NotHereYet(tab)
                     }
                 }
@@ -107,9 +108,12 @@ private fun Shell(model: AppModel) {
 /** What each tab can add to a day of the week, in its own sheet. */
 private val Tab.adds: List<Pair<String, (String) -> Sheet>> get() = when (this) {
     Tab.Weights -> listOf("Lift" to { Sheet.Lift(day = it) })
-    Tab.Cardio -> listOf(PlanKind.Cardio, PlanKind.Sport).map { kind -> kind.label to { day -> Sheet.Session(kind, day = day) } }
+    Tab.Cardio -> sessions(PlanKind.Cardio, PlanKind.Sport)
+    Tab.Mobility -> sessions(PlanKind.Mobility)
     else -> emptyList()
 }
+
+private fun sessions(vararg kinds: PlanKind) = kinds.map { kind -> kind.label to { day: String -> Sheet.Session(kind, day = day) } }
 
 /** Under something that is open: a screen reader stays with what is on top. */
 private fun Modifier.covered(by: Boolean): Modifier = if (by) clearAndSetSemantics { } else this

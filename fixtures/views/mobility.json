@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-28",
+ "volume": {
+  "title": "This week's stretch volume",
+  "target": "Target: 5 min per muscle group / week",
+  "rows": [
+   {
+    "muscle": "Forearms",
+    "value": "0 / 5 min",
+    "pct": 0,
+    "met": false
+   },
+   {
+    "muscle": "Hamstrings",
+    "value": "0 / 5 min",
+    "pct": 0,
+    "met": false
+   },
+   {
+    "muscle": "Lats",
+    "value": "0 / 5 min",
+    "pct": 0,
+    "met": false
+   },
+   {
+    "muscle": "Glutes",
+    "value": "3 / 5 min",
+    "pct": 60,
+    "met": false
+   },
+   {
+    "muscle": "Hip Flexors",
+    "value": "6 / 5 min",
+    "pct": 100,
+    "met": true
+   },
+   {
+    "muscle": "Quadriceps",
+    "value": "6 / 5 min",
+    "pct": 100,
+    "met": true
+   }
+  ]
+ },
+ "stretches": [
+  {
+   "name": "Ankle Rocks",
+   "muscles": [],
+   "points": [
+    {
+     "key": "mo3",
+     "label": "23 Dec",
+     "minutes": 3
+    }
+   ]
+  },
+  {
+   "name": "Couch Stretch",
+   "muscles": [
+    "Hip Flexors",
+    "Quadriceps"
+   ],
+   "points": [
+    {
+     "key": "mo6",
+     "label": "4 Dec",
+     "minutes": 2
+    },
+    {
+     "key": "mo5",
+     "label": "12 Dec",
+     "minutes": 4
+    },
+    {
+     "key": "mo4",
+     "label": "19 Dec",
+     "minutes": 4
+    },
+    {
+     "key": "mo3",
+     "label": "23 Dec",
+     "minutes": 5
+    },
+    {
+     "key": "mo1",
+     "label": "28 Dec",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "name": "Dead Hang",
+   "muscles": [
+    "Lats",
+    "Forearms"
+   ],
+   "points": [
+    {
+     "key": "mo2",
+     "label": "26 Dec",
+     "minutes": 1.5
+    }
+   ]
+  },
+  {
+   "name": "Hamstring Fold",
+   "muscles": [
+    "Hamstrings"
+   ],
+   "points": [
+    {
+     "key": "mo5",
+     "label": "12 Dec",
+     "minutes": 3
+    },
+    {
+     "key": "mo2",
+     "label": "26 Dec",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "name": "Pigeon",
+   "muscles": [
+    "Glutes"
+   ],
+   "points": [
+    {
+     "key": "mo4",
+     "label": "19 Dec",
+     "minutes": 4
+    },
+    {
+     "key": "mo1",
+     "label": "28 Dec",
+     "minutes": 3
+    }
+   ]
+  }
+ ],
+ "sessions": [
+  {
+   "id": "mo1",
+   "date": "2026-12-28",
+   "day": "Today",
+   "total": "9 min total",
+   "stretches": [
+    {
+     "name": "Couch Stretch",
+     "value": "6 min",
+     "notes": null,
+     "muscles": "Hip Flexors, Quadriceps"
+    },
+    {
+     "name": "Pigeon",
+     "value": "3 min",
+     "notes": "left side tighter",
+     "muscles": "Glutes"
+    }
+   ]
+  },
+  {
+   "id": "mo2",
+   "date": "2026-12-26",
+   "day": "26 Dec",
+   "total": "5.5 min total",
+   "stretches": [
+    {
+     "name": "Hamstring Fold",
+     "value": "4 min",
+     "notes": null,
+     "muscles": "Hamstrings"
+    },
+    {
+     "name": "Dead Hang",
+     "value": "1.5 min",
+     "notes": null,
+     "muscles": "Lats, Forearms"
+    }
+   ]
+  },
+  {
+   "id": "mo3",
+   "date": "2026-12-23",
+   "day": "23 Dec",
+   "total": "8 min total",
+   "stretches": [
+    {
+     "name": "Couch Stretch",
+     "value": "5 min",
+     "notes": null,
+     "muscles": "Hip Flexors, Quadriceps"
+    },
+    {
+     "name": "Ankle Rocks",
+     "value": "3 min",
+     "notes": null,
+     "muscles": null
+    }
+   ]
+  },
+  {
+   "id": "mo4",
+   "date": "2026-12-19",
+   "day": "19 Dec",
+   "total": "8 min total",
+   "stretches": [
+    {
+     "name": "Couch Stretch",
+     "value": "4 min",
+     "notes": null,
+     "muscles": "Hip Flexors, Quadriceps"
+    },
+    {
+     "name": "Pigeon",
+     "value": "4 min",
+     "notes": null,
+     "muscles": "Glutes"
+    }
+   ]
+  },
+  {
+   "id": "mo5",
+   "date": "2026-12-12",
+   "day": "12 Dec",
+   "total": "7 min total",
+   "stretches": [
+    {
+     "name": "Couch Stretch",
+     "value": "4 min",
+     "notes": null,
+     "muscles": "Hip Flexors, Quadriceps"
+    },
+    {
+     "name": "Hamstring Fold",
+     "value": "3 min",
+     "notes": null,
+     "muscles": "Hamstrings"
+    }
+   ]
+  },
+  {
+   "id": "mo6",
+   "date": "2026-12-04",
+   "day": "4 Dec",
+   "total": "2 min total",
+   "stretches": [
+    {
+     "name": "Couch Stretch",
+     "value": "2 min",
+     "notes": null,
+     "muscles": "Hip Flexors, Quadriceps"
+    }
+   ]
+  }
+ ]
+}

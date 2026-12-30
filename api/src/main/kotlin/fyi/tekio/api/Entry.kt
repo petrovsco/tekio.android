@@ -5,6 +5,7 @@ import fyi.tekio.client.models.CardioEntry
 import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.ExposureBout
 import fyi.tekio.client.models.LiftSet
+import fyi.tekio.client.models.MobilityEntry
 import fyi.tekio.client.models.MovementAreaChoicesInner
 import fyi.tekio.client.models.SleepEntry
 import fyi.tekio.client.models.SportEntry
@@ -62,6 +63,11 @@ sealed interface Entry {
         val newSport: SportType? = null,
     ) : Entry
 
+    data class Mobility(override val date: String, val stretches: List<Stretch>) : Entry
+
+    /** @property muscles the muscle groups it works, as the API names them. */
+    data class Stretch(val name: String, val minutes: Double, val notes: String = "", val muscles: List<String> = emptyList())
+
     data class Donation(override val date: String, val type: DonationEntry.Type, val notes: String = "") : Entry
 }
 
@@ -74,4 +80,5 @@ fun SleepEntry.logged() = Logged(id, Entry.Sleep(date, hours, quality, notes))
 fun BodyweightEntry.logged() = Logged(id, Entry.Weight(date, weight))
 fun CardioEntry.logged() = Logged(id, Entry.Cardio(date, type, duration, distance, avgHr, format, boutSeconds, notes))
 fun SportEntry.logged() = Logged(id, Entry.Sport(date, sport, withTrainer == true, rating, duration, avgHr, competitorNames, result, teammateNames, notes.orEmpty()))
+fun MobilityEntry.logged() = Logged(id, Entry.Mobility(date, exercises.map { Entry.Stretch(it.name, it.duration, it.notes.orEmpty(), it.muscleGroups.orEmpty()) }))
 fun DonationEntry.logged() = Logged(id, Entry.Donation(date, type, notes.orEmpty()))

@@ -27,6 +27,7 @@ import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
+import fyi.tekio.client.models.MobilityView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
@@ -75,6 +76,7 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data class Week(val start: String) : Ask<WeekView>({ it.week(start) })
     data object Cardio : Ask<CardioView>({ it.cardio() })
     data class CardioProgress(val lens: CardioProgressView.Lens, val filter: String) : Ask<CardioProgressView>({ it.cardioProgress(lens, filter) })
+    data object Mobility : Ask<MobilityView>({ it.mobility() })
     data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
 }
 
@@ -157,6 +159,10 @@ class AppModel(
     var sessions by mutableStateOf(SessionForm(this))
         private set
 
+    /** The Mobility screen's log form. */
+    var stretching by mutableStateOf(MobilityForm(this))
+        private set
+
     /** The cards folded on this phone. */
     var folded by mutableStateOf(store?.read(FOLDED).orEmpty().split(' ').filter { it.isNotEmpty() }.toSet())
         private set
@@ -224,6 +230,7 @@ class AppModel(
         // The sample is nobody's, so nothing typed into it is kept.
         log.open(to.email.takeIf { to === tekio })
         sessions = SessionForm(this)
+        stretching = MobilityForm(this)
         opened()
     }
 
@@ -250,6 +257,7 @@ class AppModel(
     private fun leave(forget: Boolean = false) {
         log.close(forget && person === tekio)
         sessions = SessionForm(this)
+        stretching = MobilityForm(this)
         working.values.forEach { it.cancel() }
         working.clear()
         person = null

@@ -19,6 +19,7 @@ import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MobilityView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
@@ -57,6 +58,7 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
         view("muscle-lifts", MapSerializer(String.serializer(), MuscleLiftsView.serializer())).getValue(name)
     override fun weights(date: String): WeightsView = view("weights", WeightsView.serializer())
     override fun cardio(date: String): CardioView = view("cardio", CardioView.serializer())
+    override fun mobility(date: String): MobilityView = view("mobility", MobilityView.serializer())
     override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
         view("cardio-progress", MapSerializer(String.serializer(), CardioProgressView.serializer())).getValue("${lens.value}|$filter")
     override fun lift(exercise: String, entry: String?, date: String): LiftView =
