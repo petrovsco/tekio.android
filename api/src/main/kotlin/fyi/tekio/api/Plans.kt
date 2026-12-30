@@ -23,6 +23,7 @@ enum class PlanKind(val label: String, val tab: String) {
  *  @property targets what to aim at, one chip each.
  *  @property summary the name with its targets, on one line.
  *  @property brief what a folded day of the week prints.
+ *  @property notes what the person or their agent wrote beside it.
  *  @property group the superset it is planned in (RFC 0106).
  *  @property lift the plan itself, or [session]. */
 data class Plan(
@@ -35,6 +36,7 @@ data class Plan(
     val brief: String,
     val byAgent: Boolean,
     val logged: Boolean,
+    val notes: String? = null,
     val group: String? = null,
     val lift: PlannedExercise? = null,
     val session: PlannedSession? = null,
@@ -58,7 +60,7 @@ private fun PlannedExercise.plan(): Plan {
     val each = if (sets.size > 1 && sets.distinct().size == 1) "${sets.size}×${sets[0]}" else sets.joinToString()
     return Plan(
         id, date, PlanKind.Lifts, exercise, sets, "$exercise $each".trim(), exercise,
-        plannedBy == PlannedExercise.PlannedBy.AGENT, loggedAs != null, supersetId, lift = this,
+        plannedBy == PlannedExercise.PlannedBy.AGENT, loggedAs != null, group = supersetId, lift = this,
     )
 }
 
@@ -87,13 +89,13 @@ private fun PlannedSession.plan(logged: Boolean): Plan {
         title, targets, summary,
         if (!mobility) summary
         else "Mobility · ${moves.size} ${if (moves.size == 1) "stretch" else "stretches"}" + if (minutes > 0) " · ${plain(minutes)} min" else "",
-        plannedBy == PlannedSession.PlannedBy.AGENT, logged, session = this,
+        plannedBy == PlannedSession.PlannedBy.AGENT, logged, notes?.ifBlank { null }, session = this,
     )
 }
 
-/** "4:00", or "1:05:00" from an hour on. */
-private fun clock(seconds: Int): String =
-    if (seconds >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds % 3600 / 60, seconds % 60)
+/** "4:00", or "1:05:00" from an hour on, unless only minutes are asked for. */
+internal fun clock(seconds: Int, hours: Boolean = true): String =
+    if (hours && seconds >= 3600) String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds % 3600 / 60, seconds % 60)
     else String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60)
 
 /** Whether a session plan has become work: logged from its card, or, for cardio

@@ -43,6 +43,9 @@ object Ink {
     val noData = Color(0xFFEEEEEC)
     val outline = Color(0xFFC9C9C7)
 
+    /** A chart's second line (§9); there is no third. */
+    val second = Color(0xFFC9C9C7)
+
     /** Planned, not done yet (RFC 0098): an edge and a ground, never a fill. */
     val planned = Color(0xFFD4A017)
     val plannedTint = Color(0xFFFDF6DC)

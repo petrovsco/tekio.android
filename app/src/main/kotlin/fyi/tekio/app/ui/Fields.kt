@@ -135,3 +135,10 @@ fun Rating(label: String, value: Int?, onPick: (Int?) -> Unit) {
         }
     }
 }
+
+/** A rating as a history row prints it: the same squares, small. */
+@Composable
+fun RatingRead(value: Int) = Row(Modifier.semantics { contentDescription = "Quality $value of 5" }, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+    val shape = RoundedCornerShape(1.dp)
+    for (s in 1..5) Box(Modifier.size(8.dp).background(if (s <= value) Ink.primary else Ink.card, shape).framed(if (s <= value) Ink.primary else Ink.edge, shape))
+}

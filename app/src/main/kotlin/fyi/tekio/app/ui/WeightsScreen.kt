@@ -120,13 +120,13 @@ private fun Progress(model: AppModel, exercises: List<String>, picked: String?, 
             SelectField("Exercise", exercise, exercises, { it }, onPick, Modifier.padding(bottom = 12.dp), bare = true)
             if (lift != null) {
                 val points = lift.progress.points.map {
-                    it.label to when (metric) {
+                    Spot(it.label, when (metric) {
                         Metric.MaxKg -> it.maxWeight
                         Metric.Volume -> it.volume
                         Metric.Longest -> it.longest
-                    }
+                    })
                 }
-                LineChart(points, metric.says) { "${plain(it)} ${metric.unit}" }
+                LineChart(points, metric.says, { "${plain(it)} ${metric.unit}" })
             } else if (failed) ReadFailed("Your progress", { model.read(ask) })
             // The chart's height is kept while its lift is on its way.
             else Box(Modifier.height(170.dp))

@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -29,26 +28,20 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -92,7 +85,7 @@ fun LogCard(model: AppModel, onShow: (String) -> Unit, toTop: () -> Unit, modifi
             // The switcher shows once a lift is on the form, so another one can join it.
             if (draft.lifts.size > 1 || lift.touched) Switcher(form, onShow, toTop)
             val plan = form.planOf(lift)
-            plan?.let { FromPlan(it, lift, form) }
+            plan?.let { FromPlan(it.exercise) { BackToPlan(lift, form) } }
             Column(Modifier.zIndex(1f).padding(bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(Modifier.zIndex(1f)) {
                     FieldLabel("Exercise")
@@ -122,32 +115,15 @@ fun LogCard(model: AppModel, onShow: (String) -> Unit, toTop: () -> Unit, modifi
     }
 }
 
-/** The plan the form was filled from (RFC 0098), and the way back to it. Sets
- *  already in the log would come out with it, so that is asked first. */
+/** The way back to the plan the form was filled from (RFC 0098). Sets already in
+ *  the log would come out with it, so that is asked first. */
 @Composable
-private fun FromPlan(plan: PlannedExercise, lift: DraftLift, form: LogForm) {
+private fun BackToPlan(lift: DraftLift, form: LogForm) {
     var asks by remember(lift.id) { mutableStateOf(false) }
-    Row(
-        Modifier.padding(bottom = 10.dp).fillMaxWidth().background(Ink.plannedTint, corner).dashed(Ink.planned).padding(horizontal = 11.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        val words = type(11, Ink.secondary, line = 1.375)
-        // One line always: a long name is cut short, never the way back.
-        Text(
-            buildAnnotatedString {
-                append("From today's plan: ")
-                withStyle(SpanStyle(Ink.primary, fontWeight = FontWeight.Bold)) { append(plan.exercise) }
-            },
-            style = words, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-        )
-        if (asks) {
-            Text("Take ${lift.ticked} logged set${if (lift.ticked == 1) "" else "s"} out?", style = words)
-            YesNo({ asks = false; form.backToPlan() }, { asks = false })
-        } else Text(
-            "Back to plan", style = words.copy(color = Ink.label),
-            modifier = Modifier.clickable(role = Role.Button) { if (lift.ticked > 0) asks = true else form.backToPlan() },
-        )
-    }
+    if (asks) {
+        Text("Take ${lift.ticked} logged set${if (lift.ticked == 1) "" else "s"} out?", style = type(11, Ink.secondary, line = 1.375))
+        YesNo({ asks = false; form.backToPlan() }, { asks = false })
+    } else Quiet("Back to plan") { if (lift.ticked > 0) asks = true else form.backToPlan() }
 }
 
 /** What the API says of the lift on the form, or null while it has no past.
@@ -243,51 +219,6 @@ fun Modifier.dashed(ink: Color, corner: Dp = 3.dp) = drawBehind {
         Stroke(line, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3 * line, 3 * line))),
     )
 }
-
-/** A typed name, and under it the lifts it could still become. */
-@Composable
-fun NameField(value: String, names: LiftNames?, onChange: (String) -> Unit, onPick: (String) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    val focus = LocalFocusManager.current
-    val found = remember(value, names) { names?.suggest(value).orEmpty() }
-    Box(Modifier.zIndex(1f).onFocusChanged { open = it.hasFocus }) {
-        Field("Exercise", value, { onChange(it); open = true }, bare = true, placeholder = "e.g. Bench Press", onDone = focus::clearFocus)
-        if (open && found.isNotEmpty()) Under {
-            Column(Modifier.fillMaxWidth().background(Ink.card, corner).framed(Ink.primary, corner)) {
-                for (m in found) {
-                    Text(
-                        buildAnnotatedString {
-                            append(m.name)
-                            // Why this row is here, so picking it never feels like the app's guess.
-                            m.via?.let {
-                                withStyle(SpanStyle(color = Ink.secondary)) {
-                                    append(" · matched ")
-                                    withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(it) }
-                                }
-                            }
-                        },
-                        style = type(12, line = XS),
-                        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button) {
-                            onPick(m.name)
-                            open = false
-                            focus.clearFocus()
-                        }.padding(horizontal = 10.dp, vertical = 8.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** Content laid over whatever follows, 4 dp under its box, so that opening it
- *  moves nothing. */
-@Composable
-private fun BoxScope.Under(content: @Composable () -> Unit) = Box(
-    Modifier.align(Alignment.BottomStart).layout { it, limits ->
-        val list = it.measure(limits.copy(minHeight = 0, maxHeight = Constraints.Infinity))
-        layout(list.width, 0) { list.place(0, 4.dp.roundToPx()) }
-    },
-) { content() }
 
 /** The sessions the sets can be filled from (RFC 0117), and the one quoted. */
 @OptIn(ExperimentalLayoutApi::class)

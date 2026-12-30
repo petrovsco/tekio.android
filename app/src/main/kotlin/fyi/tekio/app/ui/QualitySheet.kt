@@ -1,6 +1,7 @@
 package fyi.tekio.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.graphics.Color
@@ -35,23 +37,25 @@ fun QualitySheet(model: AppModel, sheet: Sheet.Quality) {
         if (view == null) return@BottomSheet
         if (view.rows.isNotEmpty()) {
             Hairline()
-            view.rows.forEach { SessionRow(it) }
+            view.rows.forEach { SessionRow(model, it) }
         }
         view.last?.let {
             Text(it.label, style = Type.label(9, 0.1), modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
             Hairline()
-            SessionRow(it.row)
+            SessionRow(model, it.row)
         }
         Text(
-            "Cardio and sport sessions, classified the way the tile counts them.",
+            "Cardio and sport sessions, classified the way the tile counts them. Tap one to correct it.",
             style = type(9, Ink.label).merge(pretty), modifier = Modifier.padding(top = 10.dp),
         )
     }
 }
 
 @Composable
-private fun SessionRow(r: QualitySessionRow) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun SessionRow(model: AppModel, r: QualitySessionRow) {
+    // What it corrects is the log's own row, once that is here.
+    val entry = model.logged(r.kind == QualitySessionRow.Kind.SPORT, r.id)
+    Row(Modifier.fillMaxWidth().clickable(entry != null, role = Role.Button) { entry?.let(model::edit) }.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f).alignByBaseline()) {
             Text(r.name, style = type(12, weight = FontWeight.SemiBold, line = XS), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(

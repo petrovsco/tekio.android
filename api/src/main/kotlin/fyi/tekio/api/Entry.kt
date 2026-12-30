@@ -1,11 +1,14 @@
 package fyi.tekio.api
 
 import fyi.tekio.client.models.BodyweightEntry
+import fyi.tekio.client.models.CardioEntry
 import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.ExposureBout
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.MovementAreaChoicesInner
 import fyi.tekio.client.models.SleepEntry
+import fyi.tekio.client.models.SportEntry
+import fyi.tekio.client.models.SportType
 import fyi.tekio.client.models.WeightEntry
 
 /** What can be logged, one row of one log. The API says what it means for the
@@ -32,6 +35,33 @@ sealed interface Entry {
 
     data class Weight(override val date: String, val kg: Double) : Entry
 
+    data class Cardio(
+        override val date: String,
+        val type: CardioEntry.Type,
+        val minutes: Double,
+        val km: Double? = null,
+        val avgHr: Int? = null,
+        val format: CardioEntry.Format? = null,
+        val boutSeconds: Int? = null,
+        val notes: String? = null,
+    ) : Entry
+
+    /** A game or a practice. `newSport` says what a sport typed for the first
+     *  time records; the API ignores it for one it knows. */
+    data class Sport(
+        override val date: String,
+        val sport: String,
+        val withTrainer: Boolean = false,
+        val quality: Int? = null,
+        val minutes: Double? = null,
+        val avgHr: Int? = null,
+        val competitors: List<String>? = null,
+        val result: SportEntry.Result? = null,
+        val teammates: List<String>? = null,
+        val notes: String = "",
+        val newSport: SportType? = null,
+    ) : Entry
+
     data class Donation(override val date: String, val type: DonationEntry.Type, val notes: String = "") : Entry
 }
 
@@ -42,4 +72,6 @@ fun WeightEntry.logged() = Logged(id, Entry.Lift(date, exercise, sets, supersetI
 fun ExposureBout.logged(kind: Entry.Bout.Kind) = Logged(id, Entry.Bout(kind, date, duration, tempC, notes))
 fun SleepEntry.logged() = Logged(id, Entry.Sleep(date, hours, quality, notes))
 fun BodyweightEntry.logged() = Logged(id, Entry.Weight(date, weight))
+fun CardioEntry.logged() = Logged(id, Entry.Cardio(date, type, duration, distance, avgHr, format, boutSeconds, notes))
+fun SportEntry.logged() = Logged(id, Entry.Sport(date, sport, withTrainer == true, rating, duration, avgHr, competitorNames, result, teammateNames, notes.orEmpty()))
 fun DonationEntry.logged() = Logged(id, Entry.Donation(date, type, notes.orEmpty()))

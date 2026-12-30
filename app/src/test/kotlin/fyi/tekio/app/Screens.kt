@@ -22,6 +22,7 @@ import fyi.tekio.api.Refused
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.logged
 import fyi.tekio.app.ui.App
+import fyi.tekio.client.models.CardioEntry
 import fyi.tekio.client.models.BodyweightEntry
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.DonationEntry
@@ -105,6 +106,7 @@ abstract class Screens {
         override fun rows() = rows
         // A lift's entry is really there afterwards: the form asks.
         override fun add(entry: Entry): String = write(entry) { "new${++made}" }.also { id ->
+            if (entry is Entry.Cardio) rows = rows.copy(cardio = listOf(CardioEntry(entry.date, entry.type, entry.minutes, id)) + rows.cardio)
             if (entry is Entry.Lift) rows = rows.copy(weights = listOf(WeightEntry(id, entry.date, entry.exercise, entry.sets, entry.supersetId)) + rows.weights)
         }
         override fun edit(id: String, entry: Entry) = write(id to entry, Unit)
@@ -117,6 +119,12 @@ abstract class Screens {
         }
         override fun editPlan(id: String, plan: LiftPlan, superset: String?, alone: Boolean) = write(listOf(id, plan, if (alone) "alone" else superset), Unit).also {
             plan(id) { it.copy(date = plan.date, exercise = plan.exercise, targets = plan.targets, supersetId = if (alone) null else superset ?: it.supersetId) }
+        }
+        override fun addPlan(session: PlannedSession) = write(session, Unit).also {
+            rows = rows.copy(sessionPlans = rows.sessionPlans + session.copy(id = "plan${++made}"))
+        }
+        override fun sessionLogged(plan: String, entry: String) = write("$plan is $entry", Unit).also {
+            rows = rows.copy(sessionPlans = rows.sessionPlans.map { if (it.id == plan) it.copy(loggedAs = entry) else it })
         }
         override fun editPlan(id: String, session: PlannedSession) = write(id to session, Unit).also {
             rows = rows.copy(sessionPlans = rows.sessionPlans.map { if (it.id == id) session else it })

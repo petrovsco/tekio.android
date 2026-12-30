@@ -459,20 +459,114 @@
  ],
  "cardio": [
   {
-   "id": "c1",
-   "date": "2026-12-24",
-   "type": "Running",
-   "duration": 40,
-   "distance": 7,
-   "avgHr": 150
-  },
-  {
    "id": "c2",
    "date": "2026-12-27",
    "type": "Cycling",
    "duration": 62.5,
    "distance": 24,
    "avgHr": 128
+  },
+  {
+   "id": "c1",
+   "date": "2026-12-24",
+   "type": "Running",
+   "duration": 40,
+   "distance": 7,
+   "avgHr": 150,
+   "format": "intervals",
+   "boutSeconds": 240,
+   "notes": "Four by four",
+   "source": "garmin",
+   "maxHr": 176,
+   "aerobicTe": 3.9,
+   "anaerobicTe": 1.2,
+   "trainingEffectLabel": "VO2MAX"
+  },
+  {
+   "id": "cy0",
+   "date": "2026-11-29",
+   "type": "Cycling",
+   "duration": 75,
+   "distance": 29.5,
+   "avgHr": 126,
+   "format": "steady"
+  },
+  {
+   "id": "cr0",
+   "date": "2026-11-26",
+   "type": "Running",
+   "duration": 35,
+   "distance": 6.1,
+   "avgHr": 149
+  },
+  {
+   "id": "cr1",
+   "date": "2026-11-19",
+   "type": "Running",
+   "duration": 48,
+   "distance": 8.2,
+   "avgHr": 151
+  },
+  {
+   "id": "cr2",
+   "date": "2026-11-12",
+   "type": "Running",
+   "duration": 30,
+   "distance": 5.3,
+   "avgHr": 158
+  },
+  {
+   "id": "cw0",
+   "date": "2026-11-05",
+   "type": "Indoor Rowing",
+   "duration": 20
+  },
+  {
+   "id": "cr3",
+   "date": "2026-10-29",
+   "type": "Running",
+   "duration": 42,
+   "distance": 7,
+   "avgHr": 147
+  },
+  {
+   "id": "cr4",
+   "date": "2026-10-22",
+   "type": "Running",
+   "duration": 36,
+   "distance": 6.2
+  },
+  {
+   "id": "cr5",
+   "date": "2026-10-15",
+   "type": "Running",
+   "duration": 55,
+   "distance": 9.4,
+   "avgHr": 152
+  },
+  {
+   "id": "cr6",
+   "date": "2026-10-08",
+   "type": "Running",
+   "duration": 28,
+   "distance": 4.8,
+   "avgHr": 150
+  },
+  {
+   "id": "cr7",
+   "date": "2026-09-09",
+   "type": "Running",
+   "duration": 40,
+   "distance": 6.6,
+   "avgHr": 155
+  },
+  {
+   "id": "cr8",
+   "date": "2026-08-10",
+   "type": "Running",
+   "duration": 33,
+   "distance": 5.4,
+   "avgHr": 153
   }
  ],
  "mobility": [],
@@ -680,10 +774,105 @@
    "sport": "Tennis",
    "duration": 90,
    "avgHr": 141,
-   "quality": 4
+   "quality": 4,
+   "withTrainer": true,
+   "notes": "Second serve held up",
+   "competitorNames": [
+    "Rival A"
+   ],
+   "result": "win"
+  },
+  {
+   "id": "sv0",
+   "date": "2026-12-15",
+   "sport": "Volleyball",
+   "duration": 110,
+   "withTrainer": false,
+   "quality": 4,
+   "notes": "",
+   "teammateNames": [
+    "Player One",
+    "Player Two"
+   ]
+  },
+  {
+   "id": "st0",
+   "date": "2026-11-24",
+   "sport": "Tennis",
+   "duration": 85,
+   "withTrainer": false,
+   "notes": "",
+   "quality": 3,
+   "avgHr": 138,
+   "result": "loss",
+   "competitorNames": [
+    "Rival A"
+   ]
+  },
+  {
+   "id": "st1",
+   "date": "2026-11-17",
+   "sport": "Tennis",
+   "duration": 95,
+   "withTrainer": false,
+   "notes": "",
+   "quality": 4,
+   "avgHr": 143,
+   "result": "win",
+   "competitorNames": [
+    "Rival B"
+   ]
+  },
+  {
+   "id": "st2",
+   "date": "2026-11-10",
+   "sport": "Tennis",
+   "duration": 80,
+   "withTrainer": false,
+   "notes": "",
+   "quality": 0
+  },
+  {
+   "id": "st3",
+   "date": "2026-10-27",
+   "sport": "Tennis",
+   "duration": 90,
+   "withTrainer": false,
+   "notes": "",
+   "quality": 5,
+   "avgHr": 140,
+   "result": "win",
+   "competitorNames": [
+    "Rival A"
+   ]
+  },
+  {
+   "id": "st4",
+   "date": "2026-08-30",
+   "sport": "Tennis",
+   "duration": 100,
+   "withTrainer": false,
+   "notes": "",
+   "quality": 3,
+   "avgHr": 137,
+   "result": "tie",
+   "competitorNames": [
+    "Rival B"
+   ]
   }
  ],
- "sportTypes": [],
+ "sportTypes": [
+  {
+   "name": "Tennis",
+   "hasCompetitor": true,
+   "hasTeammate": false
+  },
+  {
+   "name": "Volleyball",
+   "hasCompetitor": false,
+   "hasTeammate": true
+  }
+ ],
  "donations": [
   {
    "id": "d1",
@@ -1521,6 +1710,15 @@
    "name": "Running",
    "duration": 30,
    "format": "steady",
+   "plannedBy": "user"
+  },
+  {
+   "id": "q3",
+   "date": "2026-12-31",
+   "kind": "sport",
+   "name": "Tennis",
+   "duration": 90,
+   "notes": "16:00, court 3",
    "plannedBy": "user"
   },
   {

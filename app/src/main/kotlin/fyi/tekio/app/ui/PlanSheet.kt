@@ -2,6 +2,7 @@ package fyi.tekio.app.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -64,46 +65,56 @@ fun PlanSheet(model: AppModel, asked: Sheet.Lift) {
             null -> Pairing.Alone
             else -> Pairing.With(partners.first { it.id == partner })
         }
-        model.write({ it.savePlan(to, was, pairing, all) }, if (missed) "Rescheduled" else if (was != null) "Plan updated" else "Planned") { model.closeSheet() }
+        model.write({ it.savePlan(to, was, pairing, all) }, planSaid(missed, was != null)) { model.closeSheet() }
     }
 
-    BottomSheet(if (missed) "Reschedule plan" else if (was != null) "Edit plan" else "Add to plan", model::closeSheet, footer = {
+    PlanFrame(model, missed, was != null, ready, save) {
+        Column(Modifier.zIndex(1f)) {
+            FieldLabel("Exercise")
+            NameField(lift.name, names, { lift = lift.copy(name = it) }) { lift = lift.copy(name = it) }
+        }
+        if (failed) ReadFailed("The exercise list", { model.read(Ask.Lifts) })
+        if (names != null && known == null && lift.name.isNotBlank()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Is it counted in reps or held for time?", style = type(11, Ink.secondary))
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (t in listOf(false, true)) Pick(if (t) "Time" else "Reps", timed == t, { lift = lift.copy(timed = t) }, small = true)
+            }
+        }
+        DateField("Date", date, { date = it }, from = today)
+        if (partners.isNotEmpty() || partner != null) SelectField(
+            "Superset with", partner, listOf(null) + partners.map { it.id }, { id -> partners.find { it.id == id }?.exercise ?: "None" }, { partner = it },
+        )
+        Column {
+            FieldLabel("Targets")
+            MovableSets(
+                lift.name.ifBlank { "New exercise" }, lift.sets, timed,
+                { i, s -> lift = lift.type(i, s) }, { lift = lift.less(it) }, { lift = lift.more() }, { a, b -> lift = lift.move(a, b) },
+            )
+        }
+    }
+}
+/** What a saved plan's toast says. */
+internal fun planSaid(missed: Boolean, edited: Boolean) = if (missed) "Rescheduled" else if (edited) "Plan updated" else "Planned"
+
+/** The sheet a plan is written in, of any kind: what it is for at its head, and
+ *  Save at its foot. */
+@Composable
+internal fun PlanFrame(model: AppModel, missed: Boolean, edited: Boolean, ready: Boolean, onSave: () -> Unit, fields: @Composable ColumnScope.() -> Unit) =
+    BottomSheet(if (missed) "Reschedule plan" else if (edited) "Edit plan" else "Add to plan", model::closeSheet, footer = {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Btn("Save plan", save, Modifier.weight(1f), enabled = ready && !model.writing, working = model.writing)
+            Btn("Save plan", onSave, Modifier.weight(1f), enabled = ready && !model.writing, working = model.writing)
             Btn("Cancel", model::closeSheet, tone = Tone.Outline)
         }
     }) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Column {
-                Text(if (missed) "RESCHEDULE" else if (was != null) "EDIT PLAN" else "ADD TO PLAN", style = type(10, weight = FontWeight.Bold, tracking = 0.1))
+                Text(if (missed) "RESCHEDULE" else if (edited) "EDIT PLAN" else "ADD TO PLAN", style = type(10, weight = FontWeight.Bold, tracking = 0.1))
                 Text(
-                    (if (missed) "Missed. Pick a new day." else if (was != null) "Changes the plan, not your log." else "For today or a later day.") +
+                    (if (missed) "Missed. Pick a new day." else if (edited) "Changes the plan, not your log." else "For today or a later day.") +
                         " Nothing counts until you log it.",
                     style = type(11, Ink.secondary), modifier = Modifier.padding(top = 2.dp),
                 )
             }
-            Column(Modifier.zIndex(1f)) {
-                FieldLabel("Exercise")
-                NameField(lift.name, names, { lift = lift.copy(name = it) }) { lift = lift.copy(name = it) }
-            }
-            if (failed) ReadFailed("The exercise list", { model.read(Ask.Lifts) })
-            if (names != null && known == null && lift.name.isNotBlank()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Is it counted in reps or held for time?", style = type(11, Ink.secondary))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (t in listOf(false, true)) Pick(if (t) "Time" else "Reps", timed == t, { lift = lift.copy(timed = t) }, small = true)
-                }
-            }
-            DateField("Date", date, { date = it }, from = today)
-            if (partners.isNotEmpty() || partner != null) SelectField(
-                "Superset with", partner, listOf(null) + partners.map { it.id }, { id -> partners.find { it.id == id }?.exercise ?: "None" }, { partner = it },
-            )
-            Column {
-                FieldLabel("Targets")
-                MovableSets(
-                    lift.name.ifBlank { "New exercise" }, lift.sets, timed,
-                    { i, s -> lift = lift.type(i, s) }, { lift = lift.less(it) }, { lift = lift.more() }, { a, b -> lift = lift.move(a, b) },
-                )
-            }
+            fields()
         }
     }
-}

@@ -1,0 +1,336 @@
+{
+ "date": "2026-12-28",
+ "sessions": [
+  {
+   "kind": "cardio",
+   "id": "c2",
+   "date": "2026-12-27",
+   "day": "Yesterday",
+   "name": "Cycling",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "1:02:30 · 24 km · 2:36/km · 128 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "c1",
+   "date": "2026-12-24",
+   "day": "24 Dec",
+   "name": "Running",
+   "labels": [
+    "Intervals · 4:00",
+    "Garmin"
+   ],
+   "marks": [],
+   "rating": null,
+   "facts": "40:00 · 7 km · 5:43/km · 150 bpm",
+   "effect": "VO₂max · aerobic 3.9 · anaerobic 1.2",
+   "people": [],
+   "notes": "Four by four"
+  },
+  {
+   "kind": "sport",
+   "id": "sp1",
+   "date": "2026-12-22",
+   "day": "22 Dec",
+   "name": "Tennis",
+   "labels": [],
+   "marks": [
+    "With trainer",
+    "win"
+   ],
+   "rating": 4,
+   "facts": "1:30:00 · 141 bpm",
+   "effect": null,
+   "people": [
+    "vs Rival A"
+   ],
+   "notes": "Second serve held up"
+  },
+  {
+   "kind": "sport",
+   "id": "sv0",
+   "date": "2026-12-15",
+   "day": "15 Dec",
+   "name": "Volleyball",
+   "labels": [],
+   "marks": [],
+   "rating": 4,
+   "facts": "1:50:00",
+   "effect": null,
+   "people": [
+    "with Player One, Player Two"
+   ],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cy0",
+   "date": "2026-11-29",
+   "day": "29 Nov",
+   "name": "Cycling",
+   "labels": [
+    "Steady"
+   ],
+   "marks": [],
+   "rating": null,
+   "facts": "1:15:00 · 29.5 km · 2:33/km · 126 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr0",
+   "date": "2026-11-26",
+   "day": "26 Nov",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "35:00 · 6.1 km · 5:44/km · 149 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "sport",
+   "id": "st0",
+   "date": "2026-11-24",
+   "day": "24 Nov",
+   "name": "Tennis",
+   "labels": [],
+   "marks": [
+    "loss"
+   ],
+   "rating": 3,
+   "facts": "1:25:00 · 138 bpm",
+   "effect": null,
+   "people": [
+    "vs Rival A"
+   ],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr1",
+   "date": "2026-11-19",
+   "day": "19 Nov",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "48:00 · 8.2 km · 5:51/km · 151 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "sport",
+   "id": "st1",
+   "date": "2026-11-17",
+   "day": "17 Nov",
+   "name": "Tennis",
+   "labels": [],
+   "marks": [
+    "win"
+   ],
+   "rating": 4,
+   "facts": "1:35:00 · 143 bpm",
+   "effect": null,
+   "people": [
+    "vs Rival B"
+   ],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr2",
+   "date": "2026-11-12",
+   "day": "12 Nov",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "30:00 · 5.3 km · 5:40/km · 158 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "sport",
+   "id": "st2",
+   "date": "2026-11-10",
+   "day": "10 Nov",
+   "name": "Tennis",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "1:20:00",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cw0",
+   "date": "2026-11-05",
+   "day": "5 Nov",
+   "name": "Indoor Rowing",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "20:00",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr3",
+   "date": "2026-10-29",
+   "day": "29 Oct",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "42:00 · 7 km · 6:00/km · 147 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "sport",
+   "id": "st3",
+   "date": "2026-10-27",
+   "day": "27 Oct",
+   "name": "Tennis",
+   "labels": [],
+   "marks": [
+    "win"
+   ],
+   "rating": 5,
+   "facts": "1:30:00 · 140 bpm",
+   "effect": null,
+   "people": [
+    "vs Rival A"
+   ],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr4",
+   "date": "2026-10-22",
+   "day": "22 Oct",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "36:00 · 6.2 km · 5:48/km",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr5",
+   "date": "2026-10-15",
+   "day": "15 Oct",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "55:00 · 9.4 km · 5:51/km · 152 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr6",
+   "date": "2026-10-08",
+   "day": "8 Oct",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "28:00 · 4.8 km · 5:50/km · 150 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr7",
+   "date": "2026-09-09",
+   "day": "9 Sept",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "40:00 · 6.6 km · 6:04/km · 155 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  },
+  {
+   "kind": "sport",
+   "id": "st4",
+   "date": "2026-08-30",
+   "day": "30 Aug",
+   "name": "Tennis",
+   "labels": [],
+   "marks": [
+    "tie"
+   ],
+   "rating": 3,
+   "facts": "1:40:00 · 137 bpm",
+   "effect": null,
+   "people": [
+    "vs Rival B"
+   ],
+   "notes": null
+  },
+  {
+   "kind": "cardio",
+   "id": "cr8",
+   "date": "2026-08-10",
+   "day": "10 Aug",
+   "name": "Running",
+   "labels": [],
+   "marks": [],
+   "rating": null,
+   "facts": "33:00 · 5.4 km · 6:07/km · 153 bpm",
+   "effect": null,
+   "people": [],
+   "notes": null
+  }
+ ],
+ "names": {
+  "cardio": [
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "sport": [
+   "Tennis",
+   "Volleyball"
+  ],
+  "all": [
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom",
+   "Tennis",
+   "Volleyball"
+  ]
+ },
+ "typedHrNote": "Not read yet — add your birth date in Profile to read it against your max heart rate."
+}

@@ -35,6 +35,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import fyi.tekio.api.DayMark
@@ -209,6 +210,7 @@ private fun PlanRow(p: Plan, day: String, today: String, last: Boolean, onLog: (
                     modifier = Modifier.background(Ink.card, RoundedCornerShape(2.dp)).dashed(Ink.planned, 2.dp).padding(horizontal = 7.dp, vertical = 3.dp),
                 )
             }
+            p.notes?.let { Text(it, style = type(11, Ink.secondary), modifier = Modifier.padding(top = 4.dp)) }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (day == today) ActChip("Log") { onLog(p) }
@@ -219,12 +221,39 @@ private fun PlanRow(p: Plan, day: String, today: String, last: Boolean, onLog: (
     if (!last) Hairline(ink = Ink.hairline)
 }
 
-/** Who wrote the plan, when it was not the person. */
+/** A word about a row, in a frame of its own. */
 @Composable
-fun ByAgent(line: Double = 1.5) = Text(
-    "AGENT", style = type(8, Ink.secondary, FontWeight.Bold, line, tracking = 0.08),
+fun Tag(text: String, line: Double = 1.5) = Text(
+    text.uppercase(), style = type(8, Ink.secondary, FontWeight.Bold, line, tracking = 0.08),
     modifier = Modifier.framed(Ink.edge, RoundedCornerShape(2.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
 )
+
+/** Who wrote the plan, when it was not the person. */
+@Composable
+fun ByAgent(line: Double = 1.5) = Tag("Agent", line)
+
+/** Over a log form: the plan it was filled from, and the way out of that. */
+@Composable
+fun FromPlan(name: String, beside: @Composable () -> Unit) = Row(
+    Modifier.padding(bottom = 10.dp).fillMaxWidth().background(Ink.plannedTint, RoundedCornerShape(3.dp)).dashed(Ink.planned)
+        .padding(horizontal = 11.dp, vertical = 7.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+) {
+    // One line always: a long name is cut short, never the way out.
+    Text(
+        buildAnnotatedString {
+            append("From today's plan: ")
+            withStyle(SpanStyle(Ink.primary, fontWeight = FontWeight.Bold)) { append(name) }
+        },
+        style = type(11, Ink.secondary, line = 1.375), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+    )
+    beside()
+}
+
+/** An action in words that stays out of the way. */
+@Composable
+fun Quiet(text: String, onClick: () -> Unit) =
+    Text(text, style = type(11, Ink.label, line = 1.375), modifier = Modifier.clickable(role = Role.Button, onClick = onClick))
 
 /** What the day holds for another tab's form. */
 @Composable

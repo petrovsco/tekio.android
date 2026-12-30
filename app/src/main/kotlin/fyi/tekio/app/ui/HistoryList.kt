@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
 /** Shown before the rest is asked for. */
@@ -33,6 +32,7 @@ private data class Narrowed(val from: String? = null, val to: String? = null, va
 /** What was logged, newest first: a few, then all of it on a tap.
  *
  *  @param kindLabel what a kind is called here: "Exercise", "Type".
+ *  @param empty said when there is nothing yet.
  *  @param row draws an entry; it is told when it is the last. */
 @Composable
 fun <T> HistoryList(
@@ -41,9 +41,10 @@ fun <T> HistoryList(
     kinds: List<String>,
     kindLabel: String,
     ofKind: (T, String) -> Boolean,
+    empty: String = "No entries yet",
     row: @Composable (T, Boolean) -> Unit,
 ) {
-    if (items.isEmpty()) return Nothing("No entries yet")
+    if (items.isEmpty()) return Nothing(empty)
     var open by remember { mutableStateOf(false) }
     var only by remember { mutableStateOf(Narrowed()) }
     val visible = remember(items, open, only) {

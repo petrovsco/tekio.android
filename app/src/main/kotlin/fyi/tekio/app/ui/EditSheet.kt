@@ -3,6 +3,7 @@ package fyi.tekio.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,9 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import fyi.tekio.api.CardioDraft
 import fyi.tekio.api.Entry
 import fyi.tekio.api.Logged
 import fyi.tekio.api.SetText
+import fyi.tekio.api.SportDraft
 import fyi.tekio.api.plain
 import fyi.tekio.api.problem
 import fyi.tekio.api.sets
@@ -47,12 +50,14 @@ private fun EntryForm(model: AppModel, logged: Logged<*>) = when (val entry = lo
     is Entry.Sleep -> SleepForm(model, logged, entry)
     is Entry.Weight -> WeightForm(model, logged, entry)
     is Entry.Donation -> DonationForm(model, logged, entry)
+    is Entry.Cardio -> CardioForm(model, logged, entry)
+    is Entry.Sport -> SportForm(model, logged, entry)
 }
 
 /** @param changed what the fields now say, or null while one of them does not
  *    hold a number: Save waits for it. */
 @Composable
-private fun Corrected(model: AppModel, title: String, changed: List<Logged<*>>?, fields: @Composable () -> Unit) = Modal(
+private fun Corrected(model: AppModel, title: String, changed: List<Logged<*>>?, fields: @Composable ColumnScope.() -> Unit) = Modal(
     title, model::closeEdit,
     footer = {
         Btn("Cancel", model::closeEdit, Modifier.weight(1f), tone = Tone.Outline)
@@ -94,7 +99,7 @@ private fun LiftsForm(model: AppModel, lifts: List<Logged<Entry.Lift>>) {
 }
 
 @Composable
-private fun Form(model: AppModel, logged: Logged<*>, title: String, changed: Entry?, fields: @Composable () -> Unit) {
+private fun Form(model: AppModel, logged: Logged<*>, title: String, changed: Entry?, fields: @Composable ColumnScope.() -> Unit) {
     Corrected(model, title, changed?.let { listOf(Logged(logged.id, it)) }) {
         fields()
         // Sauna, cold and sleep have no history screen of their own to be deleted from.
@@ -189,5 +194,21 @@ private fun DonationForm(model: AppModel, logged: Logged<*>, entry: Entry.Donati
             SelectField("Type", type, DonationEntry.Type.entries, { it.value }, { type = it }, Modifier.weight(1f))
         }
         Field("Notes (opt.)", notes, { notes = it }, placeholder = "Optional notes")
+    }
+}
+
+@Composable
+private fun CardioForm(model: AppModel, logged: Logged<*>, entry: Entry.Cardio) {
+    var d by remember { mutableStateOf(CardioDraft(entry)) }
+    Form(model, logged, "Edit Cardio Session", d.entry()) { CardioFields(d, d.day ?: entry.date) { d = it } }
+}
+
+@Composable
+private fun SportForm(model: AppModel, logged: Logged<*>, entry: Entry.Sport) {
+    var d by remember { mutableStateOf(SportDraft(entry)) }
+    val rows = model.rows
+    // Another name here is a correction, so it brings nothing with it.
+    Form(model, logged, "Edit Sport Session", rows?.let { d.entry(it.sportTypes) }) {
+        if (rows != null) SportFields(d, d.day ?: entry.date, rows, { d = d.copy(sport = it) }) { d = it }
     }
 }

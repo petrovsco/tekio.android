@@ -1,0 +1,2794 @@
+{
+ "cardio|All": {
+  "date": "2026-12-28",
+  "lens": "cardio",
+  "filter": "All",
+  "filters": [
+   "All",
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "second": {
+   "kind": "pace",
+   "label": "Pace (min/km)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 1 session · 5.4 km",
+      "duration": 33,
+      "second": 6.11,
+      "lone": false
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 1 session · 6.6 km",
+      "duration": 40,
+      "second": 6.06,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 4 sessions · 27.4 km",
+      "duration": 161,
+      "second": 5.88,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 3 sessions · 19.6 km",
+      "duration": 113,
+      "second": 5.77,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 1 session · 7 km",
+      "duration": 40,
+      "second": 5.71,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-24#0",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 5.71,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Running sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-08#0",
+      "label": "8 Oct",
+      "title": "8 Oct",
+      "duration": 28,
+      "second": 5.83,
+      "lone": false
+     },
+     {
+      "key": "2026-10-15#1",
+      "label": "15 Oct",
+      "title": "15 Oct",
+      "duration": 55,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-10-22#2",
+      "label": "22 Oct",
+      "title": "22 Oct",
+      "duration": 36,
+      "second": 5.81,
+      "lone": false
+     },
+     {
+      "key": "2026-10-29#3",
+      "label": "29 Oct",
+      "title": "29 Oct",
+      "duration": 42,
+      "second": 6,
+      "lone": false
+     },
+     {
+      "key": "2026-11-12#4",
+      "label": "12 Nov",
+      "title": "12 Nov",
+      "duration": 30,
+      "second": 5.66,
+      "lone": false
+     },
+     {
+      "key": "2026-11-19#5",
+      "label": "19 Nov",
+      "title": "19 Nov",
+      "duration": 48,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-11-26#6",
+      "label": "26 Nov",
+      "title": "26 Nov",
+      "duration": 35,
+      "second": 5.74,
+      "lone": false
+     },
+     {
+      "key": "2026-12-24#7",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 5.71,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-10",
+      "label": "10 Aug",
+      "title": "10 Aug · 1 session · 5.4 km",
+      "duration": 33,
+      "second": 6.11,
+      "lone": true
+     },
+     {
+      "key": "2026-08-17",
+      "label": "17 Aug",
+      "title": "17 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 1 session · 6.6 km",
+      "duration": 40,
+      "second": 6.06,
+      "lone": true
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 1 session · 4.8 km",
+      "duration": 28,
+      "second": 5.83,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 1 session · 9.4 km",
+      "duration": 55,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 1 session · 6.2 km",
+      "duration": 36,
+      "second": 5.81,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 1 session · 7 km",
+      "duration": 42,
+      "second": 6,
+      "lone": false
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 1 session · 5.3 km",
+      "duration": 30,
+      "second": 5.66,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 1 session · 8.2 km",
+      "duration": 48,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 1 session · 6.1 km",
+      "duration": 35,
+      "second": 5.74,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 1 session · 7 km",
+      "duration": 40,
+      "second": 5.71,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ },
+ "cardio|Running": {
+  "date": "2026-12-28",
+  "lens": "cardio",
+  "filter": "Running",
+  "filters": [
+   "All",
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "second": {
+   "kind": "pace",
+   "label": "Pace (min/km)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 1 session · 5.4 km",
+      "duration": 33,
+      "second": 6.11,
+      "lone": false
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 1 session · 6.6 km",
+      "duration": 40,
+      "second": 6.06,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 4 sessions · 27.4 km",
+      "duration": 161,
+      "second": 5.88,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 3 sessions · 19.6 km",
+      "duration": 113,
+      "second": 5.77,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 1 session · 7 km",
+      "duration": 40,
+      "second": 5.71,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-24#0",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 5.71,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Running sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-08#0",
+      "label": "8 Oct",
+      "title": "8 Oct",
+      "duration": 28,
+      "second": 5.83,
+      "lone": false
+     },
+     {
+      "key": "2026-10-15#1",
+      "label": "15 Oct",
+      "title": "15 Oct",
+      "duration": 55,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-10-22#2",
+      "label": "22 Oct",
+      "title": "22 Oct",
+      "duration": 36,
+      "second": 5.81,
+      "lone": false
+     },
+     {
+      "key": "2026-10-29#3",
+      "label": "29 Oct",
+      "title": "29 Oct",
+      "duration": 42,
+      "second": 6,
+      "lone": false
+     },
+     {
+      "key": "2026-11-12#4",
+      "label": "12 Nov",
+      "title": "12 Nov",
+      "duration": 30,
+      "second": 5.66,
+      "lone": false
+     },
+     {
+      "key": "2026-11-19#5",
+      "label": "19 Nov",
+      "title": "19 Nov",
+      "duration": 48,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-11-26#6",
+      "label": "26 Nov",
+      "title": "26 Nov",
+      "duration": 35,
+      "second": 5.74,
+      "lone": false
+     },
+     {
+      "key": "2026-12-24#7",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 5.71,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-10",
+      "label": "10 Aug",
+      "title": "10 Aug · 1 session · 5.4 km",
+      "duration": 33,
+      "second": 6.11,
+      "lone": true
+     },
+     {
+      "key": "2026-08-17",
+      "label": "17 Aug",
+      "title": "17 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 1 session · 6.6 km",
+      "duration": 40,
+      "second": 6.06,
+      "lone": true
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 1 session · 4.8 km",
+      "duration": 28,
+      "second": 5.83,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 1 session · 9.4 km",
+      "duration": 55,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 1 session · 6.2 km",
+      "duration": 36,
+      "second": 5.81,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 1 session · 7 km",
+      "duration": 42,
+      "second": 6,
+      "lone": false
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 1 session · 5.3 km",
+      "duration": 30,
+      "second": 5.66,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 1 session · 8.2 km",
+      "duration": 48,
+      "second": 5.85,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 1 session · 6.1 km",
+      "duration": 35,
+      "second": 5.74,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 1 session · 7 km",
+      "duration": 40,
+      "second": 5.71,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ },
+ "cardio|Cycling": {
+  "date": "2026-12-28",
+  "lens": "cardio",
+  "filter": "Cycling",
+  "filters": [
+   "All",
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "second": {
+   "kind": "pace",
+   "label": "Pace (min/km)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 1 session · 29.5 km",
+      "duration": 75,
+      "second": 2.54,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 1 session · 24 km",
+      "duration": 62.5,
+      "second": 2.6,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-11-29#0",
+      "label": "29 Nov",
+      "title": "29 Nov",
+      "duration": 75,
+      "second": 2.54,
+      "lone": false
+     },
+     {
+      "key": "2026-12-27#1",
+      "label": "27 Dec",
+      "title": "27 Dec",
+      "duration": 62.5,
+      "second": 2.6,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-11-29#0",
+      "label": "29 Nov",
+      "title": "29 Nov",
+      "duration": 75,
+      "second": 2.54,
+      "lone": false
+     },
+     {
+      "key": "2026-12-27#1",
+      "label": "27 Dec",
+      "title": "27 Dec",
+      "duration": 62.5,
+      "second": 2.6,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 1 session · 29.5 km",
+      "duration": 75,
+      "second": 2.54,
+      "lone": true
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 1 session · 24 km",
+      "duration": 62.5,
+      "second": 2.6,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ },
+ "cardio|Swimming": {
+  "date": "2026-12-28",
+  "lens": "cardio",
+  "filter": "Swimming",
+  "filters": [
+   "All",
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "second": {
+   "kind": "pace",
+   "label": "Pace (min/km)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Not enough data to chart yet"
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Swimming sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Swimming sessions in this frame"
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Swimming sessions in this frame"
+   }
+  ],
+  "record": null
+ },
+ "cardio|Indoor Rowing": {
+  "date": "2026-12-28",
+  "lens": "cardio",
+  "filter": "Indoor Rowing",
+  "filters": [
+   "All",
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "second": {
+   "kind": "pace",
+   "label": "Pace (min/km)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 1 session",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Not enough data to chart yet"
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Indoor Rowing sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-11-05#0",
+      "label": "5 Nov",
+      "title": "5 Nov",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Indoor Rowing sessions in this frame"
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 1 session",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Indoor Rowing sessions in this frame"
+   }
+  ],
+  "record": null
+ },
+ "cardio|Custom": {
+  "date": "2026-12-28",
+  "lens": "cardio",
+  "filter": "Custom",
+  "filters": [
+   "All",
+   "Running",
+   "Cycling",
+   "Swimming",
+   "Indoor Rowing",
+   "Custom"
+  ],
+  "second": {
+   "kind": "pace",
+   "label": "Pace (min/km)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Not enough data to chart yet"
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Custom sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Custom sessions in this frame"
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [],
+    "hasSecond": false,
+    "empty": "Fewer than two Custom sessions in this frame"
+   }
+  ],
+  "record": null
+ },
+ "sport|All": {
+  "date": "2026-12-28",
+  "lens": "sport",
+  "filter": "All",
+  "filters": [
+   "All",
+   "Tennis",
+   "Volleyball"
+  ],
+  "second": {
+   "kind": "avgHr",
+   "label": "Avg HR (bpm)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 1 session",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 3 sessions",
+      "duration": 260,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 2 sessions",
+      "duration": 200,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-15#0",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#1",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-27#0",
+      "label": "27 Oct",
+      "title": "27 Oct",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-11-10#1",
+      "label": "10 Nov",
+      "title": "10 Nov",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-17#2",
+      "label": "17 Nov",
+      "title": "17 Nov",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-24#3",
+      "label": "24 Nov",
+      "title": "24 Nov",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-12-15#4",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#5",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 1 session",
+      "duration": 90,
+      "second": 140,
+      "lone": true
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 1 session",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 1 session",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 1 session",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 1 session",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 1 session",
+      "duration": 90,
+      "second": 141,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ },
+ "sport|Tennis": {
+  "date": "2026-12-28",
+  "lens": "sport",
+  "filter": "Tennis",
+  "filters": [
+   "All",
+   "Tennis",
+   "Volleyball"
+  ],
+  "second": {
+   "kind": "avgHr",
+   "label": "Avg HR (bpm)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 1 session",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 3 sessions",
+      "duration": 260,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 1 session",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-22#0",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Tennis sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-27#0",
+      "label": "27 Oct",
+      "title": "27 Oct",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-11-10#1",
+      "label": "10 Nov",
+      "title": "10 Nov",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-17#2",
+      "label": "17 Nov",
+      "title": "17 Nov",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-24#3",
+      "label": "24 Nov",
+      "title": "24 Nov",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#4",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 1 session",
+      "duration": 90,
+      "second": 140,
+      "lone": true
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 1 session",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 1 session",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 1 session",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 1 session",
+      "duration": 90,
+      "second": 141,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": {
+   "competitors": [
+    "Rival A",
+    "Rival B"
+   ],
+   "results": [
+    {
+     "competitor": null,
+     "frame": "All time",
+     "win": 3,
+     "loss": 1,
+     "tie": 1
+    },
+    {
+     "competitor": "Rival A",
+     "frame": "All time",
+     "win": 2,
+     "loss": 1,
+     "tie": 0
+    },
+    {
+     "competitor": "Rival B",
+     "frame": "All time",
+     "win": 1,
+     "loss": 0,
+     "tie": 1
+    },
+    {
+     "competitor": null,
+     "frame": "Last 30 days",
+     "win": 1,
+     "loss": 0,
+     "tie": 0
+    },
+    {
+     "competitor": "Rival A",
+     "frame": "Last 30 days",
+     "win": 1,
+     "loss": 0,
+     "tie": 0
+    },
+    {
+     "competitor": "Rival B",
+     "frame": "Last 30 days",
+     "win": 0,
+     "loss": 0,
+     "tie": 0
+    },
+    {
+     "competitor": null,
+     "frame": "Last 90 days",
+     "win": 3,
+     "loss": 1,
+     "tie": 0
+    },
+    {
+     "competitor": "Rival A",
+     "frame": "Last 90 days",
+     "win": 2,
+     "loss": 1,
+     "tie": 0
+    },
+    {
+     "competitor": "Rival B",
+     "frame": "Last 90 days",
+     "win": 1,
+     "loss": 0,
+     "tie": 0
+    },
+    {
+     "competitor": null,
+     "frame": "This year",
+     "win": 3,
+     "loss": 1,
+     "tie": 1
+    },
+    {
+     "competitor": "Rival A",
+     "frame": "This year",
+     "win": 2,
+     "loss": 1,
+     "tie": 0
+    },
+    {
+     "competitor": "Rival B",
+     "frame": "This year",
+     "win": 1,
+     "loss": 0,
+     "tie": 1
+    }
+   ]
+  }
+ },
+ "sport|Volleyball": {
+  "date": "2026-12-28",
+  "lens": "sport",
+  "filter": "Volleyball",
+  "filters": [
+   "All",
+   "Tennis",
+   "Volleyball"
+  ],
+  "second": {
+   "kind": "avgHr",
+   "label": "Avg HR (bpm)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 1 session",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Not enough data to chart yet"
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-15#0",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Volleyball sessions in this frame"
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-15#0",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Volleyball sessions in this frame"
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 1 session",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     }
+    ],
+    "hasSecond": false,
+    "empty": "Fewer than two Volleyball sessions in this frame"
+   }
+  ],
+  "record": null
+ },
+ "all|All": {
+  "date": "2026-12-28",
+  "lens": "all",
+  "filter": "All",
+  "filters": [
+   "All",
+   "Cardio",
+   "Sport"
+  ],
+  "second": {
+   "kind": "avgHr",
+   "label": "Avg HR (bpm)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 2 sessions",
+      "duration": 133,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 1 session",
+      "duration": 40,
+      "second": 155,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 5 sessions",
+      "duration": 251,
+      "second": 146,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 8 sessions",
+      "duration": 468,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 4 sessions",
+      "duration": 302.5,
+      "second": 139,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-11-29#0",
+      "label": "29 Nov",
+      "title": "29 Nov",
+      "duration": 75,
+      "second": 126,
+      "lone": false
+     },
+     {
+      "key": "2026-12-15#1",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#2",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-12-24#3",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-12-27#4",
+      "label": "27 Dec",
+      "title": "27 Dec",
+      "duration": 62.5,
+      "second": 128,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-08#0",
+      "label": "8 Oct",
+      "title": "8 Oct",
+      "duration": 28,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-10-15#1",
+      "label": "15 Oct",
+      "title": "15 Oct",
+      "duration": 55,
+      "second": 152,
+      "lone": false
+     },
+     {
+      "key": "2026-10-22#2",
+      "label": "22 Oct",
+      "title": "22 Oct",
+      "duration": 36,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-27#3",
+      "label": "27 Oct",
+      "title": "27 Oct",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-10-29#4",
+      "label": "29 Oct",
+      "title": "29 Oct",
+      "duration": 42,
+      "second": 147,
+      "lone": false
+     },
+     {
+      "key": "2026-11-05#5",
+      "label": "5 Nov",
+      "title": "5 Nov",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-10#6",
+      "label": "10 Nov",
+      "title": "10 Nov",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-12#7",
+      "label": "12 Nov",
+      "title": "12 Nov",
+      "duration": 30,
+      "second": 158,
+      "lone": false
+     },
+     {
+      "key": "2026-11-17#8",
+      "label": "17 Nov",
+      "title": "17 Nov",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-19#9",
+      "label": "19 Nov",
+      "title": "19 Nov",
+      "duration": 48,
+      "second": 151,
+      "lone": false
+     },
+     {
+      "key": "2026-11-24#10",
+      "label": "24 Nov",
+      "title": "24 Nov",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-11-26#11",
+      "label": "26 Nov",
+      "title": "26 Nov",
+      "duration": 35,
+      "second": 149,
+      "lone": false
+     },
+     {
+      "key": "2026-11-29#12",
+      "label": "29 Nov",
+      "title": "29 Nov",
+      "duration": 75,
+      "second": 126,
+      "lone": false
+     },
+     {
+      "key": "2026-12-15#13",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#14",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-12-24#15",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-12-27#16",
+      "label": "27 Dec",
+      "title": "27 Dec",
+      "duration": 62.5,
+      "second": 128,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-10",
+      "label": "10 Aug",
+      "title": "10 Aug · 1 session",
+      "duration": 33,
+      "second": 153,
+      "lone": true
+     },
+     {
+      "key": "2026-08-17",
+      "label": "17 Aug",
+      "title": "17 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 1 session",
+      "duration": 40,
+      "second": 155,
+      "lone": true
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 1 session",
+      "duration": 28,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 1 session",
+      "duration": 55,
+      "second": 152,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 1 session",
+      "duration": 36,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 2 sessions",
+      "duration": 132,
+      "second": 142,
+      "lone": true
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 1 session",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 2 sessions",
+      "duration": 110,
+      "second": 158,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 2 sessions",
+      "duration": 143,
+      "second": 146,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 3 sessions",
+      "duration": 195,
+      "second": 135,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 1 session",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 3 sessions",
+      "duration": 192.5,
+      "second": 139,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ },
+ "all|Cardio": {
+  "date": "2026-12-28",
+  "lens": "all",
+  "filter": "Cardio",
+  "filters": [
+   "All",
+   "Cardio",
+   "Sport"
+  ],
+  "second": {
+   "kind": "avgHr",
+   "label": "Avg HR (bpm)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 1 session",
+      "duration": 33,
+      "second": 153,
+      "lone": false
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 1 session",
+      "duration": 40,
+      "second": 155,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 4 sessions",
+      "duration": 161,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 5 sessions",
+      "duration": 208,
+      "second": 142,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 2 sessions",
+      "duration": 102.5,
+      "second": 137,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-11-29#0",
+      "label": "29 Nov",
+      "title": "29 Nov",
+      "duration": 75,
+      "second": 126,
+      "lone": false
+     },
+     {
+      "key": "2026-12-24#1",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-12-27#2",
+      "label": "27 Dec",
+      "title": "27 Dec",
+      "duration": 62.5,
+      "second": 128,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-08#0",
+      "label": "8 Oct",
+      "title": "8 Oct",
+      "duration": 28,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-10-15#1",
+      "label": "15 Oct",
+      "title": "15 Oct",
+      "duration": 55,
+      "second": 152,
+      "lone": false
+     },
+     {
+      "key": "2026-10-22#2",
+      "label": "22 Oct",
+      "title": "22 Oct",
+      "duration": 36,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-29#3",
+      "label": "29 Oct",
+      "title": "29 Oct",
+      "duration": 42,
+      "second": 147,
+      "lone": false
+     },
+     {
+      "key": "2026-11-05#4",
+      "label": "5 Nov",
+      "title": "5 Nov",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-12#5",
+      "label": "12 Nov",
+      "title": "12 Nov",
+      "duration": 30,
+      "second": 158,
+      "lone": false
+     },
+     {
+      "key": "2026-11-19#6",
+      "label": "19 Nov",
+      "title": "19 Nov",
+      "duration": 48,
+      "second": 151,
+      "lone": false
+     },
+     {
+      "key": "2026-11-26#7",
+      "label": "26 Nov",
+      "title": "26 Nov",
+      "duration": 35,
+      "second": 149,
+      "lone": false
+     },
+     {
+      "key": "2026-11-29#8",
+      "label": "29 Nov",
+      "title": "29 Nov",
+      "duration": 75,
+      "second": 126,
+      "lone": false
+     },
+     {
+      "key": "2026-12-24#9",
+      "label": "24 Dec",
+      "title": "24 Dec",
+      "duration": 40,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-12-27#10",
+      "label": "27 Dec",
+      "title": "27 Dec",
+      "duration": 62.5,
+      "second": 128,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-10",
+      "label": "10 Aug",
+      "title": "10 Aug · 1 session",
+      "duration": 33,
+      "second": 153,
+      "lone": true
+     },
+     {
+      "key": "2026-08-17",
+      "label": "17 Aug",
+      "title": "17 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 1 session",
+      "duration": 40,
+      "second": 155,
+      "lone": true
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 1 session",
+      "duration": 28,
+      "second": 150,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 1 session",
+      "duration": 55,
+      "second": 152,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 1 session",
+      "duration": 36,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 1 session",
+      "duration": 42,
+      "second": 147,
+      "lone": true
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 1 session",
+      "duration": 20,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 1 session",
+      "duration": 30,
+      "second": 158,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 1 session",
+      "duration": 48,
+      "second": 151,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 2 sessions",
+      "duration": 110,
+      "second": 133,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 2 sessions",
+      "duration": 102.5,
+      "second": 137,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ },
+ "all|Sport": {
+  "date": "2026-12-28",
+  "lens": "all",
+  "filter": "Sport",
+  "filters": [
+   "All",
+   "Cardio",
+   "Sport"
+  ],
+  "second": {
+   "kind": "avgHr",
+   "label": "Avg HR (bpm)"
+  },
+  "frames": [
+   {
+    "frame": "All time",
+    "grain": "month",
+    "points": [
+     {
+      "key": "2026-08",
+      "label": "Aug '26",
+      "title": "Aug '26 · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-09",
+      "label": "Sept '26",
+      "title": "Sept '26 · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10",
+      "label": "Oct '26",
+      "title": "Oct '26 · 1 session",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-11",
+      "label": "Nov '26",
+      "title": "Nov '26 · 3 sessions",
+      "duration": 260,
+      "second": 141,
+      "lone": false
+     },
+     {
+      "key": "2026-12",
+      "label": "Dec '26",
+      "title": "Dec '26 · 2 sessions",
+      "duration": 200,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 30 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-12-15#0",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#1",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "Last 90 days",
+    "grain": "session",
+    "points": [
+     {
+      "key": "2026-10-27#0",
+      "label": "27 Oct",
+      "title": "27 Oct",
+      "duration": 90,
+      "second": 140,
+      "lone": false
+     },
+     {
+      "key": "2026-11-10#1",
+      "label": "10 Nov",
+      "title": "10 Nov",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-17#2",
+      "label": "17 Nov",
+      "title": "17 Nov",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-24#3",
+      "label": "24 Nov",
+      "title": "24 Nov",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-12-15#4",
+      "label": "15 Dec",
+      "title": "15 Dec",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-22#5",
+      "label": "22 Dec",
+      "title": "22 Dec",
+      "duration": 90,
+      "second": 141,
+      "lone": false
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   },
+   {
+    "frame": "This year",
+    "grain": "week",
+    "points": [
+     {
+      "key": "2026-08-24",
+      "label": "24 Aug",
+      "title": "24 Aug · 1 session",
+      "duration": 100,
+      "second": 137,
+      "lone": true
+     },
+     {
+      "key": "2026-08-31",
+      "label": "31 Aug",
+      "title": "31 Aug · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-07",
+      "label": "7 Sept",
+      "title": "7 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-14",
+      "label": "14 Sept",
+      "title": "14 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-21",
+      "label": "21 Sept",
+      "title": "21 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-09-28",
+      "label": "28 Sept",
+      "title": "28 Sept · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-05",
+      "label": "5 Oct",
+      "title": "5 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-12",
+      "label": "12 Oct",
+      "title": "12 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-19",
+      "label": "19 Oct",
+      "title": "19 Oct · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-10-26",
+      "label": "26 Oct",
+      "title": "26 Oct · 1 session",
+      "duration": 90,
+      "second": 140,
+      "lone": true
+     },
+     {
+      "key": "2026-11-02",
+      "label": "2 Nov",
+      "title": "2 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-09",
+      "label": "9 Nov",
+      "title": "9 Nov · 1 session",
+      "duration": 80,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-11-16",
+      "label": "16 Nov",
+      "title": "16 Nov · 1 session",
+      "duration": 95,
+      "second": 143,
+      "lone": false
+     },
+     {
+      "key": "2026-11-23",
+      "label": "23 Nov",
+      "title": "23 Nov · 1 session",
+      "duration": 85,
+      "second": 138,
+      "lone": false
+     },
+     {
+      "key": "2026-11-30",
+      "label": "30 Nov",
+      "title": "30 Nov · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-07",
+      "label": "7 Dec",
+      "title": "7 Dec · 0 sessions",
+      "duration": 0,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-14",
+      "label": "14 Dec",
+      "title": "14 Dec · 1 session",
+      "duration": 110,
+      "second": null,
+      "lone": false
+     },
+     {
+      "key": "2026-12-21",
+      "label": "21 Dec",
+      "title": "21 Dec · 1 session",
+      "duration": 90,
+      "second": 141,
+      "lone": true
+     }
+    ],
+    "hasSecond": true,
+    "empty": null
+   }
+  ],
+  "record": null
+ }
+}

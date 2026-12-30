@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import fyi.tekio.api.PlanKind
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.BuildConfig
 import fyi.tekio.app.Sheet
@@ -72,6 +73,7 @@ private fun Shell(model: AppModel) {
                     when (tab) {
                         Tab.Home -> HomeScreen(model)
                         Tab.Weights -> WeightsScreen(model)
+                        Tab.Cardio -> CardioScreen(model)
                         else -> NotHereYet(tab)
                     }
                 }
@@ -88,8 +90,9 @@ private fun Shell(model: AppModel) {
                 is Sheet.Muscle -> MuscleSheet(model, sheet)
                 is Sheet.Quality -> QualitySheet(model, sheet)
                 is Sheet.Fold -> FoldSheet(model, sheet.kind)
-                Sheet.Week -> WeekSheet(model, listOf("Lift" to { Sheet.Lift(day = it) }))
+                Sheet.Week -> WeekSheet(model, tab.adds)
                 is Sheet.Lift -> PlanSheet(model, sheet)
+                is Sheet.Session -> SessionPlanSheet(model, sheet)
             }
         }
     }
@@ -99,6 +102,13 @@ private fun Shell(model: AppModel) {
     model.toast?.let {
         Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.TopCenter) { Toast(it, model::toastSeen) }
     }
+}
+
+/** What each tab can add to a day of the week, in its own sheet. */
+private val Tab.adds: List<Pair<String, (String) -> Sheet>> get() = when (this) {
+    Tab.Weights -> listOf("Lift" to { Sheet.Lift(day = it) })
+    Tab.Cardio -> listOf(PlanKind.Cardio, PlanKind.Sport).map { kind -> kind.label to { day -> Sheet.Session(kind, day = day) } }
+    else -> emptyList()
 }
 
 /** Under something that is open: a screen reader stays with what is on top. */

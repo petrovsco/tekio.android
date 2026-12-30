@@ -1,11 +1,13 @@
 package fyi.tekio.api
 
 import fyi.tekio.client.apis.DefaultApi
+import fyi.tekio.client.apis.DefaultApi.LensGetCardioProgress
 import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.apis.SignInApi
 import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
+import fyi.tekio.client.models.ApiCardioPostRequest
 import fyi.tekio.client.models.ApiDonationsPostRequest
 import fyi.tekio.client.models.ApiPlansLiftsIdLoggedPutRequest
 import fyi.tekio.client.models.ApiPlansLiftsPatchRequest
@@ -14,10 +16,14 @@ import fyi.tekio.client.models.ApiPlansSessionsPostRequest
 import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
 import fyi.tekio.client.models.ApiSaunaPostRequest
 import fyi.tekio.client.models.ApiSleepPostRequest
+import fyi.tekio.client.models.ApiSportPostRequest
+import fyi.tekio.client.models.ApiSportPostRequestNewSport
 import fyi.tekio.client.models.ApiWeightsIdPatchRequest
 import fyi.tekio.client.models.ApiWeightsPostRequest
 import fyi.tekio.client.models.AskFinishViewRequest
 import fyi.tekio.client.models.AskOneRepMaxRequest
+import fyi.tekio.client.models.CardioProgressView
+import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.HomeView
@@ -148,6 +154,9 @@ class Tekio(
 
     override fun weights(date: String): WeightsView = authed { api.getWeightsView(date) }
     override fun lift(exercise: String, entry: String?, date: String): LiftView = authed { api.getLiftView(date, exercise, entry) }
+    override fun cardio(date: String): CardioView = authed { api.getCardioView(date) }
+    override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
+        authed { api.getCardioProgress(date, LensGetCardioProgress.entries.first { it.value == lens.value }, filter) }
     override fun oneRepMax(sets: List<LiftSet>): OneRepMax? = authed { api.askOneRepMax(AskOneRepMaxRequest(sets)).oneRepMax }
     override fun finish(lifts: List<FinishLift>, date: String): FinishView = authed { api.askFinishView(AskFinishViewRequest(date, lifts)) }
 
@@ -160,6 +169,8 @@ class Tekio(
             is Entry.Sleep -> api.apiSleepPost(entry.sent()).id
             is Entry.Weight -> api.apiBodyweightPost(entry.sent()).id
             is Entry.Donation -> api.apiDonationsPost(entry.sent()).id
+            is Entry.Cardio -> api.apiCardioPost(entry.sent()).id
+            is Entry.Sport -> api.apiSportPost(entry.sent()).id
         }
     }
 
@@ -171,6 +182,8 @@ class Tekio(
             is Entry.Sleep -> api.apiSleepIdPut(id, entry.sent())
             is Entry.Weight -> api.apiBodyweightIdPut(id, entry.sent())
             is Entry.Donation -> api.apiDonationsIdPut(id, entry.sent())
+            is Entry.Cardio -> api.apiCardioIdPut(id, entry.sent())
+            is Entry.Sport -> api.apiSportIdPut(id, entry.sent())
         }
     }
 
@@ -182,6 +195,8 @@ class Tekio(
             is Entry.Sleep -> api.apiSleepIdDelete(id)
             is Entry.Weight -> api.apiBodyweightIdDelete(id)
             is Entry.Donation -> api.apiDonationsIdDelete(id)
+            is Entry.Cardio -> api.apiCardioIdDelete(id)
+            is Entry.Sport -> api.apiSportIdDelete(id)
         }
     }
 
@@ -200,6 +215,9 @@ class Tekio(
         } else api.apiPlansLiftsIdPut(id, plan.sent(superset))
     }
 
+    override fun addPlan(session: PlannedSession) {
+        authed { api.apiPlansSessionsPost(session.sent()) }
+    }
     override fun editPlan(id: String, session: PlannedSession): Unit = authed { api.apiPlansSessionsIdPut(id, session.sent()) }
     override fun groupPlans(ids: List<String>, superset: String) =
         authed { api.apiPlansLiftsPatch(ApiPlansLiftsPatchRequest(ids, supersetId = UUID.fromString(superset))) }
@@ -209,6 +227,8 @@ class Tekio(
     override fun forgetMissed(day: String) = authed { api.apiPlansMissedDelete(day) }
 
     override fun planLogged(plan: String, entry: String) = authed { api.apiPlansLiftsIdLoggedPut(plan, ApiPlansLiftsIdLoggedPutRequest(entry)) }
+
+    override fun sessionLogged(plan: String, entry: String) = authed { api.apiPlansSessionsIdLoggedPut(plan, ApiPlansLiftsIdLoggedPutRequest(entry)) }
 
     override fun morningHrv(ms: Double, date: String) {
         authed { api.apiReadinessDateMorningHrvPut(date, ApiReadinessDateMorningHrvPutRequest(ms)) }
@@ -267,6 +287,15 @@ private fun PlannedSession.sent() = ApiPlansSessionsPostRequest(
 private fun Entry.Bout.sent() = ApiSaunaPostRequest(date, minutes, tempC, notes)
 private fun Entry.Sleep.sent() = ApiSleepPostRequest(date, hours, quality, notes)
 private fun Entry.Weight.sent() = ApiBodyweightPostRequest(date, kg)
+private fun Entry.Cardio.sent() = ApiCardioPostRequest(
+    date, ApiCardioPostRequest.Type.entries.first { it.value == type.value }, minutes, km, avgHr, notes,
+    format?.let { f -> ApiCardioPostRequest.Format.entries.first { it.value == f.value } }, boutSeconds,
+)
+private fun Entry.Sport.sent() = ApiSportPostRequest(
+    date, sport, withTrainer, quality, notes, minutes, avgHr, competitors,
+    result?.let { r -> ApiSportPostRequest.Result.entries.first { it.value == r.value } }, teammates,
+    newSport?.let { ApiSportPostRequestNewSport(it.hasCompetitor, it.hasTeammate) },
+)
 private fun Entry.Donation.sent() =
     ApiDonationsPostRequest(date, ApiDonationsPostRequest.Type.entries.first { it.value == type.value }, notes)
 

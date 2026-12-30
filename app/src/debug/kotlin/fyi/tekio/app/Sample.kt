@@ -11,6 +11,8 @@ import fyi.tekio.api.Plan
 import fyi.tekio.api.Refused
 import fyi.tekio.api.Wire
 import fyi.tekio.api.words
+import fyi.tekio.client.models.CardioProgressView
+import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.HomeView
@@ -54,6 +56,9 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
     override fun muscleLifts(name: String, date: String): MuscleLiftsView =
         view("muscle-lifts", MapSerializer(String.serializer(), MuscleLiftsView.serializer())).getValue(name)
     override fun weights(date: String): WeightsView = view("weights", WeightsView.serializer())
+    override fun cardio(date: String): CardioView = view("cardio", CardioView.serializer())
+    override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
+        view("cardio-progress", MapSerializer(String.serializer(), CardioProgressView.serializer())).getValue("${lens.value}|$filter")
     override fun lift(exercise: String, entry: String?, date: String): LiftView =
         view("lift", MapSerializer(String.serializer(), LiftView.serializer())).getValue(exercise)
     /** Worked out by the API's own code for each session in the sample; no other sets have an answer. */
@@ -74,12 +79,14 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
     override fun remove(logged: Logged<*>) = nothing()
     override fun addPlan(plan: LiftPlan, superset: String?) = nothing()
     override fun editPlan(id: String, plan: LiftPlan, superset: String?, alone: Boolean) = nothing()
+    override fun addPlan(session: PlannedSession) = nothing()
     override fun editPlan(id: String, session: PlannedSession) = nothing()
     override fun groupPlans(ids: List<String>, superset: String) = nothing()
     override fun movePlans(ids: List<String>, date: String) = nothing()
     override fun removePlan(plan: Plan) = nothing()
     override fun forgetMissed(day: String) = nothing()
     override fun planLogged(plan: String, entry: String) = nothing()
+    override fun sessionLogged(plan: String, entry: String) = nothing()
     override fun morningHrv(ms: Double, date: String) = nothing()
     override fun checkIn(answers: CheckInAnswers, date: String) = nothing()
 

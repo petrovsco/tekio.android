@@ -12,6 +12,7 @@ import fyi.tekio.api.FinishLift
 import fyi.tekio.api.LiftNames
 import fyi.tekio.api.Logged
 import fyi.tekio.api.Person
+import fyi.tekio.api.PlanKind
 import fyi.tekio.api.Refused
 import fyi.tekio.api.SignInProblem
 import fyi.tekio.api.SignedOut
@@ -19,6 +20,8 @@ import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
 import fyi.tekio.api.weekOf
 import fyi.tekio.api.withoutMissed
+import fyi.tekio.client.models.CardioProgressView
+import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
@@ -28,6 +31,7 @@ import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.PlannedExercise
+import fyi.tekio.client.models.PlannedSession
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
@@ -69,6 +73,8 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data class Lift(val exercise: String, val entry: String? = null) : Ask<LiftView>({ it.lift(exercise, entry) })
     data class Max(val sets: List<LiftSet>) : Ask<MaxAnswer>({ MaxAnswer(it.oneRepMax(sets)) })
     data class Week(val start: String) : Ask<WeekView>({ it.week(start) })
+    data object Cardio : Ask<CardioView>({ it.cardio() })
+    data class CardioProgress(val lens: CardioProgressView.Lens, val filter: String) : Ask<CardioProgressView>({ it.cardioProgress(lens, filter) })
     data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
 }
 
@@ -89,6 +95,9 @@ sealed interface Sheet {
 
     /** A planned lift, to write or rewrite; a new one may start on `day`. */
     data class Lift(val was: PlannedExercise? = null, val day: String? = null) : Sheet
+
+    /** A planned session, the same. `kind` is what a new one starts as. */
+    data class Session(val kind: PlanKind, val was: PlannedSession? = null, val day: String? = null) : Sheet
 }
 
 /** A view as last read; `failed` only when there is none to show, and `fresh`
@@ -143,6 +152,10 @@ class AppModel(
 
     /** The Weights log form. */
     val log = LogForm(this, viewModelScope, store).apply { if (tekio.signedIn) open(tekio.email) }
+
+    /** The Cardio screen's lens and log form. */
+    var sessions by mutableStateOf(SessionForm(this))
+        private set
 
     /** The cards folded on this phone. */
     var folded by mutableStateOf(store?.read(FOLDED).orEmpty().split(' ').filter { it.isNotEmpty() }.toSet())
@@ -210,6 +223,7 @@ class AppModel(
         tab = Tab.Home
         // The sample is nobody's, so nothing typed into it is kept.
         log.open(to.email.takeIf { to === tekio })
+        sessions = SessionForm(this)
         opened()
     }
 
@@ -235,6 +249,7 @@ class AppModel(
      *  @param forget they signed out themselves, so a half-typed form goes too. */
     private fun leave(forget: Boolean = false) {
         log.close(forget && person === tekio)
+        sessions = SessionForm(this)
         working.values.forEach { it.cancel() }
         working.clear()
         person = null

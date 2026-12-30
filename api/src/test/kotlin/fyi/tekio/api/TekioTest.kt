@@ -1,5 +1,7 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.CardioProgressView
+import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.GateColumn
 import fyi.tekio.client.models.HomeView
@@ -463,6 +465,11 @@ class SharedTest {
         assertEquals("Superset", log.log.first { it.group != null }.group)
         assertEquals(log.exercises.toSet(), views("lift", MapSerializer(String.serializer(), LiftView.serializer())).keys)
         assertTrue(views("lifts", LiftsView.serializer()).movements.isNotEmpty())
+        val sessions = views("cardio", CardioView.serializer())
+        assertEquals(setOf("cardio", "sport"), sessions.sessions.map { it.kind.value }.toSet())
+        val charts = views("cardio-progress", MapSerializer(String.serializer(), CardioProgressView.serializer()))
+        assertEquals(setOf("cardio|All", "sport|Tennis", "all|Sport"), charts.keys.intersect(setOf("cardio|All", "sport|Tennis", "all|Sport")))
+        assertEquals(3, charts.getValue("sport|Tennis").record!!.results.first { it.competitor == null }.win)
         val qualities = views("qualities", MapSerializer(String.serializer(), QualityView.serializer()))
         assertEquals(QualityView.Quality.entries.map { it.value }.toSet(), qualities.keys)
         assertTrue(views("readiness", ReadinessView.serializer()).trend!!.`data`.full)

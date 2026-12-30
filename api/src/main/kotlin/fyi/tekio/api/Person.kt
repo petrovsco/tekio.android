@@ -1,6 +1,8 @@
 package fyi.tekio.api
 
 import fyi.tekio.client.models.AskFinishViewRequestLiftsInner
+import fyi.tekio.client.models.CardioProgressView
+import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.HomeView
@@ -52,6 +54,12 @@ interface Person {
      *  its progress. `entry` is the one being logged, which is not its own past. */
     fun lift(exercise: String, entry: String? = null, date: String = Days.today()): LiftView
 
+    /** Every cardio and sport session, newest first. */
+    fun cardio(date: String = Days.today()): CardioView
+
+    /** The chart of the sessions a lens and a filter admit, in every time frame. */
+    fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String = Days.today()): CardioProgressView
+
     /** The one-rep max these sets support, or null when none does. */
     fun oneRepMax(sets: List<LiftSet>): OneRepMax?
 
@@ -81,6 +89,9 @@ interface Person {
      *  another one, or `alone`. */
     fun editPlan(id: String, plan: LiftPlan, superset: String? = null, alone: Boolean = false)
 
+    /** Plans a session. Its id is the API's to give. */
+    fun addPlan(session: PlannedSession)
+
     /** Writes a planned session again. */
     fun editPlan(id: String, session: PlannedSession)
 
@@ -97,6 +108,9 @@ interface Person {
 
     /** Ticks a planned lift: it became this entry. */
     fun planLogged(plan: String, entry: String)
+
+    /** Ticks a planned session: it became this entry. */
+    fun sessionLogged(plan: String, entry: String)
 
     /** This morning's typed HRV, in ms. A second one replaces it. */
     fun morningHrv(ms: Double, date: String = Days.today())

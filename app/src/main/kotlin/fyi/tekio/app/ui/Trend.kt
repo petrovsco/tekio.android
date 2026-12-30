@@ -115,17 +115,28 @@ internal fun Modifier.read(key: Any, n: Int, left: Dp, right: Dp, shown: () -> I
     }
 }
 
-/** A monotone cubic through points on an even step (Steffen's method, as d3's
- *  curveMonotoneX): smooth, and never past a day's own value. */
-internal fun monotone(pts: List<Offset>): Path {
+/** A monotone cubic through points (Steffen's method, as d3's curveMonotoneX):
+ *  smooth, and never past a day's own value.
+ *
+ *  @param eased bends into the first and last point, as the web's chart library
+ *    does; the trend, which the web draws itself, runs straight into them. */
+internal fun monotone(pts: List<Offset>, eased: Boolean = false): Path {
     val n = pts.size
     val s = (0 until n - 1).map { (pts[it + 1].y - pts[it].y) / (pts[it + 1].x - pts[it].x) }
     val t = FloatArray(n) { i ->
         when (i) {
             0 -> s[0]
             n - 1 -> s[n - 2]
-            else -> (sign(s[i - 1]) + sign(s[i])) * minOf(abs(s[i - 1]), abs(s[i]), 0.25f * abs(s[i - 1] + s[i]))
+            else -> {
+                // A bridged gap makes one step longer than the next.
+                val (before, after) = (pts[i].x - pts[i - 1].x) to (pts[i + 1].x - pts[i].x)
+                (sign(s[i - 1]) + sign(s[i])) * minOf(abs(s[i - 1]), abs(s[i]), 0.5f * abs(s[i - 1] * after + s[i] * before) / (before + after))
+            }
         }
+    }
+    if (eased && n > 2) {
+        t[0] = (3 * s[0] - t[1]) / 2
+        t[n - 1] = (3 * s[n - 2] - t[n - 2]) / 2
     }
     return Path().apply {
         moveTo(pts[0].x, pts[0].y)
