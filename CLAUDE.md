@@ -22,10 +22,11 @@ feature and `tekio.rfcs/design-system.md` before drawing one.
 
 - **`api/`** is plain Kotlin with no Android in it, so it builds and tests
   anywhere. The client is generated at build time from
-  `api/spec/openapi.json`; `Tekio` is the one door to it, and implements `Reads`,
+  `api/spec/openapi.json`; `Tekio` is the one door to it, and implements `Person`,
   which is all the screens know.
 - **`app/`** is the phone app: `AppModel` holds what is shown and makes the
-  calls, `ui/` draws it.
+  calls, `ui/` draws it. An `Ask` is a view and the call that answers it; a
+  `Sheet` names the asks it is made of, so a write reads them again.
 - **`fixtures/views/`** are views the API's own code wrote from **invented**
   rows. The tests draw them, and a test build shows them as its sample data.
   Never a real reading.

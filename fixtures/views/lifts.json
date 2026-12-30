@@ -1,0 +1,2566 @@
+{
+ "date": "2026-12-28",
+ "lifts": [
+  {
+   "name": "Back Squat",
+   "spellings": [
+    "Barbell Back Squat",
+    "Squat"
+   ],
+   "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "Bench Press",
+   "spellings": [
+    "Barbell Bench Press",
+    "Flat Bench Press"
+   ],
+   "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "Lat Pulldown",
+   "spellings": [
+    "Lat Pulldowns"
+   ],
+   "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "Lateral Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "Leg Curl",
+   "spellings": [
+    "Leg Curls"
+   ],
+   "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "45° Back Extension",
+   "spellings": [
+    "Hyperextension",
+    "Hyperextensions",
+    "45 Degree Hyperextension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Ab Wheel Rollout",
+   "spellings": [
+    "Ab Wheel",
+    "Ab Rollout",
+    "Barbell Rollout"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Arnold Press",
+   "spellings": [
+    "Arnold Presses"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Assisted Pull-up",
+   "spellings": [
+    "Assisted Pull-ups",
+    "Machine Assisted Pull-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Back Extension (flat-back)",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Back Extension (round-back)",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Backward Dumbbell Lunge",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Band External Rotation",
+   "spellings": [
+    "Band External Rotations",
+    "Banded External Rotation"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Band Pull-Apart",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Banded Lateral Walk",
+   "spellings": [
+    "Monster Walk",
+    "Band Walk"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Barbell Bent-Over Row",
+   "spellings": [
+    "Bent-Over Row",
+    "Bent Over Barbell Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Barbell Glute Bridge",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Barbell Lunge",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Barbell Ring Outs",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Barbell Shrug",
+   "spellings": [
+    "Shrug",
+    "Shrugs",
+    "Barbell Shrugs"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Barbell Upright Row",
+   "spellings": [
+    "Upright Row",
+    "Upright Rows"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Bayesian Cable Curl",
+   "spellings": [
+    "Bayesian Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Belt Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Bench Dip",
+   "spellings": [
+    "Bench Dips"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Bent-Over Rear Delt Raise",
+   "spellings": [
+    "Rear Delt Raise",
+    "Bent-Over Reverse Fly"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Bicep Curls",
+   "spellings": [
+    "Barbell Curl",
+    "Bicep Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Body Saw",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Box Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Bulgarian Split Squat",
+   "spellings": [
+    "Bulgarian Split Squats"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Chest Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Crunch",
+   "spellings": [
+    "Cable Crunches",
+    "Kneeling Cable Crunch"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Curl",
+   "spellings": [
+    "Cable Curls",
+    "Cable Bicep Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable External Rotation",
+   "spellings": [
+    "Cable External Rotations",
+    "External Rotation",
+    "Cable ER"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Fly",
+   "spellings": [
+    "Cable Flyes",
+    "Cable Crossover",
+    "Cable Crossovers"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Front Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Glute Kickback",
+   "spellings": [
+    "Glute Kickback",
+    "Cable Kickback"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Hip Abduction",
+   "spellings": [
+    "Standing Cable Abduction"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Hip Adduction",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Lateral Raise",
+   "spellings": [
+    "Cable Lateral Raises",
+    "Cable Side Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Pull-Through",
+   "spellings": [
+    "Pull-Through"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Pullover",
+   "spellings": [
+    "Rope Pullover"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Reverse Fly",
+   "spellings": [
+    "Cable Rear Delt Fly",
+    "Cable Rear Delt Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Rope Hammer Curl",
+   "spellings": [
+    "Rope Hammer Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Rotation",
+   "spellings": [
+    "Cable Torso Rotation",
+    "Standing Cable Twist"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Shrugs (4 Positions)",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Side Bend",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Upright Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Cable Woodchop",
+   "spellings": [
+    "Cable Woodchops"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Calf Raises",
+   "spellings": [
+    "Calf Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Captain's Chair Leg Raise",
+   "spellings": [
+    "Captains Chair",
+    "Knee Raise",
+    "Hanging Knee Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Chest Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Chest-Supported Dumbbell Row",
+   "spellings": [
+    "Incline Dumbbell Row",
+    "Chest Supported Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Chest-Supported Reverse Fly",
+   "spellings": [
+    "Incline Reverse Fly"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Chest-Supported T-Bar Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Chin-up",
+   "spellings": [
+    "Chin-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Clapping Push-up",
+   "spellings": [
+    "Clapping Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Clean",
+   "spellings": [
+    "Squat Clean",
+    "Full Clean"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Clean Pull",
+   "spellings": [
+    "Clean Pulls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Clean and Jerk",
+   "spellings": [
+    "Clean & Jerk"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Close-Grip Bench Press",
+   "spellings": [
+    "CGBP",
+    "Close Grip Bench"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Close-Grip Lat Pulldown",
+   "spellings": [
+    "Close Grip Pulldown",
+    "V-Bar Pulldown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Concentration Curl",
+   "spellings": [
+    "Concentration Curls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Copenhagen Plank",
+   "spellings": [
+    "Copenhagen Planks"
+   ],
+   "timed": true,
+   "from": "catalogue"
+  },
+  {
+   "name": "Crossbody Pronated Curl",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Crunch",
+   "spellings": [
+    "Crunches"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Curtsy Lunge",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dead Bug",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Deadlift",
+   "spellings": [
+    "Conventional Deadlift"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Decline Bench Press",
+   "spellings": [
+    "Decline Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Decline Dumbbell Bench Press",
+   "spellings": [
+    "Decline Dumbbell Press",
+    "Decline DB Press",
+    "Decline DB Bench Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Decline Push-up",
+   "spellings": [
+    "Decline Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Decline Sit Ups",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Deficit Deadlift",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Deficit Push-up",
+   "spellings": [
+    "Deficit Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Diamond Push-up",
+   "spellings": [
+    "Diamond Push-ups",
+    "Close-Grip Push-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dips",
+   "spellings": [
+    "Dip"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Donkey Calf Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Drag Curl",
+   "spellings": [
+    "Drag Curls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Bench Press",
+   "spellings": [
+    "DB Bench Press",
+    "Dumbbell Press",
+    "Flat Dumbbell Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Deadlift",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Fly",
+   "spellings": [
+    "Dumbbell Flyes",
+    "DB Fly",
+    "Chest Fly"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Front Raise",
+   "spellings": [
+    "Front Raise",
+    "Front Raises"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Lateral Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Preacher Curl",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Pullover",
+   "spellings": [
+    "DB Pullover",
+    "Barbell Pullover"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Romanian Deadlift",
+   "spellings": [
+    "DB RDL",
+    "Dumbbell RDL"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Row",
+   "spellings": [
+    "Dumbbell Rows",
+    "Bent-Over Dumbbell Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Shoulder Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Shrug",
+   "spellings": [
+    "Dumbbell Shrugs",
+    "DB Shrug"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Side Bend",
+   "spellings": [
+    "Side Bend",
+    "Side Bends"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Skull Crusher",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Snatch",
+   "spellings": [
+    "Single-Arm Dumbbell Snatch"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dumbbell Upright Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "EZ-Bar Curl",
+   "spellings": [
+    "EZ Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "EZ-Bar Skull Crusher",
+   "spellings": [
+    "Lying Tricep Extension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Face Pulls",
+   "spellings": [
+    "Face Pull"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Farmer's Walk",
+   "spellings": [
+    "Farmer Carry",
+    "Farmer's Carry"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Floor Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Forward Dumbbell Lunge",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Frog Pump",
+   "spellings": [
+    "Frog Pumps"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Front Squat",
+   "spellings": [
+    "Barbell Front Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Front-Foot-Elevated Split Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Glute Bridge",
+   "spellings": [
+    "Glute Bridges"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Glute-Ham Raise",
+   "spellings": [
+    "GHR"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Goblet Squat",
+   "spellings": [
+    "Goblet Squats"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Good Morning",
+   "spellings": [
+    "Good Mornings"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hack Squat",
+   "spellings": [
+    "Machine Hack Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Half-Kneeling Pallof Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hammer Curl",
+   "spellings": [
+    "Hammer Curls",
+    "Dumbbell Hammer Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Handstand Push-up",
+   "spellings": [
+    "Handstand Push-ups",
+    "HSPU"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hang Power Clean",
+   "spellings": [
+    "Hang Clean"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hanging Leg Raises",
+   "spellings": [
+    "Hanging Leg Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Heel-Elevated Squat",
+   "spellings": [
+    "Cyclist Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "High Pull",
+   "spellings": [
+    "Clean High Pull",
+    "Snatch High Pull"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "High-to-Low Cable Fly",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hip Abduction Machine",
+   "spellings": [
+    "Hip Abduction",
+    "Abductor Machine",
+    "Seated Hip Abduction"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hip Adduction Machine",
+   "spellings": [
+    "Hip Adduction",
+    "Adductor Machine",
+    "Seated Hip Adduction"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hip Thrust",
+   "spellings": [
+    "Hip Thrusts"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Hollow Hold",
+   "spellings": [
+    "Hollow Body Hold"
+   ],
+   "timed": true,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Bench Press",
+   "spellings": [
+    "Incline Barbell Press",
+    "Incline Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Dumbbell Curl",
+   "spellings": [
+    "Incline Curl",
+    "Incline Curls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Dumbbell Fly",
+   "spellings": [
+    "Incline Fly",
+    "Incline Dumbbell Flyes"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Dumbbell Press",
+   "spellings": [
+    "Incline DB Press",
+    "Incline Dumbbell Bench Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Dumbbell Tricep Extension",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Machine Press",
+   "spellings": [
+    "Incline Chest Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Push-up",
+   "spellings": [
+    "Incline Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline Smith Machine Press",
+   "spellings": [
+    "Incline Smith Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Incline/Seated/Drag Curl",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Inverted Row",
+   "spellings": [
+    "Inverted Rows",
+    "Bodyweight Row",
+    "Australian Pull-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "JM Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Kettlebell Clean",
+   "spellings": [
+    "KB Clean"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Kettlebell Swing",
+   "spellings": [
+    "KB Swing",
+    "KB Swings",
+    "Kettlebell Swings"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Kroc Row",
+   "spellings": [
+    "Kroc Rows"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Landmine Chest Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Landmine Press",
+   "spellings": [
+    "Single-Arm Landmine Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Landmine Rotation",
+   "spellings": [
+    "Landmine Twist"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Landmine Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Landmine Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Lateral Lunge",
+   "spellings": [
+    "Side Lunge"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Lean-Away Lateral Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Leg Extension",
+   "spellings": [
+    "Leg Extensions"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Leg Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Leg Press Calf Raise",
+   "spellings": [
+    "Calf Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Low Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Low-to-High Cable Fly",
+   "spellings": [
+    "Low Cable Fly"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Lying Leg Curl",
+   "spellings": [
+    "Prone Leg Curl",
+    "Lying Hamstring Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Lying Leg Raise",
+   "spellings": [
+    "Lying Leg Raises",
+    "Leg Raise",
+    "Leg Raises"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Arm Extension",
+   "spellings": [
+    "Arm Extension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Chest Press",
+   "spellings": [
+    "Seated Chest Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Crunch",
+   "spellings": [
+    "Ab Crunch Machine"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Curl",
+   "spellings": [
+    "Machine Curls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Dip",
+   "spellings": [
+    "Assisted Dip",
+    "Seated Dip Machine"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine External Rotation",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Hip Thrust",
+   "spellings": [
+    "Glute Drive"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Lateral Raise",
+   "spellings": [
+    "Lateral Raise Machine"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Preacher Curl",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Pulldown",
+   "spellings": [
+    "Pulldown Machine"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Pullover",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Row",
+   "spellings": [
+    "Seated Machine Row",
+    "Machine Rows"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Shoulder Press",
+   "spellings": [
+    "Shoulder Press Machine",
+    "Shoulder Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Shrug",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Machine Tricep Extension",
+   "spellings": [
+    "Tricep Extension Machine"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Meadows Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Neutral-Grip Lat Pulldown",
+   "spellings": [
+    "Neutral Grip Pulldown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Neutral-Grip Pull-up",
+   "spellings": [
+    "Neutral Grip Pull-ups",
+    "Hammer Grip Pull-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Nordic Hamstring Curl",
+   "spellings": [
+    "Nordic Curl",
+    "Nordics"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Overhead Cable Tricep Extension",
+   "spellings": [
+    "Overhead Cable Extension",
+    "Cable Overhead Extension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Overhead Dumbbell Tricep Extension",
+   "spellings": [
+    "Overhead Tricep Extension",
+    "Dumbbell Overhead Extension",
+    "French Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Overhead Press",
+   "spellings": [
+    "Military Press",
+    "OHP"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "PJR Pullover",
+   "spellings": [
+    "PJR Pullovers"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pallof Press",
+   "spellings": [
+    "Pallof Presses"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pause Squat",
+   "spellings": [
+    "Paused Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pec Deck",
+   "spellings": [
+    "Pec Fly",
+    "Machine Fly",
+    "Pec Deck Fly",
+    "Butterfly"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pendlay Row",
+   "spellings": [
+    "Pendlay Rows"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pendulum Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pike Push-up",
+   "spellings": [
+    "Pike Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pistol Squat",
+   "spellings": [
+    "Single-Leg Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Plank",
+   "spellings": [
+    "Planks",
+    "Front Plank",
+    "Weighted Plank"
+   ],
+   "timed": true,
+   "from": "catalogue"
+  },
+  {
+   "name": "Plate Front Raise",
+   "spellings": [
+    "Plate Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Plate Pinch",
+   "spellings": [
+    "Plate Pinches"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Power Clean",
+   "spellings": [
+    "Power Cleans"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Power Snatch",
+   "spellings": [
+    "Hang Snatch",
+    "Hang Power Snatch"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Preacher Curl",
+   "spellings": [
+    "Preacher Curls",
+    "EZ-Bar Preacher Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Pull-ups",
+   "spellings": [
+    "Pull up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Push Press",
+   "spellings": [
+    "Push Presses"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Push-ups",
+   "spellings": [
+    "Press-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Rack Pull",
+   "spellings": [
+    "Rack Pulls",
+    "Block Pull"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Rear Delt Machine",
+   "spellings": [
+    "Reverse Pec Deck",
+    "Rear Delt Fly Machine"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Rear Delt Row",
+   "spellings": [
+    "Wide-Grip Rear Delt Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Crunch",
+   "spellings": [
+    "Reverse Crunches"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Curl",
+   "spellings": [
+    "Reverse Curls",
+    "Reverse Grip Curl",
+    "EZ-Bar Reverse Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Fly",
+   "spellings": [
+    "Rear Delt Fly",
+    "Reverse Flyes"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Hyperextension",
+   "spellings": [
+    "Reverse Hyper"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Lunge",
+   "spellings": [
+    "Reverse Lunges"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Nordic",
+   "spellings": [
+    "Reverse Nordics"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Reverse Wrist Curl",
+   "spellings": [
+    "Reverse Wrist Curls",
+    "Wrist Extension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Ring Dip",
+   "spellings": [
+    "Ring Dips"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Ring Push-up",
+   "spellings": [
+    "Ring Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Ring Row",
+   "spellings": [
+    "Ring Rows",
+    "TRX Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Romanian Deadlift",
+   "spellings": [
+    "RDL",
+    "Barbell RDL"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Rope Pushdown",
+   "spellings": [
+    "Rope Tricep Pushdown",
+    "Rope Pressdown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Rows",
+   "spellings": [
+    "Barbell Row",
+    "Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Russian Twist",
+   "spellings": [
+    "Russian Twists"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Safety Bar Squat",
+   "spellings": [
+    "SSB Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seal Row",
+   "spellings": [
+    "Seal Rows"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seated Barbell Press",
+   "spellings": [
+    "Seated Overhead Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seated Cable Row",
+   "spellings": [
+    "Cable Row",
+    "Seated Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seated Calf Raise",
+   "spellings": [
+    "Seated Calf Raises"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seated Dumbbell Shoulder Press",
+   "spellings": [
+    "Seated DB Shoulder Press",
+    "Seated Dumbbell Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seated Lateral Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Seated Leg Curl",
+   "spellings": [
+    "Seated Hamstring Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Side Plank",
+   "spellings": [
+    "Side Planks"
+   ],
+   "timed": true,
+   "from": "catalogue"
+  },
+  {
+   "name": "Side-Lying Dumbbell External Rotation",
+   "spellings": [
+    "Side-Lying External Rotation",
+    "Side Lying DB External Rotation"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Arm Cable Pushdown",
+   "spellings": [
+    "Single-Arm Pushdown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Arm Cable Row",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Arm DB Row",
+   "spellings": [
+    "One Arm Dumbbell Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Arm Dumbbell Press",
+   "spellings": [
+    "Single-Arm Shoulder Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Arm Lat Pulldown",
+   "spellings": [
+    "Single-Arm Pulldown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg Calf Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg Dumbbell RDL",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg Extension",
+   "spellings": [
+    "Single-Leg Leg Extension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg Hip Thrust",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg Leg Curl",
+   "spellings": [
+    "Standing Leg Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg Leg Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Single-Leg RDL",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Sissy Squat",
+   "spellings": [
+    "Sissy Squats"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Sit-up",
+   "spellings": [
+    "Sit-ups",
+    "Weighted Sit-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Skater Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Skull Crusher",
+   "spellings": [
+    "Skull Crushers"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Slider Leg Curl",
+   "spellings": [
+    "Swiss Ball Leg Curl",
+    "Stability Ball Leg Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Smith Machine Bench Press",
+   "spellings": [
+    "Smith Bench Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Smith Machine Calf Raise",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Smith Machine Hip Thrust",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Smith Machine Lunge",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Smith Machine Shoulder Press",
+   "spellings": [
+    "Smith Shoulder Press"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Smith Machine Squat",
+   "spellings": [
+    "Smith Squat"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Snatch",
+   "spellings": [
+    "Snatches"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Snatch Pull",
+   "spellings": [
+    "Snatch Pulls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Spider Curl",
+   "spellings": [
+    "Spider Curls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Split Squat",
+   "spellings": [
+    "Split Squats"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Standing Calf Raise",
+   "spellings": [
+    "Standing Calf Raises"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Standing Dumbbell Curl",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Step-up",
+   "spellings": [
+    "Step-ups",
+    "Dumbbell Step-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Stiff-Leg Deadlift",
+   "spellings": [
+    "Stiff-Legged Deadlift",
+    "SLDL"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Stir the Pot",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Straight-Arm Pulldown",
+   "spellings": [
+    "Straight-Arm Lat Pulldown",
+    "Lat Prayer"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Straight-Bar Pushdown",
+   "spellings": [
+    "Tricep Pushdown",
+    "Triceps Pushdown",
+    "Cable Pushdown",
+    "V-Bar Pushdown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Suitcase Carry",
+   "spellings": [
+    "Suitcase Carries",
+    "Single-Arm Farmer's Walk"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Sumo Deadlift",
+   "spellings": [
+    "Sumo Deadlifts"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "T-Bar Row",
+   "spellings": [
+    "T-Bar Rows"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Tate Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Toes-to-Bar",
+   "spellings": [
+    "T2B"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Trap Bar Carry",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Trap Bar Deadlift",
+   "spellings": [
+    "Hex Bar Deadlift"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Trap Bar Shrug",
+   "spellings": [
+    "Trap Bar Shrugs"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Tricep Extensions",
+   "spellings": [
+    "Tricep Extension"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Tricep Kickback",
+   "spellings": [
+    "Tricep Kickbacks",
+    "Dumbbell Kickback",
+    "Cable Kickback Triceps"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Tricep Push Out (Cable Pushdown)",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Underhand Lat Pulldown",
+   "spellings": [
+    "Reverse Grip Pulldown",
+    "Supinated Pulldown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "V-up",
+   "spellings": [
+    "V-ups",
+    "V Sit-up"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Walking Lunge",
+   "spellings": [
+    "Walking Lunges"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Weighted Chin-up",
+   "spellings": [
+    "Weighted Chin-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Weighted Crunch",
+   "spellings": [
+    "Decline Crunch"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Weighted Dips",
+   "spellings": [
+    "Weighted Dip"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Weighted Pull-up",
+   "spellings": [
+    "Weighted Pull-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Weighted Push-up",
+   "spellings": [
+    "Weighted Push-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Wide-Grip Lat Pulldown",
+   "spellings": [
+    "Wide Grip Pulldown"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Wide-Grip Pull-up",
+   "spellings": [
+    "Wide Grip Pull-ups"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Wrist Curl",
+   "spellings": [
+    "Wrist Curls",
+    "Barbell Wrist Curl"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Wrist Roller",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Y-Raise",
+   "spellings": [
+    "Y Raises",
+    "Incline Y-Raise"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Yates Row",
+   "spellings": [
+    "Underhand Barbell Row"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Z Press",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Zercher Squat",
+   "spellings": [],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Zottman Curl",
+   "spellings": [
+    "Zottman Curls"
+   ],
+   "timed": false,
+   "from": "catalogue"
+  },
+  {
+   "name": "Dead Hang",
+   "spellings": [],
+   "timed": true,
+   "from": "named"
+  },
+  {
+   "name": "Dead Hangs",
+   "spellings": [],
+   "timed": true,
+   "from": "named"
+  },
+  {
+   "name": "Wall Sit",
+   "spellings": [],
+   "timed": true,
+   "from": "named"
+  },
+  {
+   "name": "Wall Sits",
+   "spellings": [],
+   "timed": true,
+   "from": "named"
+  },
+  {
+   "name": "L-sit",
+   "spellings": [],
+   "timed": true,
+   "from": "named"
+  },
+  {
+   "name": "L-sits",
+   "spellings": [],
+   "timed": true,
+   "from": "named"
+  }
+ ],
+ "movements": [
+  {
+   "label": "Legs",
+   "choices": [
+    {
+     "pattern": "squat",
+     "label": "Squat",
+     "like": "back squat, leg press",
+     "muscles": [
+      "Quadriceps",
+      "Glutes",
+      "Adductors",
+      "Hamstrings",
+      "Erectors"
+     ]
+    },
+    {
+     "pattern": "lunge",
+     "label": "Lunge",
+     "like": "split squat, step-up",
+     "muscles": [
+      "Quadriceps",
+      "Glutes",
+      "Adductors",
+      "Hamstrings"
+     ]
+    },
+    {
+     "pattern": "hingeKneeBent",
+     "label": "Deadlift",
+     "like": "deadlift, trap-bar pull",
+     "muscles": [
+      "Glutes",
+      "Hamstrings",
+      "Quadriceps",
+      "Erectors",
+      "Lats",
+      "Upper Back / Traps"
+     ]
+    },
+    {
+     "pattern": "hingeStraightKnee",
+     "label": "Straight-leg hinge",
+     "like": "Romanian deadlift, good morning",
+     "muscles": [
+      "Hamstrings",
+      "Glutes",
+      "Erectors"
+     ]
+    },
+    {
+     "pattern": "hipExtensionBentKnee",
+     "label": "Hip thrust",
+     "like": "hip thrust, glute bridge",
+     "muscles": [
+      "Glutes",
+      "Hamstrings"
+     ]
+    },
+    {
+     "pattern": "kneeFlexion",
+     "label": "Leg curl",
+     "like": "lying or seated leg curl",
+     "muscles": [
+      "Hamstrings",
+      "Calves"
+     ]
+    },
+    {
+     "pattern": "kneeExtension",
+     "label": "Leg extension",
+     "like": "machine leg extension",
+     "muscles": [
+      "Quadriceps"
+     ]
+    },
+    {
+     "pattern": "hipAbduction",
+     "label": "Outer thigh",
+     "like": "hip abduction machine",
+     "muscles": [
+      "Glutes"
+     ]
+    },
+    {
+     "pattern": "hipAdduction",
+     "label": "Inner thigh",
+     "like": "hip adduction machine",
+     "muscles": [
+      "Adductors"
+     ]
+    },
+    {
+     "pattern": "plantarFlexion",
+     "label": "Calf raise",
+     "like": "standing or seated calf raise",
+     "muscles": [
+      "Calves"
+     ]
+    },
+    {
+     "pattern": "olympic",
+     "label": "Clean or snatch",
+     "like": "power clean, hang clean, snatch",
+     "muscles": [
+      "Glutes",
+      "Quadriceps",
+      "Hamstrings",
+      "Upper Back / Traps",
+      "Erectors"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Push",
+   "choices": [
+    {
+     "pattern": "horizontalPush",
+     "label": "Chest press",
+     "like": "bench press, push-up, dip",
+     "muscles": [
+      "Chest",
+      "Anterior Deltoid",
+      "Triceps",
+      "Lateral Deltoid"
+     ]
+    },
+    {
+     "pattern": "verticalPush",
+     "label": "Overhead press",
+     "like": "military press, Arnold press",
+     "muscles": [
+      "Anterior Deltoid",
+      "Lateral Deltoid",
+      "Triceps",
+      "Upper Back / Traps"
+     ]
+    },
+    {
+     "pattern": "horizontalAdduction",
+     "label": "Fly",
+     "like": "cable fly, pec deck",
+     "muscles": [
+      "Chest",
+      "Anterior Deltoid",
+      "Triceps",
+      "Biceps"
+     ]
+    },
+    {
+     "pattern": "shoulderAbduction",
+     "label": "Side raise",
+     "like": "dumbbell lateral raise",
+     "muscles": [
+      "Lateral Deltoid",
+      "Anterior Deltoid",
+      "Upper Back / Traps"
+     ]
+    },
+    {
+     "pattern": "shoulderFlexion",
+     "label": "Front raise",
+     "like": "plate or dumbbell front raise",
+     "muscles": [
+      "Anterior Deltoid",
+      "Chest",
+      "Lateral Deltoid",
+      "Upper Back / Traps"
+     ]
+    },
+    {
+     "pattern": "uprightRow",
+     "label": "Upright row",
+     "like": "barbell or cable upright row",
+     "muscles": [
+      "Lateral Deltoid",
+      "Anterior Deltoid",
+      "Upper Back / Traps",
+      "Biceps"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Pull",
+   "choices": [
+    {
+     "pattern": "verticalPull",
+     "label": "Pull-down",
+     "like": "pull-up, lat pulldown",
+     "muscles": [
+      "Lats",
+      "Biceps",
+      "Rhomboids",
+      "Upper Back / Traps",
+      "Posterior Deltoid",
+      "Forearms"
+     ]
+    },
+    {
+     "pattern": "horizontalPull",
+     "label": "Row",
+     "like": "barbell row, seated cable row",
+     "muscles": [
+      "Lats",
+      "Rhomboids",
+      "Upper Back / Traps",
+      "Biceps",
+      "Posterior Deltoid",
+      "Forearms"
+     ]
+    },
+    {
+     "pattern": "horizontalAbduction",
+     "label": "Rear-delt fly",
+     "like": "reverse fly, face pull",
+     "muscles": [
+      "Posterior Deltoid",
+      "Rhomboids",
+      "Upper Back / Traps",
+      "Rotator Cuff"
+     ]
+    },
+    {
+     "pattern": "shoulderExternalRotation",
+     "label": "External rotation",
+     "like": "cable or band external rotation",
+     "muscles": [
+      "Rotator Cuff",
+      "Posterior Deltoid",
+      "Upper Back / Traps",
+      "Rhomboids"
+     ]
+    },
+    {
+     "pattern": "straightArmExtension",
+     "label": "Straight-arm pull",
+     "like": "straight-arm pulldown, pullover",
+     "muscles": [
+      "Lats",
+      "Triceps",
+      "Posterior Deltoid"
+     ]
+    },
+    {
+     "pattern": "scapularElevation",
+     "label": "Shrug",
+     "like": "barbell or dumbbell shrug",
+     "muscles": [
+      "Upper Back / Traps",
+      "Forearms"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Arms",
+   "choices": [
+    {
+     "pattern": "elbowFlexion",
+     "label": "Curl",
+     "like": "biceps curl, hammer curl",
+     "muscles": [
+      "Biceps",
+      "Forearms"
+     ]
+    },
+    {
+     "pattern": "elbowExtension",
+     "label": "Triceps",
+     "like": "pushdown, skull crusher",
+     "muscles": [
+      "Triceps"
+     ]
+    },
+    {
+     "pattern": "wristAndGrip",
+     "label": "Wrist or grip",
+     "like": "wrist curl, gripper",
+     "muscles": [
+      "Forearms"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Core",
+   "choices": [
+    {
+     "pattern": "spinalFlexion",
+     "label": "Crunch",
+     "like": "crunch, cable crunch",
+     "muscles": [
+      "Rectus Abdominis",
+      "Obliques",
+      "Hip Flexors"
+     ]
+    },
+    {
+     "pattern": "hipFlexionTrunk",
+     "label": "Leg raise or sit-up",
+     "like": "hanging leg raise, sit-up",
+     "muscles": [
+      "Hip Flexors",
+      "Rectus Abdominis",
+      "Obliques"
+     ]
+    },
+    {
+     "pattern": "antiExtension",
+     "label": "Plank",
+     "like": "plank, ab wheel, dead bug",
+     "muscles": [
+      "Rectus Abdominis",
+      "Obliques"
+     ]
+    },
+    {
+     "pattern": "rotation",
+     "label": "Twist",
+     "like": "woodchop, Pallof press",
+     "muscles": [
+      "Obliques",
+      "Rectus Abdominis"
+     ]
+    },
+    {
+     "pattern": "lateralFlexion",
+     "label": "Side bend",
+     "like": "side plank, side bend",
+     "muscles": [
+      "Obliques",
+      "Erectors",
+      "Glutes"
+     ]
+    },
+    {
+     "pattern": "carry",
+     "label": "Carry",
+     "like": "farmer's walk",
+     "muscles": [
+      "Forearms",
+      "Upper Back / Traps",
+      "Obliques",
+      "Erectors",
+      "Lats"
+     ]
+    }
+   ]
+  }
+ ]
+}

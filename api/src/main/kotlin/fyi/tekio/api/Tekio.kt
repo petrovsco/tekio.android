@@ -9,8 +9,12 @@ import fyi.tekio.client.models.ApiDonationsPostRequest
 import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
 import fyi.tekio.client.models.ApiSaunaPostRequest
 import fyi.tekio.client.models.ApiSleepPostRequest
+import fyi.tekio.client.models.ApiWeightsIdPatchRequest
+import fyi.tekio.client.models.ApiWeightsPostRequest
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.models.QualityView
@@ -120,10 +124,14 @@ class Tekio(
     override fun quality(quality: QualityView.Quality, date: String): QualityView =
         authed { api.getQualityView(date, QualityGetQualityView.entries.first { it.value == quality.value }) }
 
+    override fun lifts(date: String): LiftsView = authed { api.getLiftsView(date) }
+    override fun muscleLifts(name: String, date: String): MuscleLiftsView = authed { api.getMuscleLiftsView(date, name) }
+
     override fun rows(): StartRows = authed { api.apiStartGet() }
 
     override fun add(entry: Entry): String = authed {
         when (entry) {
+            is Entry.Lift -> api.apiWeightsPost(entry.sent()).entry.id
             is Entry.Bout -> if (entry.kind == Entry.Bout.Kind.Sauna) api.apiSaunaPost(entry.sent()).id else api.apiColdPost(entry.sent()).id
             is Entry.Sleep -> api.apiSleepPost(entry.sent()).id
             is Entry.Weight -> api.apiBodyweightPost(entry.sent()).id
@@ -133,6 +141,8 @@ class Tekio(
 
     override fun edit(id: String, entry: Entry): Unit = authed {
         when (entry) {
+            // A logged lift keeps its exercise: only its sets and its day change.
+            is Entry.Lift -> api.apiWeightsIdPatch(id, ApiWeightsIdPatchRequest(entry.sets, entry.date))
             is Entry.Bout -> if (entry.kind == Entry.Bout.Kind.Sauna) api.apiSaunaIdPut(id, entry.sent()) else api.apiColdIdPut(id, entry.sent())
             is Entry.Sleep -> api.apiSleepIdPut(id, entry.sent())
             is Entry.Weight -> api.apiBodyweightIdPut(id, entry.sent())
@@ -143,6 +153,7 @@ class Tekio(
     override fun remove(logged: Logged<*>): Unit = authed {
         val id = logged.id
         when (val entry = logged.entry) {
+            is Entry.Lift -> api.apiWeightsIdDelete(id)
             is Entry.Bout -> if (entry.kind == Entry.Bout.Kind.Sauna) api.apiSaunaIdDelete(id) else api.apiColdIdDelete(id)
             is Entry.Sleep -> api.apiSleepIdDelete(id)
             is Entry.Weight -> api.apiBodyweightIdDelete(id)
@@ -192,6 +203,10 @@ class Tekio(
     }
 }
 
+private fun Entry.Lift.sent() = ApiWeightsPostRequest(
+    date, exercise, sets, supersetId?.let(UUID::fromString),
+    pattern?.let { p -> ApiWeightsPostRequest.Pattern.entries.first { it.value == p.value } },
+)
 private fun Entry.Bout.sent() = ApiSaunaPostRequest(date, minutes, tempC, notes)
 private fun Entry.Sleep.sent() = ApiSleepPostRequest(date, hours, quality, notes)
 private fun Entry.Weight.sent() = ApiBodyweightPostRequest(date, kg)

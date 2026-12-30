@@ -8,6 +8,8 @@ import fyi.tekio.api.Refused
 import fyi.tekio.api.Wire
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
@@ -35,6 +37,9 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
         view("muscles", MapSerializer(String.serializer(), MuscleView.serializer())).getValue(name)
     override fun quality(quality: QualityView.Quality, date: String): QualityView =
         view("qualities", MapSerializer(String.serializer(), QualityView.serializer())).getValue(quality.value)
+    override fun lifts(date: String): LiftsView = view("lifts", LiftsView.serializer())
+    override fun muscleLifts(name: String, date: String): MuscleLiftsView =
+        view("muscle-lifts", MapSerializer(String.serializer(), MuscleLiftsView.serializer())).getValue(name)
     override fun rows(): StartRows = view("start", StartRows.serializer())
 
     private fun nothing(): Nothing = throw Refused("This is sample data: nothing is saved.")

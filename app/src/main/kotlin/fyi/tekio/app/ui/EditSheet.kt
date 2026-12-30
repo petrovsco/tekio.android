@@ -28,6 +28,7 @@ import fyi.tekio.client.models.DonationEntry
 /** An entry already on record, corrected in place. */
 @Composable
 fun EditSheet(model: AppModel, logged: Logged<*>) = when (val entry = logged.entry) {
+    is Entry.Lift -> Unit // Corrected on Weights, which the phone does not have yet.
     is Entry.Bout -> BoutForm(model, logged, entry)
     is Entry.Sleep -> SleepForm(model, logged, entry)
     is Entry.Weight -> WeightForm(model, logged, entry)

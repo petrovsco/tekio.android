@@ -12,9 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Tekio">
 
+        <!-- A turned phone redraws the screen it has: a form half typed is never
+             thrown away by starting it over. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -16,6 +16,11 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import fyi.tekio.client.models.LiftName
+import fyi.tekio.client.models.LiftSet
+import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MovementAreaChoicesInner.Pattern
+import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
@@ -144,6 +149,17 @@ class TekioTest {
         tekio.remove(Logged("w1", Entry.Weight("2026-12-28", 72.5)))
         val gone = server.takeRequest()
         assertEquals("DELETE /api/bodyweight/w1", "${gone.method} ${gone.url.encodedPath}")
+
+        answer("""{"entry":{"id":"w1","date":"2026-12-28","exercise":"Plank","sets":[{"weight":0,"reps":1,"seconds":30}]},"linked":true}""", 201)
+        val hold = Entry.Lift("2026-12-28", "Invented lean", listOf(LiftSet(0.0, 1.0, 30.0)), pattern = Pattern.SQUAT)
+        assertEquals("w1", tekio.add(hold))
+        val lift = server.takeRequest()
+        assertEquals("POST /api/weights", "${lift.method} ${lift.url.encodedPath}")
+        assertEquals(setOf("date", "exercise", "sets", "pattern"), sent(lift.body).keys)
+        assertEquals("squat", sent(lift.body)["pattern"]!!.jsonPrimitive.content)
+        server.enqueue(MockResponse.Builder().code(204).build())
+        tekio.remove(Logged("w1", hold))
+        assertEquals("/api/weights/w1", server.takeRequest().url.encodedPath)
 
         answer("""{"error":"Hours must be at most 24."}""", 400)
         assertEquals("Hours must be at most 24.", assertThrows(Refused::class.java) { tekio.add(Entry.Sleep("2026-12-28", 25.0)) }.reason)
@@ -311,12 +327,30 @@ class SharedTest {
         assertEquals(15.0, rows.sauna.first().logged(Entry.Bout.Kind.Sauna).entry.minutes, 0.0)
     }
 
+    @Test fun `a lift is known by any spelling of its name`() {
+        fun lift(name: String, from: LiftName.From, vararg spellings: String) = LiftName(name, spellings.toList(), false, from)
+        val names = LiftNames(LiftsView("2026-12-28", listOf(
+            lift("Push-ups", LiftName.From.LOG, "Press ups", "Dips"), lift("Dips", LiftName.From.CATALOGUE),
+            lift("Old lift", LiftName.From.FILE), lift("Planned lift", LiftName.From.NAMED), lift("Known hold", LiftName.From.SPELLING),
+        ), emptyList()))
+        assertEquals("Push-ups", names.find("PUSH UPS")!!.name)
+        assertEquals("Push-ups", names.find("press-ups")!!.name)
+        // A name wins over another lift's spelling.
+        assertEquals("Dips", names.find("dips")!!.name)
+        assertTrue(names.matches("Push-ups", nameKey("press u")))
+        assertFalse(names.matches("Dips", nameKey("press u")))
+        assertEquals(listOf("Never heard of", "Old lift", "Planned lift"), listOf("Never heard of", "Push ups", "Old lift", "Planned lift", "Known hold").filter(names::unknown))
+        assertEquals(listOf("Dips", "Push-ups"), names.searchable.map { it.name })
+    }
+
     @Test fun `every sheet's view decodes whole`() {
         fun <T> views(name: String, of: KSerializer<T>): T = Wire.json
             .decodeFromString(of, javaClass.getResource("/views/$name.json")!!.readText())
         val muscles = views("muscles", MapSerializer(String.serializer(), MuscleView.serializer()))
         assertEquals(emptySet<String>(), BodyMap.load().run { front + back }.map { it.muscle }.toSet() - muscles.keys)
         assertEquals(6, muscles.getValue("Lats").weeks.bars.size)
+        assertEquals(muscles.keys, views("muscle-lifts", MapSerializer(String.serializer(), MuscleLiftsView.serializer())).keys)
+        assertTrue(views("lifts", LiftsView.serializer()).movements.isNotEmpty())
         val qualities = views("qualities", MapSerializer(String.serializer(), QualityView.serializer()))
         assertEquals(QualityView.Quality.entries.map { it.value }.toSet(), qualities.keys)
         assertTrue(views("readiness", ReadinessView.serializer()).trend!!.`data`.full)

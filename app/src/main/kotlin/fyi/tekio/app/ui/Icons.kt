@@ -45,6 +45,7 @@ enum class Glyph(val d: String) {
     Trash("M4 6.5h16M9.5 6.5V4h5v2.5M6.5 6.5 7.5 20h9l1-13.5M10.5 10v6M13.5 10v6"),
     ChevronDown("M6 9.5 12 15.5l6-6"),
     Plus("M12 5v14M5 12h14"),
+    Search("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4"),
     Spinner("M21 12a9 9 0 1 1-9-9"),
     Sync("M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"),
 }

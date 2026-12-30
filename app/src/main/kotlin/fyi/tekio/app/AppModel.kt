@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fyi.tekio.api.AskedCode
 import fyi.tekio.api.Days
+import fyi.tekio.api.LiftNames
 import fyi.tekio.api.Logged
 import fyi.tekio.api.Person
 import fyi.tekio.api.Refused
@@ -17,6 +18,7 @@ import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
 import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
@@ -46,20 +48,28 @@ data class SignInState(
     enum class Busy { Sending, Checking }
 }
 
-/** A sheet over Home: what a tap there reveals. */
-sealed interface Sheet {
-    /** One that prints a view of its own, and the read that answers it. */
-    sealed class Of<T : Any>(internal val read: (Person) -> T) : Sheet
-
-    data object Readiness : Of<ReadinessView>({ it.readiness() })
-    data class Muscle(val name: String) : Of<MuscleView>({ it.muscle(name) })
-    data class Quality(val quality: QualityView.Quality, val name: String) : Of<QualityView>({ it.quality(quality) })
-
-    /** Body weight or blood, logged behind its tile. */
-    data class Fold(val kind: FoldTile.Kind) : Sheet
+/** A view the API prints, and the call that answers it. */
+sealed class Ask<T : Any>(internal val read: (Person) -> T) {
+    data object Readiness : Ask<ReadinessView>({ it.readiness() })
+    data class Muscle(val name: String) : Ask<MuscleView>({ it.muscle(name) })
+    data class MuscleLifts(val name: String) : Ask<MuscleLiftsView>({ it.muscleLifts(name) })
+    data class Quality(val quality: QualityView.Quality) : Ask<QualityView>({ it.quality(quality) })
+    data object Lifts : Ask<LiftNames>({ LiftNames(it.lifts()) })
 }
 
-/** A sheet's view as last read; `failed` only when there is none to show. */
+/** A sheet over Home: what a tap there reveals, and the views it is made of. */
+sealed class Sheet(internal vararg val asks: Ask<*>) {
+    data object Readiness : Sheet(Ask.Readiness)
+
+    /** The lifts are asked for with the read, so the list is there by the time it is opened. */
+    data class Muscle(val name: String) : Sheet(Ask.Muscle(name), Ask.MuscleLifts(name), Ask.Lifts)
+    data class Quality(val quality: QualityView.Quality, val name: String) : Sheet(Ask.Quality(quality))
+
+    /** Body weight or blood, logged behind its tile. */
+    data class Fold(val kind: FoldTile.Kind) : Sheet()
+}
+
+/** A view as last read; `failed` only when there is none to show. */
 data class Viewed<out T : Any>(val view: T? = null, val failed: Boolean = false)
 
 /** The line that says when Garmin last reached Tekiō (RFC 0110). */
@@ -105,7 +115,7 @@ class AppModel(
     /** The sheet open over the screen. */
     var sheet by mutableStateOf<Sheet?>(null)
         private set
-    private val views = mutableStateMapOf<Sheet.Of<*>, Viewed<*>>()
+    private val views = mutableStateMapOf<Ask<*>, Viewed<*>>()
 
     fun go(to: Tab) {
         tab = to
@@ -226,7 +236,7 @@ class AppModel(
             home = it
             homeFailed = false
             // Asked for while Home shows, so that its sheet opens on it.
-            if (viewed(Sheet.Readiness).view == null) read(Sheet.Readiness)
+            if (viewed(Ask.Readiness).view == null) read(Ask.Readiness)
         }
     }
 
@@ -245,14 +255,14 @@ class AppModel(
         }
     }
 
-    /** What a sheet has to show: the last answer stays while a new one is on
-     *  its way. */
-    @Suppress("UNCHECKED_CAST") // A sheet's own read is all that is kept under it.
-    fun <T : Any> viewed(sheet: Sheet.Of<T>): Viewed<T> = (views[sheet] ?: Viewed<T>()) as Viewed<T>
+    /** What there is to show: the last answer stays while a new one is on its
+     *  way. */
+    @Suppress("UNCHECKED_CAST") // An ask's own answer is all that is kept under it.
+    fun <T : Any> viewed(ask: Ask<T>): Viewed<T> = (views[ask] ?: Viewed<T>()) as Viewed<T>
 
     fun open(to: Sheet) {
         sheet = to
-        if (to is Sheet.Of<*>) read(to)
+        for (ask in to.asks) read(ask)
         if (rows == null) readRows()
     }
 
@@ -260,11 +270,11 @@ class AppModel(
         sheet = null
     }
 
-    fun <T : Any> read(sheet: Sheet.Of<T>) {
+    fun <T : Any> read(ask: Ask<T>) {
         val from = person ?: return
-        if (viewed(sheet).failed) views[sheet] = Viewed<T>()
-        work(sheet, { sheet.read(from) }, failed = { if (viewed(sheet).view == null) views[sheet] = Viewed<T>(failed = true) }) {
-            views[sheet] = Viewed(it)
+        if (viewed(ask).failed) views[ask] = Viewed<T>()
+        work(ask, { ask.read(from) }, failed = { if (viewed(ask).view == null) views[ask] = Viewed<T>(failed = true) }) {
+            views[ask] = Viewed(it)
         }
     }
 
@@ -302,8 +312,7 @@ class AppModel(
             then(it)
             readHome()
             readRows()
-            if (sheet != Sheet.Readiness) read(Sheet.Readiness)
-            (sheet as? Sheet.Of<*>)?.let(::read)
+            for (ask in setOf<Ask<*>>(Ask.Readiness) + sheet?.asks.orEmpty()) read(ask)
         }
     }
 

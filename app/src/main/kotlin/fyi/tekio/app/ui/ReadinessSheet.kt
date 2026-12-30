@@ -51,7 +51,7 @@ import fyi.tekio.api.oneDecimal
 import fyi.tekio.api.plain
 import fyi.tekio.api.typed
 import fyi.tekio.app.AppModel
-import fyi.tekio.app.Sheet
+import fyi.tekio.app.Ask
 import fyi.tekio.app.Tab
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.ReadinessLogRow
@@ -70,12 +70,6 @@ private enum class Step(val value: String) {
     }
 }
 
-/** What was just logged, and what Undo would delete. */
-private data class Saved(val text: String, val undo: Logged<*>? = null)
-
-/** How long "… saved · Undo" stays up after a log. */
-private const val SAVED_NOTE_MS = 6000L
-
 /**
  * What a tap on Home's readiness card opens: where the day's reading came from
  * (0085, 0092), then what can be logged beside training, one capture per step
@@ -84,18 +78,12 @@ private const val SAVED_NOTE_MS = 6000L
  */
 @Composable
 fun ReadinessSheet(model: AppModel) {
-    val (view, failed) = model.viewed(Sheet.Readiness)
+    val (view, failed) = model.viewed(Ask.Readiness)
     var picked by rememberSaveable { mutableStateOf<Step?>(null) }
     // When today's reading is the thing missing, the sheet opens on it, also
     // when the view that says so arrives after the sheet.
     val step = picked ?: view?.let { Step.of(it.opensOn.value) } ?: Step.Read
-    var saved by remember { mutableStateOf<Saved?>(null) }
-    LaunchedEffect(saved) {
-        if (saved != null) {
-            delay(SAVED_NOTE_MS)
-            saved = null
-        }
-    }
+    var saved by rememberSaved()
     val back = { picked = Step.Read }
     val done = { note: Saved ->
         saved = note
@@ -106,18 +94,11 @@ fun ReadinessSheet(model: AppModel) {
         when (step) {
             Step.Read -> BottomSheet(
                 "Readiness and recovery inputs", model::closeSheet,
-                footer = saved?.let { note ->
-                    {
-                        SavedNote(note) {
-                            saved = null
-                            model.write({ it.remove(note.undo!!) })
-                        }
-                    }
-                },
+                footer = saved?.let { note -> { SavedNote(model, note) { saved = null } } },
             ) { close ->
                 SheetHeader(close, Modifier.padding(bottom = 8.dp), eyebrow = "READINESS")
                 if (view != null) ReadinessSource(view, onProfile = { model.go(Tab.Profile) })
-                else if (failed) ReadFailed("Readiness", { model.read(Sheet.Readiness) })
+                else if (failed) ReadFailed("Readiness", { model.read(Ask.Readiness) })
                 Text("LOG", style = Type.label(10, 0.12), modifier = Modifier.padding(top = 16.dp))
                 for (row in view?.log.orEmpty()) LogRow(row) { picked = Step.of(row.step.value) }
                 Text(
@@ -185,22 +166,6 @@ private fun LogRow(row: ReadinessLogRow, onOpen: () -> Unit) {
         Icon(Glyph.ArrowRight, 14.dp, Ink.label)
     }
     Hairline()
-}
-
-@Composable
-private fun ColumnScope.SavedNote(note: Saved, onUndo: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(bottom = 8.dp).background(Ink.primary, RoundedCornerShape(3.dp))
-            .heightIn(min = 44.dp).padding(start = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(note.text, style = type(13, Ink.card), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-        if (note.undo != null) {
-            Box(Modifier.heightIn(min = 44.dp).clickable(role = Role.Button, onClick = onUndo).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                Text("Undo", style = type(13, Ink.card, FontWeight.Bold).copy(textDecoration = TextDecoration.Underline))
-            }
-        }
-    }
 }
 
 /** What a sauna or a cold plunge is picked from. */

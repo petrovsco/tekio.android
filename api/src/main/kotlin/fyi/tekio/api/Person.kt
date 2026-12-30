@@ -2,6 +2,8 @@ package fyi.tekio.api
 
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftsView
+import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
@@ -25,6 +27,12 @@ interface Person {
 
     /** The sessions that credited one whole-body quality. */
     fun quality(quality: QualityView.Quality, date: String = Days.today()): QualityView
+
+    /** Every lift a picker offers, with its spellings, and the movements a new one is asked for. */
+    fun lifts(date: String = Days.today()): LiftsView
+
+    /** What can be logged for one muscle, each with the sets it was last done with. */
+    fun muscleLifts(name: String, date: String = Days.today()): MuscleLiftsView
 
     /** The logs' own rows: what a form starts from and what can be corrected. */
     fun rows(): StartRows

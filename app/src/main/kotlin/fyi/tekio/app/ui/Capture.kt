@@ -1,5 +1,6 @@
 package fyi.tekio.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,21 +19,28 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -41,6 +49,7 @@ import fyi.tekio.api.oneDecimal
 import fyi.tekio.api.plain
 import fyi.tekio.app.AppModel
 import fyi.tekio.client.models.StartRows
+import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToLong
@@ -53,6 +62,16 @@ private val corner = RoundedCornerShape(3.dp)
 
 /** Says which of a few is picked to whoever cannot see it. */
 fun Modifier.selected(on: Boolean): Modifier = semantics { selected = on }
+
+/** One of a few, wherever they wrap: the picked one is solid ink. */
+@Composable
+fun Pick(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier.background(if (on) Ink.primary else Ink.card, corner).clickable(role = Role.RadioButton, onClick = onClick).selected(on)
+            .framed(if (on) Ink.primary else Ink.edge, corner).padding(horizontal = 10.dp, vertical = 5.dp),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, style = type(11, if (on) Ink.card else Ink.secondary, FontWeight.SemiBold)) }
+}
 
 /** A chip: solid ink commits, an outline only moves a value. */
 @Composable
@@ -69,15 +88,23 @@ fun Chip(text: String, onClick: () -> Unit, solid: Boolean = false, enabled: Boo
 
 /** The one commit of a sheet, across its foot. */
 @Composable
-fun FootButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, glyph: Glyph? = null) {
+fun FootButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    solid: Boolean = true,
+    enabled: Boolean = true,
+    glyph: Glyph? = null,
+) {
+    val ink = if (solid) Ink.card else Ink.primary
     Row(
-        modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.45f).background(Ink.primary, corner)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).heightIn(min = 48.dp),
+        modifier.fillMaxWidth().alpha(if (enabled) 1f else 0.45f).background(if (solid) Ink.primary else Ink.card, corner)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).framed(Ink.primary, corner).heightIn(min = 46.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
     ) {
-        glyph?.let { Icon(it, 16.dp, Ink.card) }
-        Text(text, style = type(14, Ink.card, FontWeight.Bold))
+        glyph?.let { Icon(it, 16.dp, ink) }
+        Text(text, style = type(14, ink, FontWeight.Bold))
     }
 }
 
@@ -91,9 +118,11 @@ fun CaptureLabel(label: String, meta: String) {
 }
 
 /** A step's header inside a sheet: back to where it was opened from, what this
- *  is, and the way out of the whole sheet. */
+ *  is, and the way out of the whole sheet. The phone's own back goes one step
+ *  back too, so it never throws a half-typed form away with the sheet. */
 @Composable
 fun StepHeader(title: String, onBack: () -> Unit, onClose: () -> Unit) {
+    BackHandler(onBack = onBack)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(
             Modifier.offset(x = (-12).dp).size(44.dp).clickable(role = Role.Button, onClick = onBack).semantics { contentDescription = "Back" },
@@ -116,6 +145,45 @@ fun WithRows(model: AppModel, content: @Composable (StartRows) -> Unit) {
         rows != null -> content(rows)
         model.rowsFailed -> ReadFailed("Your log", model::readRows, Modifier.padding(vertical = 8.dp))
         else -> Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) { Spinner(18.dp, Ink.label) }
+    }
+}
+
+/** What was just logged, and what Undo would delete. */
+data class Saved(val text: String, val undo: Logged<*>? = null)
+
+/** How long "… saved · Undo" stays up after a log. */
+private const val SAVED_NOTE_MS = 6000L
+
+/** The last thing logged from a sheet, for as long as it can be undone there. */
+@Composable
+fun rememberSaved(): MutableState<Saved?> {
+    val saved = remember { mutableStateOf<Saved?>(null) }
+    LaunchedEffect(saved.value) {
+        if (saved.value != null) {
+            delay(SAVED_NOTE_MS)
+            saved.value = null
+        }
+    }
+    return saved
+}
+
+@Composable
+fun SavedNote(model: AppModel, note: Saved, onGone: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(bottom = 8.dp).background(Ink.primary, corner)
+            .heightIn(min = 44.dp).padding(start = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(note.text, style = type(13, Ink.card), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        note.undo?.let { entry ->
+            val undo = {
+                onGone()
+                model.write({ it.remove(entry) })
+            }
+            Box(Modifier.heightIn(min = 44.dp).clickable(role = Role.Button, onClick = undo).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                Text("Undo", style = type(13, Ink.card, FontWeight.Bold).copy(textDecoration = TextDecoration.Underline))
+            }
+        }
     }
 }
 

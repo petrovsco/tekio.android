@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
+import fyi.tekio.app.Ask
 import fyi.tekio.app.Sheet
 import fyi.tekio.client.models.QualitySessionRow
 
@@ -25,10 +26,11 @@ import fyi.tekio.client.models.QualitySessionRow
  *  the coverage window that credited it, as the API prints them. */
 @Composable
 fun QualitySheet(model: AppModel, sheet: Sheet.Quality) {
-    val (view, failed) = model.viewed(sheet)
+    val ask = Ask.Quality(sheet.quality)
+    val (view, failed) = model.viewed(ask)
     BottomSheet(sheet.name, model::closeSheet) { close ->
         SheetHeader(close, Modifier.padding(bottom = 8.dp), eyebrow = view?.eyebrow ?: sheet.name, title = view?.title, sub = view?.sub)
-        if (failed) ReadFailed("These sessions", { model.read(sheet) }, Modifier.padding(top = 4.dp, bottom = 12.dp))
+        if (failed) ReadFailed("These sessions", { model.read(ask) }, Modifier.padding(top = 4.dp, bottom = 12.dp))
         if (view == null) return@BottomSheet
         if (view.rows.isNotEmpty()) {
             Hairline()

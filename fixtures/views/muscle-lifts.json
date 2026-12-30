@@ -1,0 +1,7182 @@
+{
+ "Upper Back / Traps": {
+  "date": "2026-12-28",
+  "muscle": "Upper Back / Traps",
+  "lifts": [
+   {
+    "name": "Barbell Bent-Over Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Shrugs (4 Positions)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Inverted Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kroc Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Meadows Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendlay Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rows",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seal Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm DB Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Yates Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Arnold Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Assisted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Band Pull-Apart",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bent-Over Rear Delt Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Face Pulls",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Farmer's Walk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Handstand Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hang Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Overhead Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pike Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pull-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Machine",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Barbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Suitcase Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Underhand Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Z Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Band External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lean-Away Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plate Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rack Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side-Lying Dumbbell External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Y-Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Anterior Deltoid": {
+  "date": "2026-12-28",
+  "muscle": "Anterior Deltoid",
+  "lifts": [
+   {
+    "name": "Bench Press",
+    "line": "yesterday · 4×8 @ 60 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ]
+   },
+   {
+    "name": "Arnold Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Handstand Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Overhead Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pike Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plate Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Barbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Z Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bench Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clapping Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Diamond Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Floor Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High-to-Low Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Smith Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lean-Away Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low-to-High Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pec Deck",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Y-Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Lateral Deltoid": {
+  "date": "2026-12-28",
+  "muscle": "Lateral Deltoid",
+  "lifts": [
+   {
+    "name": "Lateral Raise",
+    "line": "last 20 Dec · 24×15 @ 8 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     }
+    ]
+   },
+   {
+    "name": "Barbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lean-Away Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Lateral Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Y-Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Arnold Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Handstand Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Overhead Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pike Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Barbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Z Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clapping Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Diamond Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Floor Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Smith Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plate Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Chest": {
+  "date": "2026-12-28",
+  "muscle": "Chest",
+  "lifts": [
+   {
+    "name": "Bench Press",
+    "line": "yesterday · 4×8 @ 60 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ]
+   },
+   {
+    "name": "Cable Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clapping Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Diamond Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Floor Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High-to-Low Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Smith Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low-to-High Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pec Deck",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bench Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plate Front Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Biceps": {
+  "date": "2026-12-28",
+  "muscle": "Biceps",
+  "lifts": [
+   {
+    "name": "Lat Pulldown",
+    "line": "last 23 Dec · 16×10 @ 55 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     }
+    ]
+   },
+   {
+    "name": "Bayesian Cable Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bicep Curls",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Rope Hammer Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Concentration Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Crossbody Pronated Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Drag Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Preacher Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "EZ-Bar Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hammer Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline/Seated/Drag Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Preacher Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Preacher Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Spider Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Standing Dumbbell Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zottman Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Assisted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Bent-Over Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Inverted Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kroc Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Meadows Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendlay Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pull-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rows",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seal Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm DB Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Underhand Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Yates Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Upright Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High-to-Low Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low-to-High Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pec Deck",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Forearms": {
+  "date": "2026-12-28",
+  "muscle": "Forearms",
+  "lifts": [
+   {
+    "name": "Barbell Ring Outs",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Farmer's Walk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plate Pinch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Wrist Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Suitcase Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wrist Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wrist Roller",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Rope Hammer Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Crossbody Pronated Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hammer Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zottman Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Assisted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Bent-Over Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bayesian Cable Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bicep Curls",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Shrugs (4 Positions)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Concentration Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Drag Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Preacher Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "EZ-Bar Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline/Seated/Drag Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Inverted Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kroc Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Preacher Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Meadows Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendlay Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Preacher Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pull-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rows",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seal Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm DB Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Spider Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Standing Dumbbell Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Shrug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Underhand Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Yates Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Obliques": {
+  "date": "2026-12-28",
+  "muscle": "Obliques",
+  "lifts": [
+   {
+    "name": "Cable Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Side Bend",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Woodchop",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Side Bend",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Half-Kneeling Pallof Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pallof Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Russian Twist",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Suitcase Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ab Wheel Rollout",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Body Saw",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Captain's Chair Leg Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Copenhagen Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dead Bug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Sit Ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hanging Leg Raises",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hollow Hold",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Lying Leg Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Reverse Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sit-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Stir the Pot",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Toes-to-Bar",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "V-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Farmer's Walk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Rectus Abdominis": {
+  "date": "2026-12-28",
+  "muscle": "Rectus Abdominis",
+  "lifts": [
+   {
+    "name": "Ab Wheel Rollout",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Body Saw",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Captain's Chair Leg Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dead Bug",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Sit Ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hanging Leg Raises",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hollow Hold",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Lying Leg Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Reverse Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sit-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Stir the Pot",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Toes-to-Bar",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "V-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Woodchop",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Half-Kneeling Pallof Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pallof Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Russian Twist",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Hip Flexors": {
+  "date": "2026-12-28",
+  "muscle": "Hip Flexors",
+  "lifts": [
+   {
+    "name": "Captain's Chair Leg Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Sit Ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hanging Leg Raises",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lying Leg Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sit-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Toes-to-Bar",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "V-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Crunch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Quadriceps": {
+  "date": "2026-12-28",
+  "muscle": "Quadriceps",
+  "lifts": [
+   {
+    "name": "Back Squat",
+    "line": "last 25 Dec · 5×5 @ 90 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ]
+   },
+   {
+    "name": "Backward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Belt Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Box Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bulgarian Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Curtsy Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Forward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front-Foot-Elevated Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Goblet Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hack Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hang Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Heel-Elevated Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lateral Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pause Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendulum Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pistol Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Nordic",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Safety Bar Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sissy Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Skater Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Step-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Walking Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zercher Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rack Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Adductors": {
+  "date": "2026-12-28",
+  "muscle": "Adductors",
+  "lifts": [
+   {
+    "name": "Back Squat",
+    "line": "last 25 Dec · 5×5 @ 90 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ]
+   },
+   {
+    "name": "Cable Hip Adduction",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Copenhagen Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Hip Adduction Machine",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lateral Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Backward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Belt Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Box Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bulgarian Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Curtsy Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Forward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front-Foot-Elevated Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Goblet Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hack Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Heel-Elevated Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pause Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendulum Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pistol Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Safety Bar Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Skater Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Step-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Walking Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zercher Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Calves": {
+  "date": "2026-12-28",
+  "muscle": "Calves",
+  "lifts": [
+   {
+    "name": "Calf Raises",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Donkey Calf Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Press Calf Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Calf Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Calf Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Calf Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Standing Calf Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Glute-Ham Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lying Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Nordic Hamstring Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Slider Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Lats": {
+  "date": "2026-12-28",
+  "muscle": "Lats",
+  "lifts": [
+   {
+    "name": "Lat Pulldown",
+    "line": "last 23 Dec · 16×10 @ 55 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     }
+    ]
+   },
+   {
+    "name": "Assisted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Bent-Over Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Inverted Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kroc Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Meadows Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendlay Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pull-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rows",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seal Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm DB Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Straight-Arm Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Underhand Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Yates Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Farmer's Walk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rack Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Rhomboids": {
+  "date": "2026-12-28",
+  "muscle": "Rhomboids",
+  "lifts": [
+   {
+    "name": "Barbell Bent-Over Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Inverted Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kroc Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Meadows Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendlay Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rows",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seal Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm DB Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Yates Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Assisted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Band Pull-Apart",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bent-Over Rear Delt Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Face Pulls",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pull-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Machine",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Underhand Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Band External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side-Lying Dumbbell External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Rotator Cuff": {
+  "date": "2026-12-28",
+  "muscle": "Rotator Cuff",
+  "lifts": [
+   {
+    "name": "Band External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side-Lying Dumbbell External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Face Pulls",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Band Pull-Apart",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bent-Over Rear Delt Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Machine",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Posterior Deltoid": {
+  "date": "2026-12-28",
+  "muscle": "Posterior Deltoid",
+  "lifts": [
+   {
+    "name": "Band Pull-Apart",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bent-Over Rear Delt Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Face Pulls",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Machine",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rear Delt Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Bent-Over Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest-Supported T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Inverted Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kroc Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Meadows Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendlay Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rows",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seal Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm DB Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "T-Bar Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Yates Row",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Assisted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Band External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Neutral-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pull-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side-Lying Dumbbell External Rotation",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Straight-Arm Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Underhand Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Chin-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Lat Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Wide-Grip Pull-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Triceps": {
+  "date": "2026-12-28",
+  "muscle": "Triceps",
+  "lifts": [
+   {
+    "name": "Bench Press",
+    "line": "yesterday · 4×8 @ 60 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ]
+   },
+   {
+    "name": "Bench Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Skull Crusher",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "EZ-Bar Skull Crusher",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Tricep Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "JM Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Arm Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Tricep Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Overhead Cable Tricep Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Overhead Dumbbell Tricep Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "PJR Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rope Pushdown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Cable Pushdown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Skull Crusher",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Straight-Bar Pushdown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Tate Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Tricep Extensions",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Tricep Kickback",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Tricep Push Out (Cable Pushdown)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Arnold Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clapping Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Close-Grip Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Decline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Diamond Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Floor Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Handstand Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Smith Machine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Chest Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Overhead Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pike Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Push-ups",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Dip",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Ring Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Barbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Dumbbell Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Arm Dumbbell Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Bench Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Shoulder Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Dips",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Weighted Push-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Z Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High-to-Low Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Incline Dumbbell Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Low-to-High Cable Fly",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Pullover",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pec Deck",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Straight-Arm Pulldown",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Erectors": {
+  "date": "2026-12-28",
+  "muscle": "Erectors",
+  "lifts": [
+   {
+    "name": "Back Extension (round-back)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "45° Back Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Extension (flat-back)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Pull-Through",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Romanian Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Good Morning",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hang Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Swing",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rack Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Hyperextension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Romanian Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Stiff-Leg Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Belt Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Box Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Side Bend",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Side Bend",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Farmer's Walk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Goblet Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hack Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Heel-Elevated Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pause Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendulum Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Safety Bar Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Dumbbell RDL",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg RDL",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Carry",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zercher Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ },
+ "Glutes": {
+  "date": "2026-12-28",
+  "muscle": "Glutes",
+  "lifts": [
+   {
+    "name": "Back Squat",
+    "line": "last 25 Dec · 5×5 @ 90 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ]
+   },
+   {
+    "name": "45° Back Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Extension (flat-back)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Backward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Banded Lateral Walk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Glute Bridge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Belt Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Box Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bulgarian Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Glute Kickback",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Hip Abduction",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Pull-Through",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Curtsy Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Romanian Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Forward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Frog Pump",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front-Foot-Elevated Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Glute Bridge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Goblet Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Good Morning",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hack Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hang Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Heel-Elevated Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hip Abduction Machine",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Swing",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pause Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendulum Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pistol Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rack Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Hyperextension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Romanian Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Safety Bar Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Dumbbell RDL",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg RDL",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Skater Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Step-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Stiff-Leg Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Walking Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zercher Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Extension (round-back)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lateral Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Side Bend",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Side Bend",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Glute-Ham Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Nordic Hamstring Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Side Plank",
+    "line": "not logged yet",
+    "today": false,
+    "timed": true,
+    "sets": []
+   }
+  ]
+ },
+ "Hamstrings": {
+  "date": "2026-12-28",
+  "muscle": "Hamstrings",
+  "lifts": [
+   {
+    "name": "Leg Curl",
+    "line": "last 18 Dec · 3×12 @ 40 kg",
+    "today": false,
+    "timed": false,
+    "sets": [
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     }
+    ]
+   },
+   {
+    "name": "45° Back Extension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Extension (flat-back)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Pull-Through",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Deficit Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Romanian Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Glute-Ham Raise",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Good Morning",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Swing",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Lying Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Nordic Hamstring Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Rack Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Hyperextension",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Romanian Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Seated Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Dumbbell RDL",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg RDL",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Slider Leg Curl",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Stiff-Leg Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Sumo Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Trap Bar Deadlift",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Extension (round-back)",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean and Jerk",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Clean Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hang Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "High Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Kettlebell Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Clean",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Power Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Snatch Pull",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Back Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Backward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Glute Bridge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Barbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Belt Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Box Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Bulgarian Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Cable Glute Kickback",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Curtsy Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Dumbbell Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Forward Dumbbell Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Frog Pump",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Front-Foot-Elevated Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Glute Bridge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Goblet Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hack Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Heel-Elevated Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Landmine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Machine Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pause Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pendulum Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Pistol Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Reverse Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Safety Bar Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Single-Leg Leg Press",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Skater Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Hip Thrust",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Smith Machine Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Split Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Step-up",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Walking Lunge",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   },
+   {
+    "name": "Zercher Squat",
+    "line": "not logged yet",
+    "today": false,
+    "timed": false,
+    "sets": []
+   }
+  ]
+ }
+}

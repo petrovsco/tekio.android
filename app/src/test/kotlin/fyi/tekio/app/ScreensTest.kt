@@ -1,11 +1,14 @@
 package fyi.tekio.app
 
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -30,6 +33,9 @@ import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.ExposureBout
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftSet
+import fyi.tekio.client.models.MovementAreaChoicesInner
+import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.SleepEntry
 import fyi.tekio.client.models.StartRows
@@ -54,7 +60,7 @@ import java.time.LocalDate
 // written to app/build/shots, and the few flows that are the app's own.
 @RunWith(RobolectricTestRunner::class)
 class ScreensTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private lateinit var server: MockWebServer
 
     @Before fun start() { server = MockWebServer().apply { start() } }
@@ -73,6 +79,7 @@ class ScreensTest {
 
     /** The app with nobody signed in, looking around in the sample data. */
     private fun around(sample: Person): AppModel = open(sample = sample).also { compose.runOnIdle(it::lookAround) }
+    private fun back() = compose.activity.onBackPressedDispatcher.onBackPressed()
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/shots/$name.png")
     private fun answer(body: String, code: Int = 200) = server.enqueue(
         MockResponse.Builder().code(code).addHeader("Content-Type", "application/json").body(body).build(),
@@ -354,6 +361,98 @@ class ScreensTest {
         up = true
         compose.onNodeWithText("Try again").performClick()
         compose.onNodeWithText("Log 72.5 kg").assertIsDisplayed()
+    }
+
+    @Test fun `sets are logged from a muscle, starting from last time, and can be undone`() {
+        val log = Log()
+        val model = around(log)
+        compose.runOnIdle { model.open(Sheet.Muscle("Chest")) }
+        compose.onNodeWithText("Log sets for Chest").performClick()
+        compose.onNodeWithText("LOG SETS FOR CHEST").assertIsDisplayed()
+        shot("lift-pick")
+        compose.onNodeWithText("Bench Press").performClick()
+        compose.onNodeWithText("From last time. Step the numbers to today’s.").assertIsDisplayed()
+        shot("lift-sets")
+        compose.onNodeWithContentDescription("More, Set 1 weight").performClick()
+        compose.onNodeWithContentDescription("Less, Set 1 reps").performClick()
+        // An emptied field stays empty, so the next digit is all there is.
+        compose.onNodeWithContentDescription("Set 2 weight").performTextReplacement("")
+        compose.onNodeWithContentDescription("Set 2 weight").performTextInput("61,25")
+        compose.onNodeWithContentDescription("Remove set 4").performClick()
+        compose.onNodeWithText("+ Add a set").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Remove set 4").performClick()
+        compose.onNodeWithText("Save 3 sets").performClick()
+        val sets = listOf(LiftSet(62.5, 7.0), LiftSet(61.25, 8.0), LiftSet(60.0, 8.0))
+        assertEquals(listOf<Any>(Entry.Lift(today, "Bench Press", sets)), log.sent)
+        // Back on the list, ready for the next one.
+        compose.onNodeWithText("ADD ANOTHER FOR CHEST").assertIsDisplayed()
+        compose.onNodeWithText("Bench Press: 3 sets saved").assertIsDisplayed()
+        shot("lift-saved")
+        compose.onNodeWithText("Undo").performClick()
+        assertEquals("remove new", log.sent.last())
+        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithText("WHAT FED IT").assertExists()
+    }
+
+    @Test fun `a search finds lifts by any spelling, and says which do not count`() {
+        val model = around(Log())
+        compose.runOnIdle { model.open(Sheet.Muscle("Chest")) }
+        compose.onNodeWithText("Log sets for Chest").performClick()
+        val search = compose.onNodeWithContentDescription("Search exercises")
+        search.performTextInput("flat bench")
+        compose.onNodeWithText("Bench Press").assertIsDisplayed()
+        search.performTextReplacement("SQUAT")
+        compose.onNodeWithText("Back Squat").assertIsDisplayed()
+        compose.onAllNodesWithText("does not count for Chest").onFirst().assertIsDisplayed()
+        shot("lift-search")
+        compose.onNodeWithText("Log “SQUAT” as a new exercise").assertDoesNotExist()
+        // One letter finds most of the catalogue, down to its last row.
+        search.performTextReplacement("s")
+        compose.onNodeWithText("Zottman Curl").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun `a name nothing knows is asked its movement, and may be a hold`() {
+        val log = Log()
+        val model = around(log)
+        compose.runOnIdle { model.open(Sheet.Muscle("Chest")) }
+        compose.onNodeWithText("Log sets for Chest").performClick()
+        compose.onNodeWithContentDescription("Search exercises").performTextInput("Invented wall lean")
+        shot("lift-new")
+        compose.onNodeWithText("Log “Invented wall lean” as a new exercise").performClick()
+        compose.onNodeWithText("Legs").performClick()
+        compose.onNodeWithText("Squat").performClick()
+        compose.onNodeWithText("That movement does not count for Chest.").assertExists()
+        compose.onNodeWithText("Time").performClick()
+        shot("lift-movement")
+        compose.onNodeWithContentDescription("More, Set 1 seconds").performScrollTo().performClick()
+        compose.onNodeWithText("Save 1 set").performClick()
+        val hold = listOf(LiftSet(0.0, 1.0, 35.0))
+        assertEquals(listOf<Any>(Entry.Lift(today, "Invented wall lean", hold, pattern = MovementAreaChoicesInner.Pattern.SQUAT)), log.sent)
+    }
+
+    @Test fun `refused sets stay on their form, and unread exercises are never shown as none`() {
+        val log = Log()
+        var up = false
+        val model = around(object : Person by log {
+            override fun muscleLifts(name: String, date: String): MuscleLiftsView = if (up) log.muscleLifts(name) else throw NoAnswer(IOException())
+        })
+        compose.runOnIdle { model.open(Sheet.Muscle("Chest")) }
+        compose.onNodeWithText("Log sets for Chest").performClick()
+        compose.onNodeWithText("The exercises for Chest could not be read from the server.").assertIsDisplayed()
+        compose.onNodeWithText("Nothing in your log", substring = true).assertDoesNotExist()
+        up = true
+        compose.onNodeWithText("Try again").performClick()
+        compose.onNodeWithText("Bench Press").performClick()
+        log.refuses = "Reps must be a whole number from 1."
+        compose.onNodeWithText("Save 4 sets").performClick()
+        compose.onNodeWithText("Reps must be a whole number from 1.").assertIsDisplayed()
+        compose.onNodeWithText("Save 4 sets").assertIsDisplayed()
+        // The phone's own back is one step back, not the way out of the sheet.
+        compose.runOnIdle { back() }
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.runOnIdle { back() }
+        compose.onNodeWithText("WHAT FED IT").assertExists()
+        assertEquals(emptyList<Any>(), log.sent)
     }
 
     @Test fun `the bar, the menu and a screen that is not here yet`() {

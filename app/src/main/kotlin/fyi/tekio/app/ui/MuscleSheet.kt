@@ -15,6 +15,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
+import fyi.tekio.app.Ask
 import fyi.tekio.app.Sheet
 import fyi.tekio.client.models.MuscleDimension
 import fyi.tekio.client.models.MuscleView
@@ -39,14 +45,39 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** What a tap on the body map opens: one muscle's verdict, its two dimensions,
- *  its weeks, what fed it and its mix of qualities. */
+ *  its weeks, what fed it and its mix of qualities. Sets are logged from here
+ *  in steps (RFC 0100): which exercise, then its sets. A save lands back on the
+ *  exercises, ready for the next one. */
 @Composable
 fun MuscleSheet(model: AppModel, sheet: Sheet.Muscle) {
-    val (view, failed) = model.viewed(sheet)
-    BottomSheet(sheet.name, model::closeSheet) { close ->
-        SheetHeader(close, title = sheet.name)
-        if (view != null) Readout(view)
-        else if (failed) ReadFailed(sheet.name, { model.read(sheet) }, Modifier.padding(top = 4.dp, bottom = 12.dp))
+    var picking by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf<LiftDraft?>(null) }
+    var saved by rememberSaved()
+    val lift = draft
+    // Each step is a sheet of its own: its scroll and its height start afresh.
+    key(picking, lift) {
+        when {
+            lift != null -> LogSets(model, sheet.name, lift, onBack = { draft = null }) {
+                saved = it
+                draft = null
+            }
+            picking -> PickLift(model, sheet.name, saved, onUndone = { saved = null }, onBack = { picking = false }) { draft = it }
+            else -> {
+                val ask = Ask.Muscle(sheet.name)
+                val (view, failed) = model.viewed(ask)
+                BottomSheet(
+                    sheet.name, model::closeSheet,
+                    footer = {
+                        saved?.let { SavedNote(model, it) { saved = null } }
+                        FootButton("Log sets for ${sheet.name}", { picking = true }, glyph = Glyph.Plus)
+                    },
+                ) { close ->
+                    SheetHeader(close, title = sheet.name)
+                    if (view != null) Readout(view)
+                    else if (failed) ReadFailed(sheet.name, { model.read(ask) }, Modifier.padding(top = 4.dp, bottom = 12.dp))
+                }
+            }
+        }
     }
 }
 
