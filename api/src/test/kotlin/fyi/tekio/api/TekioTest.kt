@@ -1,6 +1,6 @@
 package fyi.tekio.api
 
-import fyi.tekio.client.infrastructure.Serializer
+import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.GateColumn
 import fyi.tekio.client.models.HomeView
 import kotlinx.serialization.json.Json
@@ -19,6 +19,7 @@ import org.junit.Test
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.StartRows
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -118,6 +119,34 @@ class TekioTest {
         assertEquals("vo2max", server.takeRequest().url.queryParameter("quality"))
         answer(file("readiness").toString())
         assertEquals("OK", tekio.readiness("2026-12-28").reading!!.band)
+    }
+
+    @Test fun `a log is written to its own route, and an empty field is left out of it`() {
+        val tekio = tekio(MemoryKeyStore("session-1"))
+        answer("""{"id":"c1","date":"2026-12-28","duration":3}""")
+        assertEquals("c1", tekio.add(Entry.Bout(Entry.Bout.Kind.Cold, "2026-12-28", 3.0)))
+        val cold = server.takeRequest()
+        assertEquals("POST /api/cold", "${cold.method} ${cold.url.encodedPath}")
+        // A null would be refused: the API knows an absent temperature, not an empty one.
+        assertEquals(setOf("date", "duration"), sent(cold.body).keys)
+
+        answer("""{"id":"n1","date":"2026-12-28","hours":7.5,"quality":4}""")
+        tekio.edit("n1", Entry.Sleep("2026-12-28", 7.5, quality = 4))
+        val sleep = server.takeRequest()
+        assertEquals("PUT /api/sleep/n1", "${sleep.method} ${sleep.url.encodedPath}")
+        assertEquals("4", sent(sleep.body)["quality"]!!.jsonPrimitive.content)
+
+        answer("""{"id":"d1","date":"2026-12-28","type":"Full Blood","notes":""}""")
+        assertEquals("d1", tekio.add(Entry.Donation("2026-12-28", DonationEntry.Type.FULL_BLOOD)))
+        assertEquals("Full Blood", sent(server.takeRequest().body)["type"]!!.jsonPrimitive.content)
+
+        server.enqueue(MockResponse.Builder().code(204).build())
+        tekio.remove(Logged("w1", Entry.Weight("2026-12-28", 72.5)))
+        val gone = server.takeRequest()
+        assertEquals("DELETE /api/bodyweight/w1", "${gone.method} ${gone.url.encodedPath}")
+
+        answer("""{"error":"Hours must be at most 24."}""", 400)
+        assertEquals("Hours must be at most 24.", assertThrows(Refused::class.java) { tekio.add(Entry.Sleep("2026-12-28", 25.0)) }.reason)
     }
 
     @Test fun `only SIGNED_OUT signs the app out`() {
@@ -220,6 +249,19 @@ class SharedTest {
         assertEquals("8 Sept", dayInWords(LocalDate.of(2025, 9, 8), now, year = false))
         assertEquals("18", plain(18.0))
         assertEquals("7.5", plain(7.5))
+        assertEquals("Yesterday", dayAmongOthers("2026-12-27", today = now))
+        assertEquals("Sat 26 Dec", dayAmongOthers("2026-12-26", weekday = true, today = now))
+        assertEquals("2026-12-28", Days.startOfWeek("2027-01-03"))
+        assertEquals("2026-12-27", Days.startOfWeek("2026-12-28", sunday = true))
+        assertEquals("2027-01-03", Days.startOfWeek("2027-01-03", sunday = true))
+    }
+
+    @Test fun `a number is read as typed on any keyboard`() {
+        assertEquals(72.5, typed("72,5")!!, 0.0)
+        assertEquals(72.5, typed(" 72.5 ")!!, 0.0)
+        for (not in listOf("", "-", "7.5.1", "NaN", "Infinity", "0x1p3", "7f")) assertNull(not, typed(not))
+        assertEquals("80.0", oneDecimal(80.0))
+        assertEquals("72.3", oneDecimal(72.25 + 0.05))
     }
 
     @Test fun `the sync line says when, on the phone's clock`() {
@@ -253,7 +295,7 @@ class SharedTest {
     }
 
     @Test fun `every home view decodes whole`() {
-        fun view(name: String) = Serializer.kotlinxSerializationJson
+        fun view(name: String) = Wire.json
             .decodeFromString(HomeView.serializer(), javaClass.getResource("/views/$name.json")!!.readText())
         assertNull(view("home").plan)
         assertTrue(view("home-plan").plan!!.reached.isNotEmpty())
@@ -262,8 +304,15 @@ class SharedTest {
         assertEquals(listOf("weight", "blood"), view("home").folds.map { it.kind.value })
     }
 
+    @Test fun `the logs' own rows decode whole`() {
+        val rows = Wire.json.decodeFromString(StartRows.serializer(), javaClass.getResource("/views/start.json")!!.readText())
+        assertEquals(70, rows.sleep.size)
+        assertEquals("hypertrophy", rows.exerciseAdaptations["lat pulldown"])
+        assertEquals(15.0, rows.sauna.first().logged(Entry.Bout.Kind.Sauna).entry.minutes, 0.0)
+    }
+
     @Test fun `every sheet's view decodes whole`() {
-        fun <T> views(name: String, of: KSerializer<T>): T = Serializer.kotlinxSerializationJson
+        fun <T> views(name: String, of: KSerializer<T>): T = Wire.json
             .decodeFromString(of, javaClass.getResource("/views/$name.json")!!.readText())
         val muscles = views("muscles", MapSerializer(String.serializer(), MuscleView.serializer()))
         assertEquals(emptySet<String>(), BodyMap.load().run { front + back }.map { it.muscle }.toSet() - muscles.keys)

@@ -16,14 +16,23 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import fyi.tekio.api.BodyMap
+import fyi.tekio.api.Entry
 import fyi.tekio.api.KeyStore
+import fyi.tekio.api.Logged
 import fyi.tekio.api.MemoryKeyStore
 import fyi.tekio.api.NoAnswer
-import fyi.tekio.api.Reads
+import fyi.tekio.api.Person
+import fyi.tekio.api.Refused
 import fyi.tekio.api.Tekio
 import fyi.tekio.app.ui.App
+import fyi.tekio.client.models.BodyweightEntry
+import fyi.tekio.client.models.CheckInAnswers
+import fyi.tekio.client.models.DonationEntry
+import fyi.tekio.client.models.ExposureBout
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.SleepEntry
+import fyi.tekio.client.models.StartRows
 import kotlinx.coroutines.Dispatchers
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -39,6 +48,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 import java.io.IOException
+import java.time.LocalDate
 
 // Every screen, drawn off the phone from the invented views in fixtures/ and
 // written to app/build/shots, and the few flows that are the app's own.
@@ -54,7 +64,7 @@ class ScreensTest {
     private fun sample(home: String, readiness: String = "readiness") = Sample(home, readiness, ::fixture)
 
     /** The app as opened, on a phone that remembers `keys`. */
-    private fun open(keys: KeyStore = MemoryKeyStore(), sample: Reads? = null): AppModel {
+    private fun open(keys: KeyStore = MemoryKeyStore(), sample: Person? = null): AppModel {
         val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), sample, Dispatchers.Unconfined)
         compose.setContent { App(model) }
         compose.runOnIdle { model.opened() }
@@ -62,7 +72,7 @@ class ScreensTest {
     }
 
     /** The app with nobody signed in, looking around in the sample data. */
-    private fun around(sample: Reads): AppModel = open(sample = sample).also { compose.runOnIdle(it::lookAround) }
+    private fun around(sample: Person): AppModel = open(sample = sample).also { compose.runOnIdle(it::lookAround) }
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/shots/$name.png")
     private fun answer(body: String, code: Int = 200) = server.enqueue(
         MockResponse.Builder().code(code).addHeader("Content-Type", "application/json").body(body).build(),
@@ -96,7 +106,7 @@ class ScreensTest {
 
     @Test fun `Home that cannot be read says so, and asks again`() {
         var up = false
-        val model = around(object : Reads by sample("home") {
+        val model = around(object : Person by sample("home") {
             override fun home(date: String, lastNight: String): HomeView =
                 if (up) sample("home").home() else throw NoAnswer(IOException())
         })
@@ -175,7 +185,7 @@ class ScreensTest {
 
     @Test fun `a sheet that cannot be read says so, and asks again`() {
         var up = false
-        around(object : Reads by sample("home") {
+        around(object : Person by sample("home") {
             override fun muscle(name: String, date: String): MuscleView =
                 if (up) sample("home").muscle(name) else throw NoAnswer(IOException())
         }).let { model -> compose.runOnIdle { model.open(Sheet.Muscle("Lats")) } }
@@ -184,6 +194,166 @@ class ScreensTest {
         up = true
         compose.onNodeWithText("Try again").performClick()
         compose.onNodeWithText("WHAT FED IT").assertIsDisplayed()
+    }
+
+    /** Invented rows on days near today, and every write that reached them. */
+    private inner class Log(on: Person = sample("home")) : Person by on {
+        val sent = mutableListOf<Any>()
+        var refuses: String? = null
+        private fun day(ago: Long) = LocalDate.now().minusDays(ago).toString()
+        private val rows = on.rows().copy(
+            sauna = listOf(ExposureBout(day(0), 15.0, "sa1", tempC = 80.0)),
+            cold = emptyList(),
+            sleep = listOf(SleepEntry(day(0), 7.2, "sl1", quality = 4, score = 81.0, scoreQualifier = "GOOD"), SleepEntry(day(1), 6.5, "sl2")),
+            bodyweight = listOf(BodyweightEntry(day(2), 72.5, "bw1"), BodyweightEntry(day(9), 72.9, "bw2")),
+            donations = listOf(DonationEntry(day(1), DonationEntry.Type.FULL_BLOOD, "do1")),
+        )
+        private fun <T> write(what: Any, id: T): T {
+            refuses?.let { throw Refused(it) }
+            sent += what
+            return id
+        }
+        override fun rows() = rows
+        override fun add(entry: Entry) = write(entry, "new")
+        override fun edit(id: String, entry: Entry) = write(id to entry, Unit)
+        override fun remove(logged: Logged<*>) = write("remove ${logged.id}", Unit)
+        override fun morningHrv(ms: Double, date: String) = write(ms, Unit)
+        override fun checkIn(answers: CheckInAnswers, date: String) = write(answers, Unit)
+    }
+
+    private fun readinessSheet(log: Log) = around(log).also { compose.onNodeWithText("SYSTEMIC READINESS").performClick() }
+    private fun tap(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
+    private val today = LocalDate.now().toString()
+
+    @Test fun `a sauna is picked, logged once and can be undone`() {
+        val log = Log()
+        readinessSheet(log)
+        tap("SAUNA")
+        // The last bout's length is the one offered.
+        compose.onNodeWithText("Log 15 min sauna").assertIsDisplayed()
+        shot("log-sauna")
+        compose.onNodeWithText("20 min").performClick()
+        compose.onNodeWithText("Log 20 min sauna").performClick()
+        assertEquals(listOf<Any>(Entry.Bout(Entry.Bout.Kind.Sauna, today, 20.0, 80.0)), log.sent)
+        compose.onNodeWithText("Sauna 20 min saved").assertIsDisplayed()
+        shot("log-saved")
+        compose.onNodeWithText("Undo").performClick()
+        assertEquals("remove new", log.sent.last())
+        compose.onNodeWithText("Sauna 20 min saved").assertDoesNotExist()
+        tap("COLD")
+        compose.onNodeWithText("Log 3 min cold").assertIsDisplayed()
+        compose.onNodeWithText("THIS WEEK", substring = true).assertDoesNotExist()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithText("LOG").assertExists()
+    }
+
+    @Test fun `a night the watch missed is stepped and logged, and one it has is never undone`() {
+        val log = Log()
+        readinessSheet(log)
+        tap("SLEEP")
+        shot("log-sleep")
+        compose.onNodeWithContentDescription("Half an hour more").performClick()
+        // Back on the half hours, whatever the watch wrote.
+        compose.onNodeWithText("Log 7.5 h for last night").performClick()
+        assertEquals(listOf<Any>(Entry.Sleep(today, 7.5)), log.sent)
+        compose.onNodeWithText("Sleep 7.5 h saved").assertIsDisplayed()
+        compose.onNodeWithText("Undo").assertDoesNotExist()
+    }
+
+    @Test fun `the morning's HRV waits for a number that can be one`() {
+        val log = Log(sample("home", "readiness-morning"))
+        // Nothing typed this morning is what is missing, so the sheet opens on it.
+        readinessSheet(log)
+        compose.onNodeWithText("Type a reading to log it").assertIsNotEnabled()
+        shot("log-hrv")
+        compose.onNodeWithContentDescription("Morning HRV in ms").performTextInput("61,5")
+        compose.onNodeWithText("Log 61.5 ms").performClick()
+        assertEquals(listOf<Any>(61.5), log.sent)
+        compose.onNodeWithText("Morning HRV saved").assertIsDisplayed()
+    }
+
+    @Test fun `a check-in is saved on its fifth answer`() {
+        val log = Log(sample("home", "readiness-check-in"))
+        readinessSheet(log)
+        tap("CHECK-IN")
+        for ((i, item) in listOf("Energy", "Soreness", "Sleep", "Stress", "Mood").withIndex()) {
+            assertEquals(emptyList<Any>(), log.sent)
+            if (i == 3) shot("log-check-in")
+            compose.onNodeWithContentDescription("$item ${i + 1} of 5").performClick()
+        }
+        assertEquals(listOf<Any>(CheckInAnswers(1, 2, 3, 4, 5)), log.sent)
+        compose.onNodeWithText("Check-in saved").assertIsDisplayed()
+    }
+
+    @Test fun `weight is stepped by tenths, and blood logged, from their tiles`() {
+        val log = Log()
+        val model = around(log)
+        compose.onNode(hasText("WEIGHT")).performScrollTo().performClick()
+        shot("log-weight")
+        repeat(3) { compose.onNodeWithText("+ 0.1").performClick() }
+        compose.onNodeWithText("Log 72.8 kg").performClick()
+        assertEquals(listOf<Any>(Entry.Weight(today, 72.8)), log.sent)
+        compose.runOnIdle { assertEquals(null, model.sheet) }
+        compose.onNode(hasText("BLOOD")).performScrollTo().performClick()
+        shot("log-blood")
+        compose.onNodeWithText("Full donation — today").performClick()
+        assertEquals(Entry.Donation(today, DonationEntry.Type.FULL_BLOOD), log.sent.last())
+    }
+
+    @Test fun `an entry is corrected where it was logged, and a refused one keeps its form`() {
+        val log = Log()
+        readinessSheet(log)
+        tap("SAUNA")
+        compose.onNodeWithText("Today · 15 min").performClick()
+        shot("edit-sauna")
+        compose.onNodeWithContentDescription("Minutes").performTextReplacement("")
+        compose.onNodeWithText("Save").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Minutes").performTextReplacement("12")
+        compose.onNodeWithContentDescription("°C (opt.)").performTextReplacement("")
+        log.refuses = "Minutes must be at most 10."
+        compose.onNodeWithText("Save").performClick()
+        compose.onNodeWithText("Minutes must be at most 10.").assertIsDisplayed()
+        compose.onNodeWithText("Edit Sauna Session").assertIsDisplayed()
+        log.refuses = null
+        compose.onNodeWithText("Save").performClick()
+        assertEquals(listOf<Any>("sa1" to Entry.Bout(Entry.Bout.Kind.Sauna, today, 12.0)), log.sent)
+        compose.onNodeWithText("Edit Sauna Session").assertDoesNotExist()
+        compose.onNodeWithText("Updated!").assertIsDisplayed()
+
+        compose.onNodeWithContentDescription("Back").performClick()
+        tap("SLEEP")
+        compose.onNodeWithText("Today · 7.2 h · score 81").performClick()
+        shot("edit-sleep")
+        compose.onNodeWithText("Delete entry").performClick()
+        assertEquals("remove sl1", log.sent.last())
+    }
+
+    @Test fun `a day is picked from a calendar, and a donation's kind from a list`() {
+        val log = Log()
+        around(log)
+        compose.onNode(hasText("BLOOD")).performScrollTo().performClick()
+        compose.onNodeWithText("Yesterday · Full Blood").performClick()
+        compose.onNodeWithText("Full Blood").performClick()
+        compose.onNodeWithText("Plasma").performClick()
+        shot("edit-donation")
+        compose.onNodeWithContentDescription("Date, ", substring = true).performClick()
+        compose.onNodeWithText("Set the date").performClick()
+        compose.onNodeWithText("Save").performClick()
+        val yesterday = LocalDate.now().minusDays(1).toString()
+        assertEquals(listOf<Any>("do1" to Entry.Donation(yesterday, DonationEntry.Type.PLASMA)), log.sent)
+    }
+
+    @Test fun `a log that cannot be read is never shown as an empty one`() {
+        var up = false
+        around(object : Person by sample("home") {
+            override fun rows(): StartRows = if (up) sample("home").rows() else throw NoAnswer(IOException())
+        })
+        compose.onNode(hasText("WEIGHT")).performScrollTo().performClick()
+        compose.onNodeWithText("Your log could not be read from the server.").assertIsDisplayed()
+        compose.onNodeWithText("no entries yet", substring = true).assertDoesNotExist()
+        up = true
+        compose.onNodeWithText("Try again").performClick()
+        compose.onNodeWithText("Log 72.5 kg").assertIsDisplayed()
     }
 
     @Test fun `the bar, the menu and a screen that is not here yet`() {

@@ -114,7 +114,7 @@ private fun Home(view: HomeView, model: AppModel) {
     Missing(view, onMuscle = { model.open(Sheet.Muscle(it)) }, onAdaptations = { model.go(Tab.Adaptations) })
     WholeBody(view, onOpen = { model.open(Sheet.Quality(QualityView.Quality.entries.first { q -> q.value == it.key.value }, it.name)) })
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        view.folds.forEach { Fold(it, Modifier.weight(1f)) }
+        view.folds.forEach { Fold(it, { model.open(Sheet.Fold(it.kind)) }, Modifier.weight(1f)) }
     }
 }
 
@@ -283,7 +283,7 @@ private fun WholeBody(view: HomeView, onOpen: (QualityTile) -> Unit) {
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (t in view.wholeBody) {
                     Column(
-                        Modifier.weight(1f).clickable(onClickLabel = t.label, role = Role.Button) { onOpen(t) }.framed(Ink.edge, RoundedCornerShape(2.dp)).padding(start = 5.dp, end = 5.dp, top = 4.dp, bottom = 5.dp),
+                        Modifier.weight(1f).clickable(onClickLabel = t.label, role = Role.Button) { onOpen(t) }.framed(Ink.edge, RoundedCornerShape(4.dp)).padding(start = 5.dp, end = 5.dp, top = 4.dp, bottom = 5.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Canvas(Modifier.size(8.dp)) {
@@ -305,9 +305,12 @@ private fun WholeBody(view: HomeView, onOpen: (QualityTile) -> Unit) {
 
 /** Body weight and blood, folded into Home as stats. */
 @Composable
-private fun Fold(t: FoldTile, modifier: Modifier = Modifier) {
+private fun Fold(t: FoldTile, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(3.dp)
-    Column(modifier.background(Ink.card, shape).framed(Ink.edge, shape).padding(start = 7.dp, end = 7.dp, top = 4.dp, bottom = 5.dp)) {
+    Column(
+        modifier.background(Ink.card, shape).clickable(role = Role.Button, onClick = onOpen)
+            .framed(Ink.edge, shape).padding(start = 7.dp, end = 7.dp, top = 4.dp, bottom = 5.dp),
+    ) {
         Text(t.label, style = type(8, Ink.label, tracking = 0.08))
         Text(t.`value`, style = type(13, weight = FontWeight.Bold), modifier = Modifier.padding(top = 1.dp))
         Text(t.note, style = type(8, if (t.accent) Ink.accent else Ink.label))

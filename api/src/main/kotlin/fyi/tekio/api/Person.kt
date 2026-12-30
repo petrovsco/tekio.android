@@ -1,14 +1,16 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 
-/** Everything the app draws or asks for once somebody is signed in. [Tekio]
- *  answers it from the API; a test build's sample data answers it from files. */
-interface Reads {
+/** Everything the app draws, asks for or writes once somebody is signed in.
+ *  [Tekio] answers it from the API; a test build's sample data from files. */
+interface Person {
     /** The address signed in with, or null when nobody knows it. */
     val email: String?
 
@@ -23,6 +25,24 @@ interface Reads {
 
     /** The sessions that credited one whole-body quality. */
     fun quality(quality: QualityView.Quality, date: String = Days.today()): QualityView
+
+    /** The logs' own rows: what a form starts from and what can be corrected. */
+    fun rows(): StartRows
+
+    /** Logs an entry, and answers the id it can be undone by. */
+    fun add(entry: Entry): String
+
+    /** Puts `entry` in the place of the one on record under `id`. */
+    fun edit(id: String, entry: Entry)
+
+    /** Deletes the entry under `id`, which says what kind it is. */
+    fun remove(logged: Logged<*>)
+
+    /** This morning's typed HRV, in ms. A second one replaces it. */
+    fun morningHrv(ms: Double, date: String = Days.today())
+
+    /** Today's check-in: five answers, 1 to 5. */
+    fun checkIn(answers: CheckInAnswers, date: String = Days.today())
 
     /** The newest Garmin sync that brought data in, or null with none ever. */
     fun lastSync(): SyncRun?

@@ -55,6 +55,7 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.floor
 import kotlin.math.sqrt
 
 // The "what is missing" map, as the web's GapMap draws it: the API's figure
@@ -65,7 +66,7 @@ import kotlin.math.sqrt
 
 private class Shapes(map: BodyMap) {
     private fun parse(d: String): Path = PathParser().parsePathString(d).toPath()
-    private val mirror = Matrix().apply {
+    val mirror = Matrix().apply {
         values[Matrix.ScaleX] = map.mirror.scaleX.toFloat()
         values[Matrix.TranslateX] = map.mirror.translateX.toFloat()
     }
@@ -76,11 +77,14 @@ private class Shapes(map: BodyMap) {
     val silhouette = Path().apply { addPath(half); addPath(halfMirrored) }
     val abs = parse(map.absLines)
 
+    /** Each zone as the map gives it: one side, where it is mirrored. */
+    val own = (map.front + map.back).associateWith { parse(it.d) }
+
     /** Each zone's shape, both sides joined where it is mirrored. */
     val front = map.front.map { it to zonePath(it) }
     val back = map.back.map { it to zonePath(it) }
     private fun zonePath(z: BodyMap.Zone): Path {
-        val p = parse(z.d)
+        val p = own.getValue(z)
         return if (z.mirrored) Path().apply { addPath(p); addPath(mirrored(p)) } else p
     }
 }
@@ -170,7 +174,12 @@ private fun DrawScope.figure(
                 val step = fill?.step
                 drawPath(path, if (step == null) Ink.noData else Ink.ramp[step])
                 drawPath(path, Ink.card, style = Stroke(0.7f))
-                if (fill?.recovering == true) hatch(path)
+                if (fill?.recovering == true) {
+                    val side = shapes.own.getValue(zone)
+                    hatch(side)
+                    // The other side's lines lean the other way, like the side itself.
+                    if (zone.mirrored) withTransform({ transform(shapes.mirror) }) { hatch(side) }
+                }
             }
             if (abs) drawPath(shapes.abs, Ink.card.copy(alpha = 0.5f), style = Stroke(0.5f))
         }
@@ -222,15 +231,15 @@ private fun Mark(says: String, width: Dp, draw: DrawScope.() -> Unit) {
     }
 }
 
-/** The recovery hatch (§1): white 45° lines, 4 apart, 1.6 wide. */
+/** The recovery hatch (§1): white 45° lines, 4 apart, 0.8 wide. */
 private fun DrawScope.hatch(path: Path) {
     val b = path.getBounds()
     val step = 4f * sqrt(2f)
     clipPath(path) {
-        var c = b.left + b.top - (b.left + b.top) % step - step
+        var c = floor((b.left + b.top) / step) * step + 0.4f * sqrt(2f)
         while (c < b.right + b.bottom + step) {
             // The line x + y = c, across the zone's bounds.
-            drawLine(Ink.card, Offset(c - b.top, b.top), Offset(c - b.bottom, b.bottom), strokeWidth = 1.6f)
+            drawLine(Ink.card, Offset(c - b.top, b.top), Offset(c - b.bottom, b.bottom), strokeWidth = 0.8f)
             c += step
         }
     }

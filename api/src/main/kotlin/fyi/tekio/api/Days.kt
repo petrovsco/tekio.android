@@ -16,5 +16,10 @@ object Days {
     fun lastNight(now: LocalDateTime = LocalDateTime.now()): String =
         (if (now.hour < NIGHT_ENDS_HOUR) now.toLocalDate().minusDays(1) else now.toLocalDate()).toString()
 
+    /** The first day of the week `day` is in. */
+    fun startOfWeek(day: String, sunday: Boolean = false): String = parse(day).let {
+        it.minusDays((if (sunday) it.dayOfWeek.value % 7 else it.dayOfWeek.value - 1).toLong()).toString()
+    }
+
     fun parse(day: String): LocalDate = LocalDate.parse(day)
 }

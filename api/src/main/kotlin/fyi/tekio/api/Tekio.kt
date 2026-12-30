@@ -4,12 +4,18 @@ import fyi.tekio.client.apis.DefaultApi
 import fyi.tekio.client.apis.SignInApi
 import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
-import fyi.tekio.client.infrastructure.Serializer
+import fyi.tekio.client.models.ApiBodyweightPostRequest
+import fyi.tekio.client.models.ApiDonationsPostRequest
+import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
+import fyi.tekio.client.models.ApiSaunaPostRequest
+import fyi.tekio.client.models.ApiSleepPostRequest
+import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import kotlinx.serialization.builtins.nullable
 import okhttp3.Interceptor
@@ -33,7 +39,7 @@ class Tekio(
     private val deviceName: String,
     client: OkHttpClient = OkHttpClient.Builder().callTimeout(30, TimeUnit.SECONDS).build(),
     private val clock: () -> Long = { System.currentTimeMillis() / 1000 },
-) : Reads {
+) : Person {
     private val http = client.newBuilder().addInterceptor(Interceptor { chain ->
         val request = chain.request().newBuilder()
         keys.sessionKey?.let { request.header("Authorization", "Bearer $it") }
@@ -43,6 +49,7 @@ class Tekio(
         }
         chain.proceed(request.build())
     }).build()
+    init { Wire.json }
     private val base = baseUrl.trimEnd('/')
     private val api = DefaultApi(base, http)
     private val signIn = SignInApi(base, http)
@@ -113,6 +120,44 @@ class Tekio(
     override fun quality(quality: QualityView.Quality, date: String): QualityView =
         authed { api.getQualityView(date, QualityGetQualityView.entries.first { it.value == quality.value }) }
 
+    override fun rows(): StartRows = authed { api.apiStartGet() }
+
+    override fun add(entry: Entry): String = authed {
+        when (entry) {
+            is Entry.Bout -> if (entry.kind == Entry.Bout.Kind.Sauna) api.apiSaunaPost(entry.sent()).id else api.apiColdPost(entry.sent()).id
+            is Entry.Sleep -> api.apiSleepPost(entry.sent()).id
+            is Entry.Weight -> api.apiBodyweightPost(entry.sent()).id
+            is Entry.Donation -> api.apiDonationsPost(entry.sent()).id
+        }
+    }
+
+    override fun edit(id: String, entry: Entry): Unit = authed {
+        when (entry) {
+            is Entry.Bout -> if (entry.kind == Entry.Bout.Kind.Sauna) api.apiSaunaIdPut(id, entry.sent()) else api.apiColdIdPut(id, entry.sent())
+            is Entry.Sleep -> api.apiSleepIdPut(id, entry.sent())
+            is Entry.Weight -> api.apiBodyweightIdPut(id, entry.sent())
+            is Entry.Donation -> api.apiDonationsIdPut(id, entry.sent())
+        }
+    }
+
+    override fun remove(logged: Logged<*>): Unit = authed {
+        val id = logged.id
+        when (val entry = logged.entry) {
+            is Entry.Bout -> if (entry.kind == Entry.Bout.Kind.Sauna) api.apiSaunaIdDelete(id) else api.apiColdIdDelete(id)
+            is Entry.Sleep -> api.apiSleepIdDelete(id)
+            is Entry.Weight -> api.apiBodyweightIdDelete(id)
+            is Entry.Donation -> api.apiDonationsIdDelete(id)
+        }
+    }
+
+    override fun morningHrv(ms: Double, date: String) {
+        authed { api.apiReadinessDateMorningHrvPut(date, ApiReadinessDateMorningHrvPutRequest(ms)) }
+    }
+
+    override fun checkIn(answers: CheckInAnswers, date: String) {
+        authed { api.apiReadinessDateCheckInPut(date, answers) }
+    }
+
     // Asked by hand: the answer may be `null`, which the generated client cannot
     // say of a whole answer.
     override fun lastSync(): SyncRun? = authed {
@@ -120,7 +165,7 @@ class Tekio(
         http.newCall(request).execute().use {
             val body = it.body.string()
             if (!it.isSuccessful) throw said(body, it.code, IllegalStateException("/api/sync/garmin answered ${it.code}"))
-            Serializer.kotlinxSerializationJson.decodeFromString(SyncRun.serializer().nullable, body)
+            Wire.json.decodeFromString(SyncRun.serializer().nullable, body)
         }
     }
 
@@ -146,6 +191,12 @@ class Tekio(
         keys.email = null
     }
 }
+
+private fun Entry.Bout.sent() = ApiSaunaPostRequest(date, minutes, tempC, notes)
+private fun Entry.Sleep.sent() = ApiSleepPostRequest(date, hours, quality, notes)
+private fun Entry.Weight.sent() = ApiBodyweightPostRequest(date, kg)
+private fun Entry.Donation.sent() =
+    ApiDonationsPostRequest(date, ApiDonationsPostRequest.Type.entries.first { it.value == type.value }, notes)
 
 /** A header holds plain ASCII; a phone's name may not. */
 private fun asHeader(name: String): String =

@@ -1,0 +1,296 @@
+{
+ "date": "2026-12-28",
+ "opensOn": "morning_hrv",
+ "reading": null,
+ "missing": "Type this morning's reading below.",
+ "notes": [],
+ "trend": {
+  "data": {
+   "days": [
+    {
+     "date": "2026-11-18",
+     "single": 61,
+     "read": 61.00000000000001,
+     "printed": 61
+    },
+    {
+     "date": "2026-11-19",
+     "single": 63,
+     "read": 61.99193495931547,
+     "printed": 62
+    },
+    {
+     "date": "2026-11-20",
+     "single": 65,
+     "read": 62.97882886507806,
+     "printed": 63
+    },
+    {
+     "date": "2026-11-21",
+     "single": 58,
+     "read": 61.695421217956635,
+     "printed": 62
+    },
+    {
+     "date": "2026-11-22",
+     "single": 60,
+     "read": 61.35254702811292,
+     "printed": 61
+    },
+    {
+     "date": "2026-11-23",
+     "single": 62,
+     "read": 61.459984410263864,
+     "printed": 61
+    },
+    {
+     "date": "2026-11-24",
+     "single": 64,
+     "read": 61.81657654475568,
+     "printed": 62
+    },
+    {
+     "date": "2026-11-25",
+     "single": 66,
+     "read": 62.516215337869326,
+     "printed": 63
+    },
+    {
+     "date": "2026-11-26",
+     "single": 59,
+     "read": 61.93310978112027,
+     "printed": 62
+    },
+    {
+     "date": "2026-11-27",
+     "single": 61,
+     "read": 61.373711037494,
+     "printed": 61
+    },
+    {
+     "date": "2026-11-28",
+     "single": 63,
+     "read": 62.10302420655259,
+     "printed": 62
+    },
+    {
+     "date": "2026-11-29",
+     "single": 65,
+     "read": 62.817227509670815,
+     "printed": 63
+    },
+    {
+     "date": "2026-11-30",
+     "single": 58,
+     "read": 62.221588408098235,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-01",
+     "single": 60,
+     "read": 61.65055495720301,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-02",
+     "single": 62,
+     "read": 61.10237595405893,
+     "printed": 61
+    },
+    {
+     "date": "2026-12-03",
+     "single": 64,
+     "read": 61.81657654475568,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-04",
+     "single": 66,
+     "read": 62.516215337869326,
+     "printed": 63
+    },
+    {
+     "date": "2026-12-05",
+     "single": 59,
+     "read": 61.93310978112027,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-06",
+     "single": 61,
+     "read": 61.373711037494,
+     "printed": 61
+    },
+    {
+     "date": "2026-12-07",
+     "single": 63,
+     "read": 62.10302420655259,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-08",
+     "single": 65,
+     "read": 62.817227509670815,
+     "printed": 63
+    },
+    {
+     "date": "2026-12-09",
+     "single": 58,
+     "read": 62.221588408098235,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-10",
+     "single": 60,
+     "read": 61.65055495720301,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-11",
+     "single": 62,
+     "read": 61.10237595405893,
+     "printed": 61
+    },
+    {
+     "date": "2026-12-12",
+     "single": 64,
+     "read": 61.81657654475568,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-13",
+     "single": 66,
+     "read": 62.516215337869326,
+     "printed": 63
+    },
+    {
+     "date": "2026-12-14",
+     "single": 59,
+     "read": 61.93310978112027,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-15",
+     "single": 61,
+     "read": 61.373711037494,
+     "printed": 61
+    },
+    {
+     "date": "2026-12-16",
+     "single": 63,
+     "read": 62.10302420655259,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-17",
+     "single": 65,
+     "read": 62.817227509670815,
+     "printed": 63
+    },
+    {
+     "date": "2026-12-18",
+     "single": 58,
+     "read": 62.221588408098235,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-19",
+     "single": 60,
+     "read": 61.65055495720301,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-20",
+     "single": 62,
+     "read": 61.10237595405893,
+     "printed": 61
+    },
+    {
+     "date": "2026-12-21",
+     "single": 64,
+     "read": 61.81657654475568,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-22",
+     "single": 66,
+     "read": 62.516215337869326,
+     "printed": 63
+    },
+    {
+     "date": "2026-12-23",
+     "single": 59,
+     "read": 61.93310978112027,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-24",
+     "single": 61,
+     "read": 61.373711037494,
+     "printed": 61
+    },
+    {
+     "date": "2026-12-25",
+     "single": 63,
+     "read": 62.10302420655259,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-26",
+     "single": 65,
+     "read": 62.817227509670815,
+     "printed": 63
+    },
+    {
+     "date": "2026-12-27",
+     "single": 58,
+     "read": 62.221588408098235,
+     "printed": 62
+    },
+    {
+     "date": "2026-12-28",
+     "single": null,
+     "read": 61.93002856252747,
+     "printed": 62
+    }
+   ],
+   "normal": {
+    "low": 60.39067530865948,
+    "high": 63.48697144262298
+   },
+   "full": false
+  },
+  "words": {
+   "title": "MORNING HRV",
+   "span": "60 MORNINGS + THIS WEEK",
+   "singleName": "morning",
+   "lineName": "7‑day average",
+   "bandName": "your normal",
+   "unit": " ms",
+   "dots": true
+  }
+ },
+ "footnote": null,
+ "log": [
+  {
+   "step": "morning_hrv",
+   "label": "MORNING HRV",
+   "meta": "not typed today"
+  },
+  {
+   "step": "sauna",
+   "label": "SAUNA",
+   "meta": "1× this week · 15 min"
+  },
+  {
+   "step": "cold",
+   "label": "COLD",
+   "meta": "nothing this week"
+  },
+  {
+   "step": "sleep",
+   "label": "SLEEP",
+   "meta": "nothing on record"
+  }
+ ]
+}

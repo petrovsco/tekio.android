@@ -39,33 +39,52 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 
-/** Buttons in the chip tones one size up (§8): solid ink commits, ghost is
- *  the third-rank action. A spinner shows while a commit is on its way. */
+/** A button's rank (§8), never by colour: solid ink commits, an outline backs
+ *  out, a 2 px outline destroys, a ghost is the third-rank action. */
+enum class Tone { Solid, Outline, Danger, Ghost }
+
+/** Buttons in the chip tones one size up (§8). A spinner shows while a commit
+ *  is on its way. */
 @Composable
 fun Btn(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    solid: Boolean = true,
+    tone: Tone = Tone.Solid,
     small: Boolean = false,
     enabled: Boolean = true,
     working: Boolean = false,
+    glyph: Glyph? = null,
 ) {
     val shape = RoundedCornerShape(3.dp)
+    val edge = when (tone) {
+        Tone.Solid, Tone.Outline -> 1.dp
+        Tone.Danger -> 2.dp
+        Tone.Ghost -> 0.dp
+    }
+    val ink = when (tone) {
+        Tone.Solid -> Ink.card
+        Tone.Outline, Tone.Danger -> Ink.primary
+        Tone.Ghost -> Ink.label
+    }
     Row(
         modifier
             .alpha(if (enabled) 1f else 0.4f)
-            .then(if (solid) Modifier.background(Ink.primary, shape) else Modifier)
+            .then(if (tone == Tone.Ghost) Modifier else Modifier.background(if (tone == Tone.Solid) Ink.primary else Ink.card, shape))
             .clickable(enabled = enabled && !working, role = Role.Button, onClick = onClick)
-            .padding(1.dp)
-            .padding(horizontal = if (!solid) 0.dp else if (small) 10.dp else 12.dp, vertical = if (small) 4.dp else 8.dp),
+            .then(if (tone == Tone.Ghost) Modifier.padding(1.dp) else Modifier.framed(Ink.primary, shape, edge))
+            .padding(horizontal = if (tone == Tone.Ghost) 0.dp else if (small) 10.dp else 12.dp, vertical = if (small) 4.dp else 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (working) Spinner(13.dp, if (solid) Ink.card else Ink.primary)
-        Text(text, style = type(if (small) 11 else 12, if (solid) Ink.card else Ink.label, FontWeight.SemiBold, line = if (small) 1.5 else XS))
+        if (working) Spinner(13.dp, ink) else if (glyph != null) Icon(glyph, 13.dp, ink)
+        Text(text, style = type(if (small) 11 else 12, ink, FontWeight.SemiBold, line = if (small) 1.5 else XS))
     }
 }
+
+/** The 9 px tracked label above a field or a control. */
+@Composable
+fun FieldLabel(text: String) = Text(text.uppercase(), style = Type.label(9, 0.14), modifier = Modifier.padding(bottom = 4.dp))
 
 /** A field (§8): white ground, a hairline that goes ink on focus, and a 9 px
  *  tracked label above it. No focus glow; the border is the focus signal. */
@@ -74,6 +93,7 @@ fun Field(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
     placeholder: String = "",
     keyboardType: KeyboardType = KeyboardType.Text,
     enabled: Boolean = true,
@@ -90,8 +110,8 @@ fun Field(
     var held by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     val shown = if (held.text == value) held else TextFieldValue(value, TextRange(value.length))
     LaunchedEffect(selectAll) { if (selectAll != null) held = TextFieldValue(value, TextRange(0, value.length)) }
-    Column {
-        Text(label.uppercase(), style = Type.label(9, 0.14), modifier = Modifier.padding(bottom = 4.dp))
+    Column(modifier) {
+        FieldLabel(label)
         BasicTextField(
             value = shown,
             onValueChange = {

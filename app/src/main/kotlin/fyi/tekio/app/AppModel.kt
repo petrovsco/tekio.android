@@ -8,16 +8,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fyi.tekio.api.AskedCode
 import fyi.tekio.api.Days
-import fyi.tekio.api.Reads
+import fyi.tekio.api.Logged
+import fyi.tekio.api.Person
 import fyi.tekio.api.Refused
 import fyi.tekio.api.SignInProblem
 import fyi.tekio.api.SignedOut
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
+import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -43,11 +46,17 @@ data class SignInState(
     enum class Busy { Sending, Checking }
 }
 
-/** A sheet over Home: what a tap there reveals, and the read that prints it. */
-sealed class Sheet<T : Any>(internal val read: (Reads) -> T) {
-    data object Readiness : Sheet<ReadinessView>({ it.readiness() })
-    data class Muscle(val name: String) : Sheet<MuscleView>({ it.muscle(name) })
-    data class Quality(val quality: QualityView.Quality, val name: String) : Sheet<QualityView>({ it.quality(quality) })
+/** A sheet over Home: what a tap there reveals. */
+sealed interface Sheet {
+    /** One that prints a view of its own, and the read that answers it. */
+    sealed class Of<T : Any>(internal val read: (Person) -> T) : Sheet
+
+    data object Readiness : Of<ReadinessView>({ it.readiness() })
+    data class Muscle(val name: String) : Of<MuscleView>({ it.muscle(name) })
+    data class Quality(val quality: QualityView.Quality, val name: String) : Of<QualityView>({ it.quality(quality) })
+
+    /** Body weight or blood, logged behind its tile. */
+    data class Fold(val kind: FoldTile.Kind) : Sheet
 }
 
 /** A sheet's view as last read; `failed` only when there is none to show. */
@@ -63,14 +72,14 @@ data class SyncState(val last: String? = null, val syncing: Boolean = false, val
  */
 class AppModel(
     private val tekio: Tekio,
-    private val sample: Reads? = null,
+    private val sample: Person? = null,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
-    /** Where the reads come from; null shows the sign-in screen. */
-    private var reads: Reads? by mutableStateOf(if (tekio.signedIn) tekio else null)
-    val signedIn: Boolean get() = reads != null
+    /** Whose rows are shown; null shows the sign-in screen. */
+    private var person: Person? by mutableStateOf(if (tekio.signedIn) tekio else null)
+    val signedIn: Boolean get() = person != null
     val hasSample: Boolean get() = sample != null
-    val email: String? get() = reads?.email
+    val email: String? get() = person?.email
 
     var tab by mutableStateOf(Tab.Home)
         private set
@@ -94,13 +103,14 @@ class AppModel(
         private set
 
     /** The sheet open over the screen. */
-    var sheet by mutableStateOf<Sheet<*>?>(null)
+    var sheet by mutableStateOf<Sheet?>(null)
         private set
-    private val views = mutableStateMapOf<Sheet<*>, Viewed<*>>()
+    private val views = mutableStateMapOf<Sheet.Of<*>, Viewed<*>>()
 
     fun go(to: Tab) {
         tab = to
         sheet = null
+        editing = null
         if (to == Tab.Home) readHome()
     }
 
@@ -145,8 +155,8 @@ class AppModel(
         }
     }
 
-    private fun enter(to: Reads) {
-        reads = to
+    private fun enter(to: Person) {
+        person = to
         tab = Tab.Home
         opened()
     }
@@ -156,7 +166,7 @@ class AppModel(
         signingOut = true
         viewModelScope.launch {
             try {
-                if (reads === tekio) withContext(io) { tekio.signOut() }
+                if (person === tekio) withContext(io) { tekio.signOut() }
                 leave()
             } catch (e: CancellationException) {
                 throw e
@@ -170,11 +180,15 @@ class AppModel(
 
     /** Nobody is signed in any more: none of their rows stay in memory. */
     private fun leave() {
-        working.forEach { it.cancel() }
+        working.values.forEach { it.cancel() }
         working.clear()
-        reads = null
+        person = null
         home = null
+        rows = null
+        rowsFailed = false
         sheet = null
+        editing = null
+        writing = false
         views.clear()
         homeFailed = false
         homeReading = false
@@ -183,30 +197,32 @@ class AppModel(
 
     // ── Reading ───────────────────────────────────────────────────────────
 
-    private val working = mutableListOf<Job>()
+    /** The call under way of each kind: a newer one takes an older one's place,
+     *  so an old answer never lands on top of a new one. */
+    private val working = mutableMapOf<Any, Job>()
     private var checkedAt = 0L
 
     /** The app came to the front: the day may have turned, or something was
      *  logged elsewhere meanwhile. */
     fun opened() {
-        val from = reads ?: return
+        val from = person ?: return
         if (home?.date != Days.today() && from === tekio) {
             home = null
             views.clear()
         }
         readHome()
-        work({ from.lastSync() }) { run -> run?.finishedAt?.let { sync = sync.copy(last = it) } }
+        readRows()
+        work("last sync", { from.lastSync() }) { run -> run?.finishedAt?.let { sync = sync.copy(last = it) } }
         if (from === tekio && System.currentTimeMillis() - checkedAt > CHECK_EVERY_MS) {
             checkedAt = System.currentTimeMillis()
-            work({ tekio.renewIfDue() }) {}
+            work("renewal", { tekio.renewIfDue() }) {}
         }
     }
 
     fun readHome() {
-        val from = reads ?: return
-        if (homeReading) return
+        val from = person ?: return
         homeReading = true
-        work({ from.home() }, failed = { homeFailed = true }, done = { homeReading = false }) {
+        work("home", { from.home() }, failed = { homeFailed = true }, done = { homeReading = false }) {
             home = it
             homeFailed = false
             // Asked for while Home shows, so that its sheet opens on it.
@@ -214,40 +230,95 @@ class AppModel(
         }
     }
 
+    /** The logs' own rows: what a form starts from and what can be corrected.
+     *  Nothing is computed from them here. */
+    var rows by mutableStateOf<StartRows?>(null)
+        private set
+    var rowsFailed by mutableStateOf(false)
+        private set
+
+    fun readRows() {
+        val from = person ?: return
+        work("rows", { from.rows() }, failed = { rowsFailed = rows == null }) {
+            rows = it
+            rowsFailed = false
+        }
+    }
+
     /** What a sheet has to show: the last answer stays while a new one is on
      *  its way. */
     @Suppress("UNCHECKED_CAST") // A sheet's own read is all that is kept under it.
-    fun <T : Any> viewed(sheet: Sheet<T>): Viewed<T> = (views[sheet] ?: Viewed<T>()) as Viewed<T>
+    fun <T : Any> viewed(sheet: Sheet.Of<T>): Viewed<T> = (views[sheet] ?: Viewed<T>()) as Viewed<T>
 
-    fun open(to: Sheet<*>) {
+    fun open(to: Sheet) {
         sheet = to
-        read(to)
+        if (to is Sheet.Of<*>) read(to)
+        if (rows == null) readRows()
     }
 
     fun closeSheet() {
         sheet = null
     }
 
-    fun <T : Any> read(sheet: Sheet<T>) {
-        val from = reads ?: return
+    fun <T : Any> read(sheet: Sheet.Of<T>) {
+        val from = person ?: return
         if (viewed(sheet).failed) views[sheet] = Viewed<T>()
-        work({ sheet.read(from) }, failed = { if (viewed(sheet).view == null) views[sheet] = Viewed<T>(failed = true) }) {
+        work(sheet, { sheet.read(from) }, failed = { if (viewed(sheet).view == null) views[sheet] = Viewed<T>(failed = true) }) {
             views[sheet] = Viewed(it)
         }
     }
 
+    // ── Writing ───────────────────────────────────────────────────────────
+
+    /** A write on its way: its button waits, and no second one starts. */
+    var writing by mutableStateOf(false)
+        private set
+
+    /** The entry being corrected, over whatever is open. */
+    var editing by mutableStateOf<Logged<*>?>(null)
+        private set
+
+    fun edit(logged: Logged<*>) {
+        editing = logged
+    }
+
+    fun closeEdit() {
+        editing = null
+    }
+
+    /**
+     * Sends a write, then reads again what it may have changed.
+     *
+     * @param said the toast for a write that has no words of its own on screen.
+     * @param then runs only once it is saved, so a refused write never closes a
+     *   form full of typed numbers.
+     */
+    fun <T> write(call: (Person) -> T, said: String? = null, failed: String = "Failed to save.", then: (T) -> Unit = {}) {
+        val to = person ?: return
+        if (writing) return
+        writing = true
+        work("write", { call(to) }, failed = { toast = (it as? Refused)?.reason ?: failed }, done = { writing = false }) {
+            said?.let { words -> toast = words }
+            then(it)
+            readHome()
+            readRows()
+            if (sheet != Sheet.Readiness) read(Sheet.Readiness)
+            (sheet as? Sheet.Of<*>)?.let(::read)
+        }
+    }
+
     fun syncGarmin() {
-        val from = reads ?: return
+        val from = person ?: return
         if (sync.syncing) return
         sync = sync.copy(syncing = true, failed = null)
         work(
-            { from.askSync() },
+            "sync", { from.askSync() },
             failed = { e -> sync = sync.copy(syncing = false, failed = (e as? Refused)?.reason ?: "Couldn't ask Garmin · tap to retry") },
         ) { follow(from, it) }
     }
 
     /** Looks at a running sync until it ends or the app stops waiting. */
-    private suspend fun follow(from: Reads, asked: SyncRun) {
+    private suspend fun follow(from: Person, asked: SyncRun) {
         val until = System.currentTimeMillis() + GIVE_UP_MS
         while (true) {
             delay(POLL_MS)
@@ -283,13 +354,14 @@ class AppModel(
     /** A call off the main thread and what to do with its answer back on it.
      *  Only a session that is over leaves; any other failure is `failed`'s. */
     private fun <T> work(
+        kind: Any,
         call: () -> T,
         failed: (Exception) -> Unit = {},
         done: () -> Unit = {},
         then: suspend (T) -> Unit,
     ) {
-        working.removeAll { it.isCompleted }
-        working += viewModelScope.launch {
+        working[kind]?.cancel()
+        working[kind] = viewModelScope.launch {
             try {
                 val answer = withContext(io) { call() }
                 done()

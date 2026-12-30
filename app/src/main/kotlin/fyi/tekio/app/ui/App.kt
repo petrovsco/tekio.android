@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.BuildConfig
@@ -53,7 +54,8 @@ private fun Shell(model: AppModel) {
     // Back leaves a screen for Home, and Home for the phone.
     BackHandler(enabled = tab != Tab.Home) { model.go(Tab.Home) }
 
-    Column(Modifier.fillMaxSize()) {
+    val sheet = model.sheet
+    Column(Modifier.fillMaxSize().covered(menu || sheet != null || model.editing != null)) {
         Column(Modifier.weight(1f).statusBarsPadding()) {
             if (BuildConfig.STAGING) StagingBanner()
             // Home carries its own header, the wordmark; the shell's would double it.
@@ -65,22 +67,31 @@ private fun Shell(model: AppModel) {
                         else -> NotHereYet(tab)
                     }
                 }
-                model.toast?.let { Toast(it, model::toastSeen) }
             }
         }
         BottomBar(tab, model::go, onMore = { menu = true })
     }
     Menu(menu, model, onClose = { menu = false })
-    val sheet = model.sheet
-    key(sheet) {
-        when (sheet) {
-            null -> {}
-            Sheet.Readiness -> ReadinessSheet(model)
-            is Sheet.Muscle -> MuscleSheet(model, sheet)
-            is Sheet.Quality -> QualitySheet(model, sheet)
+    Box(Modifier.covered(model.editing != null)) {
+        key(sheet) {
+            when (sheet) {
+                null -> {}
+                Sheet.Readiness -> ReadinessSheet(model)
+                is Sheet.Muscle -> MuscleSheet(model, sheet)
+                is Sheet.Quality -> QualitySheet(model, sheet)
+                is Sheet.Fold -> FoldSheet(model, sheet.kind)
+            }
         }
     }
+    model.editing?.let { key(it) { EditSheet(model, it) } }
+    // Over every sheet: a refused write is usually said from inside one.
+    model.toast?.let {
+        Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.TopCenter) { Toast(it, model::toastSeen) }
+    }
 }
+
+/** Under something that is open: a screen reader stays with what is on top. */
+private fun Modifier.covered(by: Boolean): Modifier = if (by) clearAndSetSemantics { } else this
 
 /** Said out loud when this build is not the one people install (0037): staging
  *  shares its database with production, so what is logged here is real. */

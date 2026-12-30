@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -72,9 +74,9 @@ private fun Readout(view: MuscleView) {
         }
         Text(verdict.sub, style = type(11, ink.copy(alpha = 0.82f), line = 1.35).merge(pretty), modifier = Modifier.padding(top = 4.dp))
     }
-    Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Dimension("STIMULUS", view.stimulus, Modifier.weight(1f))
-        Dimension("RECOVERY", view.recovery, Modifier.weight(1f))
+    Row(Modifier.padding(top = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Dimension("STIMULUS", view.stimulus, Modifier.weight(1f).fillMaxHeight())
+        Dimension("RECOVERY", view.recovery, Modifier.weight(1f).fillMaxHeight())
     }
     Weeks(view.weeks)
 

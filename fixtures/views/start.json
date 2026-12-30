@@ -1,0 +1,1212 @@
+{
+ "weights": [
+  {
+   "id": "w1",
+   "date": "2026-12-27",
+   "exercise": "Bench Press",
+   "sets": [
+    {
+     "weight": 60,
+     "reps": 8
+    },
+    {
+     "weight": 60,
+     "reps": 8
+    },
+    {
+     "weight": 60,
+     "reps": 8
+    },
+    {
+     "weight": 60,
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "date": "2026-12-25",
+   "exercise": "Back Squat",
+   "sets": [
+    {
+     "weight": 90,
+     "reps": 5
+    },
+    {
+     "weight": 90,
+     "reps": 5
+    },
+    {
+     "weight": 90,
+     "reps": 5
+    },
+    {
+     "weight": 90,
+     "reps": 5
+    },
+    {
+     "weight": 90,
+     "reps": 5
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "date": "2026-12-23",
+   "exercise": "Lat Pulldown",
+   "sets": [
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    },
+    {
+     "weight": 55,
+     "reps": 10
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "date": "2026-12-20",
+   "exercise": "Lateral Raise",
+   "sets": [
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    },
+    {
+     "weight": 8,
+     "reps": 15
+    }
+   ]
+  },
+  {
+   "id": "w5",
+   "date": "2026-12-18",
+   "exercise": "Leg Curl",
+   "sets": [
+    {
+     "weight": 40,
+     "reps": 12
+    },
+    {
+     "weight": 40,
+     "reps": 12
+    },
+    {
+     "weight": 40,
+     "reps": 12
+    }
+   ]
+  }
+ ],
+ "bodyweight": [
+  {
+   "id": "b1",
+   "date": "2026-12-26",
+   "weight": 72.5
+  },
+  {
+   "id": "bw2",
+   "date": "2026-12-19",
+   "weight": 72.9
+  },
+  {
+   "id": "bw3",
+   "date": "2026-12-12",
+   "weight": 73.1
+  }
+ ],
+ "cardio": [
+  {
+   "id": "c1",
+   "date": "2026-12-24",
+   "type": "Running",
+   "duration": 40,
+   "distance": 7,
+   "avgHr": 150
+  },
+  {
+   "id": "c2",
+   "date": "2026-12-27",
+   "type": "Cycling",
+   "duration": 62.5,
+   "distance": 24,
+   "avgHr": 128
+  }
+ ],
+ "mobility": [],
+ "muscleGroups": [
+  {
+   "id": "g0",
+   "name": "Chest",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g1",
+   "name": "Anterior Deltoid",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g2",
+   "name": "Lateral Deltoid",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g3",
+   "name": "Biceps",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g4",
+   "name": "Forearms",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g5",
+   "name": "Obliques",
+   "bodyRegion": "core",
+   "parentId": null
+  },
+  {
+   "id": "g6",
+   "name": "Rectus Abdominis",
+   "bodyRegion": "core",
+   "parentId": null
+  },
+  {
+   "id": "g7",
+   "name": "Hip Flexors",
+   "bodyRegion": "lower",
+   "parentId": null
+  },
+  {
+   "id": "g8",
+   "name": "Quadriceps",
+   "bodyRegion": "lower",
+   "parentId": null
+  },
+  {
+   "id": "g9",
+   "name": "Adductors",
+   "bodyRegion": "lower",
+   "parentId": null
+  },
+  {
+   "id": "g10",
+   "name": "Upper Back / Traps",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g11",
+   "name": "Rotator Cuff",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g12",
+   "name": "Posterior Deltoid",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g13",
+   "name": "Rhomboids",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g14",
+   "name": "Lats",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g15",
+   "name": "Triceps",
+   "bodyRegion": "upper",
+   "parentId": null
+  },
+  {
+   "id": "g16",
+   "name": "Erectors",
+   "bodyRegion": "core",
+   "parentId": null
+  },
+  {
+   "id": "g17",
+   "name": "Glutes",
+   "bodyRegion": "lower",
+   "parentId": null
+  },
+  {
+   "id": "g18",
+   "name": "Hamstrings",
+   "bodyRegion": "lower",
+   "parentId": null
+  },
+  {
+   "id": "g19",
+   "name": "Calves",
+   "bodyRegion": "lower",
+   "parentId": null
+  }
+ ],
+ "exerciseMuscles": [
+  {
+   "exercise": "Bench Press",
+   "group": "Chest",
+   "region": "upper",
+   "level": 1,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Bench Press",
+   "group": "Triceps",
+   "region": "upper",
+   "level": 2,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Bench Press",
+   "group": "Anterior Deltoid",
+   "region": "upper",
+   "level": 2,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Back Squat",
+   "group": "Quadriceps",
+   "region": "lower",
+   "level": 1,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Back Squat",
+   "group": "Glutes",
+   "region": "lower",
+   "level": 1,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Back Squat",
+   "group": "Adductors",
+   "region": "lower",
+   "level": 2,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Lat Pulldown",
+   "group": "Lats",
+   "region": "upper",
+   "level": 1,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Lat Pulldown",
+   "group": "Biceps",
+   "region": "upper",
+   "level": 2,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Lateral Raise",
+   "group": "Lateral Deltoid",
+   "region": "upper",
+   "level": 1,
+   "contribution": "stimulus"
+  },
+  {
+   "exercise": "Leg Curl",
+   "group": "Hamstrings",
+   "region": "lower",
+   "level": 1,
+   "contribution": "stimulus"
+  }
+ ],
+ "exerciseAdaptations": {
+  "lat pulldown": "hypertrophy"
+ },
+ "sports": [
+  {
+   "id": "sp1",
+   "date": "2026-12-22",
+   "sport": "Tennis",
+   "duration": 90,
+   "avgHr": 141,
+   "quality": 4
+  }
+ ],
+ "sportTypes": [],
+ "donations": [
+  {
+   "id": "d1",
+   "date": "2026-11-28",
+   "type": "Full Blood",
+   "notes": ""
+  }
+ ],
+ "sleep": [
+  {
+   "id": "s0",
+   "date": "2026-12-28",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 56,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s1",
+   "date": "2026-12-27",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 63,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s2",
+   "date": "2026-12-26",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 57,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s3",
+   "date": "2026-12-25",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 64,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s4",
+   "date": "2026-12-24",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 58,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s5",
+   "date": "2026-12-23",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 65,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s6",
+   "date": "2026-12-22",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 59,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s7",
+   "date": "2026-12-21",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 65,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s8",
+   "date": "2026-12-20",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 59,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s9",
+   "date": "2026-12-19",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 66,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s10",
+   "date": "2026-12-18",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 60,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s11",
+   "date": "2026-12-17",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 67,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s12",
+   "date": "2026-12-16",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 61,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s13",
+   "date": "2026-12-15",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 55,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s14",
+   "date": "2026-12-14",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 62,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s15",
+   "date": "2026-12-13",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 56,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s16",
+   "date": "2026-12-12",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 63,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s17",
+   "date": "2026-12-11",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 57,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s18",
+   "date": "2026-12-10",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 64,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s19",
+   "date": "2026-12-09",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 58,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s20",
+   "date": "2026-12-08",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 65,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s21",
+   "date": "2026-12-07",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 59,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s22",
+   "date": "2026-12-06",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 66,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s23",
+   "date": "2026-12-05",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 60,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s24",
+   "date": "2026-12-04",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 67,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s25",
+   "date": "2026-12-03",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 61,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s26",
+   "date": "2026-12-02",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 55,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s27",
+   "date": "2026-12-01",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 62,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s28",
+   "date": "2026-11-30",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 56,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s29",
+   "date": "2026-11-29",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 63,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s30",
+   "date": "2026-11-28",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 57,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s31",
+   "date": "2026-11-27",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 64,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s32",
+   "date": "2026-11-26",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 58,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s33",
+   "date": "2026-11-25",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 65,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s34",
+   "date": "2026-11-24",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 59,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s35",
+   "date": "2026-11-23",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 66,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s36",
+   "date": "2026-11-22",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 60,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s37",
+   "date": "2026-11-21",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 67,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s38",
+   "date": "2026-11-20",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 61,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s39",
+   "date": "2026-11-19",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 55,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s40",
+   "date": "2026-11-18",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 62,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s41",
+   "date": "2026-11-17",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 56,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s42",
+   "date": "2026-11-16",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 63,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s43",
+   "date": "2026-11-15",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 57,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s44",
+   "date": "2026-11-14",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 64,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s45",
+   "date": "2026-11-13",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 58,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s46",
+   "date": "2026-11-12",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 65,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s47",
+   "date": "2026-11-11",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 59,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s48",
+   "date": "2026-11-10",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 66,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s49",
+   "date": "2026-11-09",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 60,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s50",
+   "date": "2026-11-08",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 67,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s51",
+   "date": "2026-11-07",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 61,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s52",
+   "date": "2026-11-06",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 55,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s53",
+   "date": "2026-11-05",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 62,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s54",
+   "date": "2026-11-04",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 56,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s55",
+   "date": "2026-11-03",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 63,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s56",
+   "date": "2026-11-02",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 57,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s57",
+   "date": "2026-11-01",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 64,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s58",
+   "date": "2026-10-31",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 58,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s59",
+   "date": "2026-10-30",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 65,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s60",
+   "date": "2026-10-29",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 59,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s61",
+   "date": "2026-10-28",
+   "hours": 7.2,
+   "score": 77,
+   "hrv": 66,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s62",
+   "date": "2026-10-27",
+   "hours": 7.2,
+   "score": 78,
+   "hrv": 60,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s63",
+   "date": "2026-10-26",
+   "hours": 7.2,
+   "score": 70,
+   "hrv": 67,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s64",
+   "date": "2026-10-25",
+   "hours": 7.2,
+   "score": 71,
+   "hrv": 61,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s65",
+   "date": "2026-10-24",
+   "hours": 7.2,
+   "score": 72,
+   "hrv": 55,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s66",
+   "date": "2026-10-23",
+   "hours": 7.2,
+   "score": 73,
+   "hrv": 62,
+   "restingHr": 52,
+   "source": "garmin"
+  },
+  {
+   "id": "s67",
+   "date": "2026-10-22",
+   "hours": 7.2,
+   "score": 74,
+   "hrv": 56,
+   "restingHr": 53,
+   "source": "garmin"
+  },
+  {
+   "id": "s68",
+   "date": "2026-10-21",
+   "hours": 7.2,
+   "score": 75,
+   "hrv": 63,
+   "restingHr": 54,
+   "source": "garmin"
+  },
+  {
+   "id": "s69",
+   "date": "2026-10-20",
+   "hours": 7.2,
+   "score": 76,
+   "hrv": 57,
+   "restingHr": 52,
+   "source": "garmin"
+  }
+ ],
+ "sauna": [
+  {
+   "id": "sa1",
+   "date": "2026-12-28",
+   "duration": 15,
+   "tempC": 80
+  }
+ ],
+ "cold": [
+  {
+   "id": "co1",
+   "date": "2026-12-27",
+   "duration": 3,
+   "tempC": 10
+  }
+ ],
+ "adaptationTargets": {
+  "power": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  },
+  "strength": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  },
+  "hypertrophy": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  },
+  "muscular_endurance": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  },
+  "anaerobic_capacity": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  },
+  "vo2max": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  },
+  "endurance": {
+   "weeklyMuscleTarget": 10,
+   "weeklySessionTarget": 2,
+   "weeklyMinutesTarget": 150
+  }
+ },
+ "exerciseAliases": [],
+ "readinessInputs": [],
+ "plans": [],
+ "sessionPlans": [],
+ "profile": {
+  "weekStartDay": "monday",
+  "hrMaxStored": null,
+  "hrMaxSource": null,
+  "birthDate": null,
+  "readinessMethod": null
+ },
+ "sections": [
+  {
+   "sectionKey": "weights",
+   "showInMenu": true,
+   "sortOrder": 0
+  },
+  {
+   "sectionKey": "cardio",
+   "showInMenu": true,
+   "sortOrder": 1
+  },
+  {
+   "sectionKey": "mobility",
+   "showInMenu": true,
+   "sortOrder": 2
+  }
+ ]
+}

@@ -76,7 +76,7 @@ private fun Address(model: AppModel, email: String, onEmail: (String) -> Unit) {
         val sending = state.busy == Busy.Sending
         Btn(if (sending) "Sending…" else "Send code", send, Modifier.fillMaxWidth(), enabled = full, working = sending)
         Text("New here? The same code makes your account.", style = note)
-        if (model.hasSample) Btn("Look around with sample data", model::lookAround, solid = false)
+        if (model.hasSample) Btn("Look around with sample data", model::lookAround, tone = Tone.Ghost)
     }
 }
 
@@ -123,8 +123,8 @@ private fun Code(model: AppModel) {
         }
         Text("It works for 10 minutes, on this device only. If it does not come, look in spam.", style = note)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Btn("Use a different address", model::startOver, solid = false, enabled = idle)
-            if (!ended) Btn("Send a new code", { model.sendCode(asked.email) }, solid = false, enabled = idle)
+            Btn("Use a different address", model::startOver, tone = Tone.Ghost, enabled = idle)
+            if (!ended) Btn("Send a new code", { model.sendCode(asked.email) }, tone = Tone.Ghost, enabled = idle)
         }
     }
 }

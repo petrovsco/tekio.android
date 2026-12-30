@@ -2,7 +2,6 @@ package fyi.tekio.api
 
 import fyi.tekio.client.infrastructure.ClientError
 import fyi.tekio.client.infrastructure.ClientException
-import fyi.tekio.client.infrastructure.Serializer
 import fyi.tekio.client.infrastructure.ServerError
 import fyi.tekio.client.infrastructure.ServerException
 import kotlinx.serialization.SerializationException
@@ -46,7 +45,7 @@ internal fun <T> answered(call: () -> T): T = try {
 /** What an answer that is no success means. */
 internal fun said(body: Any?, status: Int, e: Exception): Exception {
     val json = (body as? String)?.let {
-        runCatching { Serializer.kotlinxSerializationJson.parseToJsonElement(it) as? JsonObject }.getOrNull()
+        runCatching { Wire.json.parseToJsonElement(it) as? JsonObject }.getOrNull()
     }
     val code = json?.get("code")?.jsonPrimitive?.contentOrNull
     return when {

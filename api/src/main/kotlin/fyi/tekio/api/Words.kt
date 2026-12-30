@@ -6,6 +6,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 
 // The few sentences that depend on the phone's own clock, so the API cannot
 // write them. Each is the web's, word for word (tekio.web, src/lib).
@@ -20,18 +21,38 @@ fun dayInWords(day: LocalDate, today: LocalDate = LocalDate.now(), weekday: Bool
         "${day.dayOfMonth} ${MONTHS[day.monthValue - 1]}" +
         if (!year || day.year == today.year) "" else " ${day.year}"
 
+/** A day among others: "Today", "Yesterday", "Tomorrow", else as
+ *  [dayInWords] prints it. Inside a sentence the word is in lower case. */
+fun dayAmongOthers(day: String, weekday: Boolean = false, midSentence: Boolean = false, today: LocalDate = LocalDate.now()): String {
+    val on = Days.parse(day)
+    val word = when (ChronoUnit.DAYS.between(today, on)) {
+        0L -> "Today"
+        -1L -> "Yesterday"
+        1L -> "Tomorrow"
+        else -> return dayInWords(on, today, weekday)
+    }
+    return if (midSentence) word.lowercase() else word
+}
+
 /** A month's name on a chart's axis. */
 fun monthInWords(day: LocalDate): String = MONTHS[day.monthValue - 1]
 
 /** A number with no needless decimals: "18", "7.5". */
 fun plain(n: Double): String = if (n % 1.0 == 0.0) n.toLong().toString() else n.toString()
 
+/** A measurement to a tenth, whatever language the phone is in: "72.5". */
+fun oneDecimal(n: Double): String = String.format(Locale.ROOT, "%.1f", n)
+
+/** A number as it was typed, with a point or a comma, or null when it is not one. */
+fun typed(text: String): Double? = text.trim().replace(',', '.').takeIf { NUMBER.matches(it) }?.toDouble()
+private val NUMBER = Regex("-?(\\d+(\\.\\d*)?|\\.\\d+)")
+
 /** "just now", "08:02", "yesterday 08:01" or "8 Oct": when Garmin last reached
  *  Tekiō (RFC 0110). */
 fun syncWhen(finishedAt: String, now: ZonedDateTime = ZonedDateTime.now(), zone: ZoneId = now.zone): String {
     val at = Instant.parse(finishedAt).atZone(zone)
     if (Duration.between(at, now).seconds < 60) return "just now"
-    val clock = "%02d:%02d".format(at.hour, at.minute)
+    val clock = String.format(Locale.ROOT, "%02d:%02d", at.hour, at.minute)
     return when (ChronoUnit.DAYS.between(at.toLocalDate(), now.toLocalDate())) {
         0L -> clock
         1L -> "yesterday $clock"

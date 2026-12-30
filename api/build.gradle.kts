@@ -18,7 +18,10 @@ val sharedDir: File = layout.buildDirectory.dir("generated/shared").get().asFile
 
 // The generator reads `"type": ["object", "null"]` as an object that is always
 // there, so a view with nothing planned would not decode. The same thing said
-// as `anyOf: [object, null]` it reads right.
+// as `anyOf: [object, null]` it reads right. And it reads a map whose values
+// are one of a few words as one of those words, and "1, 2 or 3" as the words
+// "1.0", "2.0" and "3.0": such a map says only that its values are strings, and
+// such a number only that it is one.
 val nullableObjects by tasks.registering {
     val from = spec.file("openapi.json").asFile
     val to = layout.buildDirectory.file("spec/openapi.json").get().asFile
@@ -28,7 +31,12 @@ val nullableObjects by tasks.registering {
         fun said(node: Any?): Any? = when (node) {
             is List<*> -> node.map(::said)
             is Map<*, *> -> {
-                val it = node.mapValues { (_, v) -> said(v) }
+                val all = node.mapValues { (k, v) ->
+                    if (k == "additionalProperties" && v is Map<*, *>) said(v - "enum") else said(v)
+                }
+                val numbers = (all["anyOf"] as? List<*>)?.all { o -> o == mapOf("type" to "number") } == true
+                val it = if (numbers) all - "anyOf" + ("type" to "number")
+                    else if (all["type"] == "number") all - "enum" else all
                 val type = it["type"] as? List<*>
                 if (type == null || "null" !in type || type.none { t -> t == "object" || t == "array" }) it
                 else mapOf(
