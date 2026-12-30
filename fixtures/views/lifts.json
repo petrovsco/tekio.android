@@ -20,6 +20,12 @@
    "from": "log"
   },
   {
+   "name": "Cable Face Pull",
+   "spellings": [],
+   "timed": false,
+   "from": "log"
+  },
+  {
    "name": "Lat Pulldown",
    "spellings": [
     "Lat Pulldowns"
@@ -39,6 +45,24 @@
     "Leg Curls"
    ],
    "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "Leg Extension",
+   "spellings": [
+    "Leg Extensions"
+   ],
+   "timed": false,
+   "from": "log"
+  },
+  {
+   "name": "Plank",
+   "spellings": [
+    "Planks",
+    "Front Plank",
+    "Weighted Plank"
+   ],
+   "timed": true,
    "from": "log"
   },
   {
@@ -1102,14 +1126,6 @@
    "from": "catalogue"
   },
   {
-   "name": "Leg Extension",
-   "spellings": [
-    "Leg Extensions"
-   ],
-   "timed": false,
-   "from": "catalogue"
-  },
-  {
    "name": "Leg Press",
    "spellings": [],
    "timed": false,
@@ -1394,16 +1410,6 @@
     "Single-Leg Squat"
    ],
    "timed": false,
-   "from": "catalogue"
-  },
-  {
-   "name": "Plank",
-   "spellings": [
-    "Planks",
-    "Front Plank",
-    "Weighted Plank"
-   ],
-   "timed": true,
    "from": "catalogue"
   },
   {

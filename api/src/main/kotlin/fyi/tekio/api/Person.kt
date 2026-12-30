@@ -1,16 +1,23 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.AskFinishViewRequestLiftsInner
 import fyi.tekio.client.models.CheckInAnswers
+import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeightsView
+
+/** A lift as the form holds it when it is finished; its sets stand in for its entry's. */
+typealias FinishLift = AskFinishViewRequestLiftsInner
 
 /** Everything the app draws, asks for or writes once somebody is signed in.
  *  [Tekio] answers it from the API; a test build's sample data from files. */
@@ -43,6 +50,13 @@ interface Person {
      *  its progress. `entry` is the one being logged, which is not its own past. */
     fun lift(exercise: String, entry: String? = null, date: String = Days.today()): LiftView
 
+    /** The one-rep max these sets support, or null when none does. */
+    fun oneRepMax(sets: List<LiftSet>): OneRepMax?
+
+    /** What finishing these lifts does to the body map: `change` is null when
+     *  none of them is linked to a muscle. */
+    fun finish(lifts: List<FinishLift>, date: String = Days.today()): FinishView
+
     /** The logs' own rows: what a form starts from and what can be corrected. */
     fun rows(): StartRows
 
@@ -54,6 +68,9 @@ interface Person {
 
     /** Deletes the entry under `id`, which says what kind it is. */
     fun remove(logged: Logged<*>)
+
+    /** Ticks a planned lift: it became this entry. */
+    fun planLogged(plan: String, entry: String)
 
     /** This morning's typed HRV, in ms. A second one replaces it. */
     fun morningHrv(ms: Double, date: String = Days.today())

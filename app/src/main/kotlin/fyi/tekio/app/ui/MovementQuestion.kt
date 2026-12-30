@@ -39,7 +39,12 @@ private val corner = RoundedCornerShape(3.dp)
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun MovementQuestion(areas: List<MovementArea>, value: Pattern?, onChange: (Pattern?) -> Unit, timed: Boolean, onTimed: (Boolean) -> Unit) {
+fun MovementQuestion(
+    areas: List<MovementArea>, value: Pattern?, onChange: (Pattern?) -> Unit, timed: Boolean, onTimed: (Boolean) -> Unit,
+    /** Every control a full thumb's height, for the muscle sheet (RFC 0100). */
+    thumb: Boolean = false,
+) {
+    val tall = if (thumb) Modifier.heightIn(min = 44.dp) else Modifier
     var picked by remember { mutableStateOf(areas.find { a -> a.choices.any { it.pattern == value } }?.label) }
     val asks = type(11, Ink.secondary, line = 1.375)
     Column(
@@ -55,14 +60,14 @@ fun MovementQuestion(areas: List<MovementArea>, value: Pattern?, onChange: (Patt
                 Pick(a.label, a.label == picked, {
                     picked = a.label
                     onChange(null)
-                }, Modifier.heightIn(min = 44.dp))
+                }, tall, small = !thumb)
             }
         }
         areas.find { it.label == picked }?.let { area ->
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (pair in area.choices.chunked(2)) {
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        for (c in pair) Movement(c, c.pattern == value, Modifier.weight(1f)) { onChange(if (c.pattern == value) null else c.pattern) }
+                        for (c in pair) Movement(c, c.pattern == value, thumb, Modifier.weight(1f)) { onChange(if (c.pattern == value) null else c.pattern) }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
@@ -71,16 +76,16 @@ fun MovementQuestion(areas: List<MovementArea>, value: Pattern?, onChange: (Patt
         Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Is it counted in reps or held for time?", style = asks)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                for (t in listOf(false, true)) Pick(if (t) "Time" else "Reps", timed == t, { onTimed(t) }, Modifier.heightIn(min = 44.dp))
+                for (t in listOf(false, true)) Pick(if (t) "Time" else "Reps", timed == t, { onTimed(t) }, tall, small = !thumb)
             }
         }
     }
 }
 
 @Composable
-private fun Movement(c: MovementAreaChoicesInner, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun Movement(c: MovementAreaChoicesInner, on: Boolean, thumb: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Column(
-        modifier.fillMaxHeight().heightIn(min = 48.dp).background(if (on) Ink.primary else Ink.card, corner)
+        modifier.fillMaxHeight().heightIn(min = if (thumb) 48.dp else 0.dp).background(if (on) Ink.primary else Ink.card, corner)
             .clickable(role = Role.RadioButton, onClick = onClick).selected(on)
             .framed(if (on) Ink.primary else Ink.edge, corner).padding(horizontal = 8.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.Center,

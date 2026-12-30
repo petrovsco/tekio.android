@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,14 +17,20 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import fyi.tekio.api.Entry
 import fyi.tekio.api.Logged
 import fyi.tekio.api.logged
@@ -33,17 +38,28 @@ import fyi.tekio.api.plain
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.Ask
 import fyi.tekio.client.models.LiftRun
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /** Weights, as the web's WeightsTab prints it. */
 @Composable
 fun WeightsScreen(model: AppModel) {
     val (view, failed) = model.shown(Ask.Weights)
+    // The lift on the chart: the one picked there, or last shown on the form.
+    var charted by rememberSaveable { mutableStateOf<String?>(null) }
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    var form by remember { mutableIntStateOf(0) }
     Column(
-        Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        LogCard(
+            model, onShow = { charted = it }, toTop = { scope.launch { scroll.animateScrollTo(form) } },
+            Modifier.zIndex(1f).onPlaced { form = it.positionInParent().y.roundToInt() },
+        )
         val exercises = view?.exercises.orEmpty()
-        if (exercises.isNotEmpty()) Progress(model, exercises)
+        if (exercises.isNotEmpty()) Progress(model, exercises, charted) { charted = it }
         Card(Modifier) {
             Column(Modifier.padding(10.dp)) {
                 CardTitle("Recent")
@@ -63,8 +79,7 @@ private enum class Metric(val chip: String, val says: String, val unit: String) 
 }
 
 @Composable
-private fun Progress(model: AppModel, exercises: List<String>) {
-    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+private fun Progress(model: AppModel, exercises: List<String>, picked: String?, onPick: (String) -> Unit) {
     var chosen by rememberSaveable { mutableStateOf(Metric.MaxKg) }
     val exercise = picked?.takeIf { it in exercises } ?: exercises.first()
     val ask = Ask.Lift(exercise)
@@ -79,7 +94,7 @@ private fun Progress(model: AppModel, exercises: List<String>) {
                     for (m in listOf(Metric.MaxKg, Metric.Volume)) Pick(m.chip, m == metric, { chosen = m }, small = true)
                 }
             }
-            SelectField("Exercise", exercise, exercises, { it }, { picked = it }, Modifier.padding(bottom = 12.dp), bare = true)
+            SelectField("Exercise", exercise, exercises, { it }, onPick, Modifier.padding(bottom = 12.dp), bare = true)
             if (lift != null) {
                 val points = lift.progress.points.map {
                     it.label to when (metric) {

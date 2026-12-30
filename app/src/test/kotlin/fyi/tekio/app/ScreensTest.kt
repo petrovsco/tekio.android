@@ -15,23 +15,28 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import fyi.tekio.api.BodyMap
+import fyi.tekio.api.DraftLift
+import fyi.tekio.api.DraftSet
 import fyi.tekio.api.Entry
 import fyi.tekio.api.KeyStore
+import fyi.tekio.api.LogDraft
 import fyi.tekio.api.Logged
 import fyi.tekio.api.MemoryKeyStore
 import fyi.tekio.api.NoAnswer
 import fyi.tekio.api.Person
 import fyi.tekio.api.Refused
+import fyi.tekio.api.SetText
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.logged
-import fyi.tekio.app.ui.gridlines
 import fyi.tekio.app.ui.App
+import fyi.tekio.app.ui.gridlines
 import fyi.tekio.client.models.BodyweightEntry
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.DonationEntry
@@ -41,11 +46,18 @@ import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.MovementAreaChoicesInner
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.PlannedExercise
 import fyi.tekio.client.models.SleepEntry
 import fyi.tekio.client.models.StartRows
+import fyi.tekio.client.models.WeightEntry
+import java.io.File
+import java.io.IOException
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
+import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -56,9 +68,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.File
-import java.io.IOException
-import java.time.LocalDate
 
 // Every screen, drawn off the phone from the invented views in fixtures/ and
 // written to app/build/shots, and the few flows that are the app's own.
@@ -75,7 +84,7 @@ class ScreensTest {
 
     /** The app as opened, on a phone that remembers `keys`. */
     private fun open(keys: KeyStore = MemoryKeyStore(), sample: Person? = null): AppModel {
-        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), sample, Dispatchers.Unconfined)
+        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), sample, io = Dispatchers.Unconfined)
         compose.setContent { App(model) }
         compose.runOnIdle { model.opened() }
         return model
@@ -211,23 +220,30 @@ class ScreensTest {
     private inner class Log(on: Person = sample("home")) : Person by on {
         val sent = mutableListOf<Any>()
         var refuses: String? = null
+        private var made = 0
         private fun day(ago: Long) = LocalDate.now().minusDays(ago).toString()
-        private val rows = on.rows().copy(
+        private var rows = on.rows().copy(
             sauna = listOf(ExposureBout(day(0), 15.0, "sa1", tempC = 80.0)),
             cold = emptyList(),
             sleep = listOf(SleepEntry(day(0), 7.2, "sl1", quality = 4, score = 81.0, scoreQualifier = "GOOD"), SleepEntry(day(1), 6.5, "sl2")),
             bodyweight = listOf(BodyweightEntry(day(2), 72.5, "bw1"), BodyweightEntry(day(9), 72.9, "bw2")),
             donations = listOf(DonationEntry(day(1), DonationEntry.Type.FULL_BLOOD, "do1")),
         )
-        private fun <T> write(what: Any, id: T): T {
+        private fun <T> write(what: Any, id: () -> T): T {
             refuses?.let { throw Refused(it) }
             sent += what
-            return id
+            return id()
         }
+        private fun write(what: Any, nothing: Unit) = write(what) { nothing }
         override fun rows() = rows
-        override fun add(entry: Entry) = write(entry, "new")
+        // A lift's entry is really there afterwards: the form asks.
+        override fun add(entry: Entry): String = write(entry) { "new${++made}" }.also { id ->
+            if (entry is Entry.Lift) rows = rows.copy(weights = listOf(WeightEntry(id, entry.date, entry.exercise, entry.sets, entry.supersetId)) + rows.weights)
+        }
         override fun edit(id: String, entry: Entry) = write(id to entry, Unit)
-        override fun remove(logged: Logged<*>) = write("remove ${logged.id}", Unit)
+        override fun remove(logged: Logged<*>) = write("remove ${logged.id}", Unit).also { rows = rows.copy(weights = rows.weights.filter { it.id != logged.id }) }
+        override fun planLogged(plan: String, entry: String) = write("$plan is $entry", Unit)
+        fun plans(vararg of: PlannedExercise) = apply { rows = rows.copy(plans = of.toList()) }
         override fun morningHrv(ms: Double, date: String) = write(ms, Unit)
         override fun checkIn(answers: CheckInAnswers, date: String) = write(answers, Unit)
     }
@@ -249,7 +265,7 @@ class ScreensTest {
         compose.onNodeWithText("Sauna 20 min saved").assertIsDisplayed()
         shot("log-saved")
         compose.onNodeWithText("Undo").performClick()
-        assertEquals("remove new", log.sent.last())
+        assertEquals("remove new1", log.sent.last())
         compose.onNodeWithText("Sauna 20 min saved").assertDoesNotExist()
         tap("COLD")
         compose.onNodeWithText("Log 3 min cold").assertIsDisplayed()
@@ -393,7 +409,7 @@ class ScreensTest {
         compose.onNodeWithText("Bench Press: 3 sets saved").assertIsDisplayed()
         shot("lift-saved")
         compose.onNodeWithText("Undo").performClick()
-        assertEquals("remove new", log.sent.last())
+        assertEquals("remove new1", log.sent.last())
         compose.onNodeWithText("Done").performClick()
         compose.onNodeWithText("WHAT FED IT").assertExists()
     }
@@ -487,6 +503,240 @@ class ScreensTest {
         shot("weights-open")
         compose.onNodeWithText("Show less").performScrollTo().performClick()
         compose.onNodeWithText("Show 11 more").assertExists()
+    }
+
+    private fun logForm(log: Log = Log()): Pair<AppModel, Log> {
+        val model = around(log)
+        compose.runOnIdle { model.go(Tab.Weights) }
+        return model to log
+    }
+    private fun name(typed: String) = compose.onNodeWithContentDescription("Exercise").run {
+        performTextReplacement(typed)
+        performImeAction()
+    }
+    private fun tick(set: Int) = compose.onNodeWithContentDescription("Save set $set").performScrollTo().performClick()
+    private fun bench(vararg reps: Int, kg: Double = 60.0) = Entry.Lift(today, "Bench Press", reps.map { LiftSet(kg, it.toDouble()) })
+
+    @Test @Config(qualifiers = "w412dp-h1060dp-420dpi")
+    fun `a lift is picked, logged set by set and finished`() {
+        val (model, log) = logForm()
+        compose.onNodeWithContentDescription("Exercise").run {
+            performClick()
+            performTextReplacement("pre")
+        }
+        shot("form-suggest")
+        // The list is drawn over the log's own rows, so it comes after them.
+        compose.onAllNodesWithText("Bench Press").onLast().performClick()
+        compose.waitForIdle()
+        // It starts from its last session.
+        assertEquals(List(4) { SetText("60", "8") }, model.log.draft.lift.texts)
+        compose.onNodeWithText("Last (yesterday): 60kg×8 · 60kg×8 · 60kg×8 · 60kg×8").assertExists()
+        shot("form-filled")
+        compose.onNodeWithText("Save exercise").assertExists()
+
+        tick(1)
+        assertEquals(listOf<Any>(bench(8)), log.sent)
+        // In the log: its name and its day are settled, and its row can only come back out.
+        compose.onNodeWithContentDescription("Exercise").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Set 1 saved. Tap to take it out of the log").assertExists()
+        compose.onNodeWithContentDescription("Remove set 1").assertDoesNotExist()
+        compose.onNodeWithText("Finish exercise").assertExists()
+        compose.onNodeWithContentDescription("Bench Press, set 2 reps").performTextReplacement("9")
+        compose.onNodeWithText("PERSONAL BEST").assertExists()
+        tick(2)
+        assertEquals("new1" to bench(8, 9), log.sent.last())
+        shot("form-ticked")
+        compose.onNodeWithContentDescription("Set 1 saved. Tap to take it out of the log").performClick()
+        assertEquals("new1" to bench(9), log.sent.last())
+        tick(1)
+        tick(3)
+        compose.onNodeWithText("Finish Bench Press?").assertDoesNotExist()
+        tick(4)
+        compose.onNodeWithText("Finish Bench Press?").assertIsDisplayed()
+        shot("form-finish")
+        compose.onNodeWithText("Not yet").performClick()
+        compose.onNodeWithText("Finish Bench Press?").assertDoesNotExist()
+        val writes = log.sent.size
+        compose.onNodeWithText("Finish exercise").performClick()
+        // Every set is in the log already, so finishing writes nothing.
+        assertEquals(writes, log.sent.size)
+        compose.onNodeWithText("Exercise saved!").assertIsDisplayed()
+        assertTrue(model.log.draft.empty)
+    }
+
+    @Test fun `a refused tick goes back, and what was typed stays`() {
+        val (model, log) = logForm()
+        tick(1)
+        compose.onNodeWithText("Pick an exercise first.").assertIsDisplayed()
+        name("Bench Press")
+        tick(1)
+        compose.onNodeWithText("Enter weight and reps for set 1 first.").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Bench Press, set 1 weight").performTextReplacement("62,5")
+        compose.onNodeWithContentDescription("Bench Press, set 1 reps").performTextReplacement("6")
+        log.refuses = "Not today."
+        tick(1)
+        compose.onNodeWithText("Not today.").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Save set 1").assertExists()
+        compose.onNodeWithContentDescription("Exercise").assertExists()
+        assertEquals(listOf(SetText("62,5", "6")), model.log.draft.lift.texts)
+        log.refuses = null
+        tick(1)
+        assertEquals(listOf<Any>(bench(6, kg = 62.5)), log.sent)
+        // Taking the only set out takes the entry with it.
+        compose.onNodeWithText("Not yet").performClick()
+        compose.onNodeWithContentDescription("Set 1 saved. Tap to take it out of the log").performScrollTo().performClick()
+        assertEquals("remove new1", log.sent.last())
+        compose.onNodeWithContentDescription("Exercise").assertExists()
+    }
+
+    @Test fun `Finish asks about the sets nobody ticked`() {
+        val (model, log) = logForm()
+        compose.runOnIdle { model.log.pick("Bench Press") }
+        tick(1)
+        compose.onNodeWithText("Finish exercise").performScrollTo().performClick()
+        compose.onNodeWithText("3 sets aren’t ticked: Bench Press sets 2, 3, 4. Log them as done?").assertIsDisplayed()
+        shot("form-unticked")
+        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Finish exercise").performClick()
+        compose.onNodeWithText("Log all").performClick()
+        assertEquals("new1" to bench(8, 8, 8, 8), log.sent.last())
+        assertTrue(model.log.draft.empty)
+
+        // Only the ticked ones: nothing more is written.
+        compose.runOnIdle { model.log.pick("Bench Press") }
+        tick(2)
+        val writes = log.sent.size
+        compose.onNodeWithText("Finish exercise").performScrollTo().performClick()
+        compose.onNodeWithText("Only ticked").performClick()
+        assertEquals(writes, log.sent.size)
+        assertTrue(model.log.draft.empty)
+    }
+
+    @Test @Config(qualifiers = "w412dp-h1060dp-420dpi")
+    fun `a superset is logged side by side and finished as one`() {
+        val plan = { id: String, name: String, kg: Double -> PlannedExercise(today, name, List(2) { LiftSet(kg, 10.0) }, id, supersetId = "s1") }
+        val (model, log) = logForm(Log().plans(plan("p1", "Lat Pulldown", 55.0), plan("p2", "Leg Curl", 40.0)))
+        compose.runOnIdle { model.log.logTogether(model.rows!!.plans.first()) }
+        compose.onNodeWithText("SUPERSET").assertExists()
+        compose.onNodeWithText("Save superset").assertExists()
+        shot("form-superset")
+        tick(1)
+        assertEquals(listOf(Entry.Lift(today, "Lat Pulldown", listOf(LiftSet(55.0, 10.0)), "s1"), "p1 is new1"), log.sent)
+        tick(2)
+        // One of the two is done; the question waits for the other.
+        compose.onNodeWithText("Finish the superset?").assertDoesNotExist()
+        compose.onNodeWithText("Leg Curl").performScrollTo().performClick()
+        tick(1)
+        tick(2)
+        compose.onNodeWithText("Every set of Lat Pulldown and Leg Curl is ticked.").assertIsDisplayed()
+        compose.onNodeWithText("Finish").performClick()
+        compose.onNodeWithText("2 exercises saved!").assertIsDisplayed()
+        assertTrue(model.log.draft.empty)
+    }
+
+    @Test @Config(qualifiers = "w412dp-h1060dp-420dpi")
+    fun `a new lift is asked its movement, and joins another on the form`() {
+        val (model, log) = logForm()
+        name("Zercher Hold")
+        compose.onNodeWithText("NEW EXERCISE").assertExists()
+        compose.onNodeWithText("Legs").performClick()
+        compose.onNodeWithText("Squat").performClick()
+        compose.onNodeWithText("Time").performClick()
+        compose.onNodeWithText("SECONDS").assertExists()
+        shot("form-new")
+        compose.onNodeWithContentDescription("Zercher Hold, set 1 seconds").performTextReplacement("30")
+        compose.onNodeWithText("+ Exercise").performClick()
+        name("Back Squat")
+        compose.onNodeWithContentDescription("Back Squat, set 1 weight").performTextReplacement("90")
+        compose.onNodeWithContentDescription("Back Squat, set 1 reps").performTextReplacement("5")
+        compose.onNodeWithText("Save 2 exercises").assertExists()
+        compose.onNodeWithText("Estimate 1RM").performClick()
+        shot("form-two")
+        compose.onNodeWithText("Save this one").performClick()
+        assertEquals(listOf<Any>(Entry.Lift(today, "Back Squat", listOf(LiftSet(90.0, 5.0)))), log.sent)
+        compose.onNodeWithText("Save exercise").performScrollTo().performClick()
+        assertEquals(Entry.Lift(today, "Zercher Hold", listOf(LiftSet(0.0, 1.0, 30.0)), pattern = MovementAreaChoicesInner.Pattern.SQUAT), log.sent.last())
+        assertTrue(model.log.draft.empty)
+    }
+
+    @Test fun `a one-rep max is said only of a set taken to failure`() {
+        val (model, _) = logForm()
+        compose.runOnIdle { model.log.pick("Back Squat") }
+        compose.onNodeWithText("Estimate 1RM").performScrollTo().performClick()
+        compose.onNodeWithText("Yes").performClick()
+        compose.onNodeWithText("≈102.5 kg").performScrollTo().assertIsDisplayed()
+        shot("form-max")
+        // Other numbers are another question.
+        compose.onNodeWithContentDescription("Back Squat, set 1 reps").performTextReplacement("4")
+        compose.onNodeWithText("Estimate 1RM").performScrollTo().performClick()
+        compose.onNodeWithText("No").performClick()
+        compose.onNodeWithText("≈102.5 kg").assertDoesNotExist()
+        compose.onNodeWithText("failure", substring = true).assertExists()
+    }
+
+    @Test fun `a lift leaves the form when asked twice, and its ticked sets stay`() {
+        val (model, log) = logForm()
+        compose.runOnIdle { model.log.pick("Bench Press") }
+        tick(1)
+        compose.onNodeWithContentDescription("Remove Bench Press").performScrollTo().performClick()
+        compose.onNodeWithText("Its logged set stays in your log, dated today. The 3 unticked sets are dropped.").assertIsDisplayed()
+        shot("form-drop")
+        compose.onNodeWithText("Cancel").performClick()
+        assertFalse(model.log.draft.empty)
+        compose.onNodeWithContentDescription("Remove Bench Press").performClick()
+        compose.onNodeWithText("Remove").performClick()
+        assertTrue(model.log.draft.empty)
+        assertEquals(1, log.sent.size)
+
+        // Deleted from the log itself, a lift on the form starts over.
+        compose.runOnIdle { model.log.pick("Bench Press") }
+        tick(1)
+        compose.runOnIdle { model.write({ it.remove(Logged("new2", bench(8))) }) }
+        compose.onNodeWithContentDescription("Save set 1").assertExists()
+        compose.onNodeWithContentDescription("Exercise").assertExists()
+    }
+
+    @Test fun `an unticked set is dragged by its number`() {
+        val (model, _) = logForm()
+        name("Bench Press")
+        val rows = listOf("50" to "10", "60" to "8", "70" to "6")
+        rows.forEachIndexed { i, (kg, reps) ->
+            if (i > 0) compose.onNodeWithText("+ Add set").performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Bench Press, set ${i + 1} weight").performTextReplacement(kg)
+            compose.onNodeWithContentDescription("Bench Press, set ${i + 1} reps").performTextReplacement(reps)
+        }
+        val grip = compose.onNodeWithContentDescription("Move set 1")
+        val row = compose.onNodeWithContentDescription("Move set 2").fetchSemanticsNode().positionInRoot.y - grip.fetchSemanticsNode().positionInRoot.y
+        grip.performTouchInput {
+            down(center)
+            advanceEventTime(300)
+            moveBy(Offset(0f, row))
+            moveBy(Offset(0f, row * 0.8f))
+        }
+        shot("form-drag")
+        grip.performTouchInput { up() }
+        assertEquals(listOf("60", "70", "50"), model.log.draft.lift.texts.map { it.weight })
+    }
+
+    @Test fun `a half-typed form outlives the app, and a sign-out ends it`() {
+        val store = object : DraftStore {
+            var kept: String? = LogDraft("2026-12-27", listOf(DraftLift(name = "Sled Drag", sets = listOf(DraftSet(SetText("80", "")))))).kept("someone@example.com")
+            override fun read() = kept
+            override fun write(draft: String?) { kept = draft }
+        }
+        val keys = MemoryKeyStore("session-1").apply { email = "someone@example.com" }
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest) =
+                MockResponse.Builder().code(if (request.url.encodedPath.startsWith("/api/auth")) 204 else 500).build()
+        }
+        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), null, store, Dispatchers.Unconfined)
+        assertEquals("Sled Drag", model.log.draft.lift.name)
+        model.log.type(0, SetText("80", "12"))
+        assertEquals("12", LogDraft.read(store.kept, "someone@example.com").lift.texts.single().count)
+        model.signOut()
+        compose.waitUntil { !model.signedIn }
+        assertEquals(null, store.kept)
+        assertTrue(model.log.draft.empty)
     }
 
     /** What recharts' own getNiceTickValues answers for the same ranges. */

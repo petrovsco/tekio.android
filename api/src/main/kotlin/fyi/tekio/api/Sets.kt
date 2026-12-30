@@ -1,12 +1,14 @@
 package fyi.tekio.api
 
 import fyi.tekio.client.models.LiftSet
+import kotlinx.serialization.Serializable
 
 // Sets while they are typed. The API refuses an impossible set itself; this
 // says so on the form, before anything is sent.
 
 /** A set as a form holds it: text, so a half-typed "6" survives a keystroke.
  *  `count` is the reps, or on a hold its seconds (RFC 0107). */
+@Serializable
 data class SetText(val weight: String = "", val count: String = "") {
     /** Filled in enough to save. A hold's added load may be left empty: an
      *  empty one is bodyweight. */
@@ -59,3 +61,12 @@ fun List<SetText>.problem(timed: Boolean): String? = withIndex().firstNotNullOfO
 
 /** The sets a form would store: the filled rows. */
 fun List<SetText>.sets(timed: Boolean): List<LiftSet> = filter { it.filled(timed) }.map { it.toSet(timed) }
+
+/** Whether a set is a personal best: none of the lift's best ones matched it
+ *  at its load and its reps, or on a hold at its load and its seconds. A hold
+ *  counts at bodyweight; a set of reps has to carry something. */
+fun LiftSet.beats(bests: List<LiftSet>): Boolean {
+    fun count(s: LiftSet) = s.seconds ?: s.reps
+    if (problem() != null || (!timed && weight <= 0)) return false
+    return bests.none { it.timed == timed && count(it) >= count(this) && it.weight >= weight }
+}

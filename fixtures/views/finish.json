@@ -1,0 +1,292 @@
+{
+ "date": "2026-12-28",
+ "change": {
+  "maps": [
+   {
+    "label": "Before",
+    "zones": [
+     {
+      "muscle": "Upper Back / Traps",
+      "step": 0,
+      "recovering": false,
+      "pick": "Upper Back / Traps"
+     },
+     {
+      "muscle": "Anterior Deltoid",
+      "step": 1,
+      "recovering": true,
+      "pick": "Anterior Deltoid"
+     },
+     {
+      "muscle": "Lateral Deltoid",
+      "step": 3,
+      "recovering": false,
+      "pick": "Lateral Deltoid"
+     },
+     {
+      "muscle": "Chest",
+      "step": 1,
+      "recovering": true,
+      "pick": "Chest"
+     },
+     {
+      "muscle": "Biceps",
+      "step": 2,
+      "recovering": false,
+      "pick": "Biceps"
+     },
+     {
+      "muscle": "Forearms",
+      "step": 0,
+      "recovering": false,
+      "pick": "Forearms"
+     },
+     {
+      "muscle": "Obliques",
+      "step": 0,
+      "recovering": false,
+      "pick": "Obliques"
+     },
+     {
+      "muscle": "Rectus Abdominis",
+      "step": 0,
+      "recovering": false,
+      "pick": "Rectus Abdominis"
+     },
+     {
+      "muscle": "Hip Flexors",
+      "step": 0,
+      "recovering": false,
+      "pick": "Hip Flexors"
+     },
+     {
+      "muscle": "Quadriceps",
+      "step": 1,
+      "recovering": false,
+      "pick": "Quadriceps"
+     },
+     {
+      "muscle": "Adductors",
+      "step": 1,
+      "recovering": false,
+      "pick": "Adductors"
+     },
+     {
+      "muscle": "Calves",
+      "step": 0,
+      "recovering": false,
+      "pick": "Calves"
+     },
+     {
+      "muscle": "Lats",
+      "step": 3,
+      "recovering": false,
+      "pick": "Lats"
+     },
+     {
+      "muscle": "Rhomboids",
+      "step": 0,
+      "recovering": false,
+      "pick": "Rhomboids"
+     },
+     {
+      "muscle": "Rotator Cuff",
+      "step": 0,
+      "recovering": false,
+      "pick": "Rotator Cuff"
+     },
+     {
+      "muscle": "Posterior Deltoid",
+      "step": 0,
+      "recovering": false,
+      "pick": "Posterior Deltoid"
+     },
+     {
+      "muscle": "Triceps",
+      "step": 1,
+      "recovering": true,
+      "pick": "Triceps"
+     },
+     {
+      "muscle": "Erectors",
+      "step": 0,
+      "recovering": false,
+      "pick": "Erectors"
+     },
+     {
+      "muscle": "Glutes",
+      "step": 1,
+      "recovering": false,
+      "pick": "Glutes"
+     },
+     {
+      "muscle": "Hamstrings",
+      "step": 1,
+      "recovering": false,
+      "pick": "Hamstrings"
+     }
+    ]
+   },
+   {
+    "label": "After",
+    "zones": [
+     {
+      "muscle": "Upper Back / Traps",
+      "step": 0,
+      "recovering": false,
+      "pick": "Upper Back / Traps"
+     },
+     {
+      "muscle": "Anterior Deltoid",
+      "step": 1,
+      "recovering": true,
+      "pick": "Anterior Deltoid"
+     },
+     {
+      "muscle": "Lateral Deltoid",
+      "step": 3,
+      "recovering": false,
+      "pick": "Lateral Deltoid"
+     },
+     {
+      "muscle": "Chest",
+      "step": 2,
+      "recovering": true,
+      "pick": "Chest"
+     },
+     {
+      "muscle": "Biceps",
+      "step": 2,
+      "recovering": false,
+      "pick": "Biceps"
+     },
+     {
+      "muscle": "Forearms",
+      "step": 0,
+      "recovering": false,
+      "pick": "Forearms"
+     },
+     {
+      "muscle": "Obliques",
+      "step": 0,
+      "recovering": false,
+      "pick": "Obliques"
+     },
+     {
+      "muscle": "Rectus Abdominis",
+      "step": 0,
+      "recovering": false,
+      "pick": "Rectus Abdominis"
+     },
+     {
+      "muscle": "Hip Flexors",
+      "step": 0,
+      "recovering": false,
+      "pick": "Hip Flexors"
+     },
+     {
+      "muscle": "Quadriceps",
+      "step": 1,
+      "recovering": false,
+      "pick": "Quadriceps"
+     },
+     {
+      "muscle": "Adductors",
+      "step": 1,
+      "recovering": false,
+      "pick": "Adductors"
+     },
+     {
+      "muscle": "Calves",
+      "step": 0,
+      "recovering": false,
+      "pick": "Calves"
+     },
+     {
+      "muscle": "Lats",
+      "step": 3,
+      "recovering": false,
+      "pick": "Lats"
+     },
+     {
+      "muscle": "Rhomboids",
+      "step": 0,
+      "recovering": false,
+      "pick": "Rhomboids"
+     },
+     {
+      "muscle": "Rotator Cuff",
+      "step": 0,
+      "recovering": false,
+      "pick": "Rotator Cuff"
+     },
+     {
+      "muscle": "Posterior Deltoid",
+      "step": 0,
+      "recovering": false,
+      "pick": "Posterior Deltoid"
+     },
+     {
+      "muscle": "Triceps",
+      "step": 1,
+      "recovering": true,
+      "pick": "Triceps"
+     },
+     {
+      "muscle": "Erectors",
+      "step": 0,
+      "recovering": false,
+      "pick": "Erectors"
+     },
+     {
+      "muscle": "Glutes",
+      "step": 1,
+      "recovering": false,
+      "pick": "Glutes"
+     },
+     {
+      "muscle": "Hamstrings",
+      "step": 1,
+      "recovering": false,
+      "pick": "Hamstrings"
+     }
+    ]
+   }
+  ],
+  "trained": [
+   "Chest",
+   "Anterior Deltoid",
+   "Triceps"
+  ],
+  "caption": "Sets in the last 14 days. Target is 20.",
+  "rows": [
+   {
+    "muscle": "CHEST",
+    "before": "4",
+    "after": "8"
+   },
+   {
+    "muscle": "ANT DELT",
+    "before": "2",
+    "after": "4"
+   },
+   {
+    "muscle": "TRICEPS",
+    "before": "2",
+    "after": "4"
+   }
+  ],
+  "mix": [
+   {
+    "label": "This exercise",
+    "mostly": "hypertrophy",
+    "count": "4 of 4 sets"
+   },
+   {
+    "label": "Last 14 days",
+    "mostly": "hypertrophy",
+    "count": "56 of 56 sets"
+   }
+  ]
+ }
+}

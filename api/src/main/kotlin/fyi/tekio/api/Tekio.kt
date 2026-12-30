@@ -1,34 +1,40 @@
 package fyi.tekio.api
 
 import fyi.tekio.client.apis.DefaultApi
+import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.apis.SignInApi
 import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
 import fyi.tekio.client.models.ApiDonationsPostRequest
+import fyi.tekio.client.models.ApiPlansLiftsIdLoggedPutRequest
 import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
 import fyi.tekio.client.models.ApiSaunaPostRequest
 import fyi.tekio.client.models.ApiSleepPostRequest
 import fyi.tekio.client.models.ApiWeightsIdPatchRequest
 import fyi.tekio.client.models.ApiWeightsPostRequest
+import fyi.tekio.client.models.AskFinishViewRequest
+import fyi.tekio.client.models.AskOneRepMaxRequest
 import fyi.tekio.client.models.CheckInAnswers
+import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
-import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
+import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeightsView
+import java.util.UUID
+import java.util.concurrent.TimeUnit
 import kotlinx.serialization.builtins.nullable
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import java.util.UUID
-import java.util.concurrent.TimeUnit
 
 /**
  * The app's one door to the API (RFC 0096). Every read the app draws comes
@@ -131,6 +137,8 @@ class Tekio(
 
     override fun weights(date: String): WeightsView = authed { api.getWeightsView(date) }
     override fun lift(exercise: String, entry: String?, date: String): LiftView = authed { api.getLiftView(date, exercise, entry) }
+    override fun oneRepMax(sets: List<LiftSet>): OneRepMax? = authed { api.askOneRepMax(AskOneRepMaxRequest(sets)).oneRepMax }
+    override fun finish(lifts: List<FinishLift>, date: String): FinishView = authed { api.askFinishView(AskFinishViewRequest(date, lifts)) }
 
     override fun rows(): StartRows = authed { api.apiStartGet() }
 
@@ -165,6 +173,8 @@ class Tekio(
             is Entry.Donation -> api.apiDonationsIdDelete(id)
         }
     }
+
+    override fun planLogged(plan: String, entry: String) = authed { api.apiPlansLiftsIdLoggedPut(plan, ApiPlansLiftsIdLoggedPutRequest(entry)) }
 
     override fun morningHrv(ms: Double, date: String) {
         authed { api.apiReadinessDateMorningHrvPut(date, ApiReadinessDateMorningHrvPutRequest(ms)) }

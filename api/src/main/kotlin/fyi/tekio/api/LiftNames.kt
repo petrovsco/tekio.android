@@ -24,6 +24,9 @@ class LiftNames(view: LiftsView) {
     /** A name whose movement nobody has said yet, so the app asks (RFC 0074). */
     fun unknown(typed: String): Boolean = find(typed).let { it == null || it.from == LiftName.From.FILE || it.from == LiftName.From.NAMED }
 
+    /** A name nothing is on file for, muscles or movement: the log form asks. */
+    fun isNew(typed: String): Boolean = find(typed).let { it == null || it.from == LiftName.From.NAMED }
+
     /** Whether a lift is found by `key`, a [nameKey] of what was typed so far:
      *  by its name or by any of its spellings. */
     fun matches(name: String, key: String): Boolean =
@@ -33,4 +36,28 @@ class LiftNames(view: LiftsView) {
      *  the catalogue's. */
     val searchable: List<LiftName> =
         lifts.filter { it.from == LiftName.From.LOG || it.from == LiftName.From.CATALOGUE }.sortedBy { it.name.lowercase() }
+
+    /** What the log form's picker offers, in the API's order. */
+    val offered: List<LiftName> = lifts.filter { it.from != LiftName.From.SPELLING && it.from != LiftName.From.NAMED }
+
+    /** One row under the form's name field, and the spelling that found it. */
+    data class Match(val name: String, val via: String? = null)
+
+    /** The first lifts that what was typed so far could still become. */
+    fun suggest(typed: String): List<Match> {
+        val key = nameKey(typed)
+        return offered.asSequence().filter { it.name != typed }.mapNotNull { l ->
+            val own = nameKey(l.name)
+            if (key in own) return@mapNotNull Match(l.name)
+            val via = l.spellings.find { key in nameKey(it) } ?: return@mapNotNull null
+            // The spelling is there to explain a row that would look like a
+            // guess; a plural or a suffix explains nothing.
+            val said = nameKey(via)
+            Match(l.name, via.takeUnless { said.startsWith(own) || own.startsWith(said) })
+        }.take(SUGGESTED).toList()
+    }
+
+    private companion object {
+        const val SUGGESTED = 8
+    }
 }

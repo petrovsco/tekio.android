@@ -138,6 +138,29 @@ class TekioTest {
         assertNull(server.takeRequest().url.queryParameter("entry"))
     }
 
+    @Test fun `the form's own questions carry its sets`() {
+        val tekio = tekio(MemoryKeyStore("session-1"))
+        val sets = listOf(LiftSet(90.0, 5.0))
+        answer("""{"oneRepMax":{"label":"Est. 1RM","value":"≈102.5 kg","note":"Brzycki"}}""")
+        assertEquals("≈102.5 kg", tekio.oneRepMax(sets)!!.value)
+        assertEquals("""{"sets":[{"weight":90.0,"reps":5.0}]}""", server.takeRequest().body!!.utf8())
+        answer("""{"oneRepMax":null}""")
+        assertNull(tekio.oneRepMax(emptyList()))
+        server.takeRequest()
+        answer(javaClass.getResource("/views/finish.json")!!.readText())
+        assertEquals("CHEST", tekio.finish(listOf(FinishLift("2026-12-28", "Bench Press", sets, "e1")), "2026-12-28").change!!.rows.first().muscle)
+        assertEquals(
+            """{"date":"2026-12-28","lifts":[{"date":"2026-12-28","exercise":"Bench Press","sets":[{"weight":90.0,"reps":5.0}],"id":"e1"}]}""",
+            server.takeRequest().body!!.utf8(),
+        )
+        answer("""{"date":"2026-12-28","change":null}""")
+        assertNull(tekio.finish(listOf(FinishLift("2026-12-28", "Sled Drag", sets)), "2026-12-28").change)
+        server.takeRequest()
+        answer("", 204)
+        tekio.planLogged("p1", "e1")
+        assertEquals("PUT /api/plans/lifts/p1/logged", server.takeRequest().run { "$method ${url.encodedPath}" })
+    }
+
     @Test fun `a log is written to its own route, and an empty field is left out of it`() {
         val tekio = tekio(MemoryKeyStore("session-1"))
         answer("""{"id":"c1","date":"2026-12-28","duration":3}""")
@@ -370,6 +393,63 @@ class SharedTest {
             SetText("-5", "8") to "Weight must be a number of 0 or more.", SetText("6-", "8") to "Weight must be a number of 0 or more.",
         )) assertEquals("Set 2: $why", listOf(rows[0], row).problem(false))
         assertEquals("Set 1: Seconds must be a whole number.", listOf(SetText("", "0.5")).problem(true))
+    }
+
+    @Test fun `a set beats the lift's best ones, or it does not`() {
+        val bests = listOf(LiftSet(60.0, 8.0), LiftSet(70.0, 3.0), LiftSet(0.0, 1.0, 60.0))
+        for ((set, best) in mapOf(
+            LiftSet(60.0, 8.0) to false, LiftSet(60.0, 9.0) to true, LiftSet(62.5, 3.0) to false, LiftSet(62.5, 8.0) to true, LiftSet(0.0, 30.0) to false,
+            LiftSet(0.0, 1.0, 60.0) to false, LiftSet(0.0, 1.0, 61.0) to true, LiftSet(5.0, 1.0, 20.0) to true, LiftSet(60.0, 8.5) to false,
+        )) assertEquals(set.words(), best, set.beats(bests))
+        assertTrue(LiftSet(20.0, 5.0).beats(emptyList()))
+    }
+
+    @Test fun `a half-filled form waits on the device for the one who typed it`() {
+        val sets = listOf(DraftSet(SetText("60", "8"), ticked = true, logged = true), DraftSet(SetText("60", "8"), ticked = true), DraftSet(SetText("60")))
+        val form = LogDraft("2026-12-27", listOf(DraftLift(name = "Bench Press", sets = sets, entryId = "e1"), DraftLift(name = "Plank", timed = true))).show(1)
+        val back = LogDraft.read(form.kept("someone@example.com"), "someone@example.com")
+        assertEquals("Plank", back.lift.name)
+        assertEquals("2026-12-27", back.date)
+        // A tick whose write never landed is not in the log, whatever the screen said.
+        assertEquals(listOf(true, false, false), back.lifts[0].sets.map { it.ticked })
+        assertEquals(form.lifts[0].texts, back.lifts[0].texts)
+        assertTrue(LogDraft.read(form.kept("someone@example.com"), "somebody.else@example.com").empty)
+        assertTrue(LogDraft.read("{not a draft", "someone@example.com").empty)
+        assertNull(LogDraft("2026-12-27").kept("someone@example.com"))
+    }
+
+    @Test fun `a form's rows and lifts keep what is theirs`() {
+        val lift = DraftLift(name = "Bench Press").type(0, SetText("60", "8")).more().type(1, SetText("62.5", "6")).tick(0)
+        assertEquals("62.5", lift.more().texts.last().weight)
+        assertEquals(listOf("62.5", "60"), lift.move(1, 0).texts.map { it.weight })
+        // The tick moves with its row.
+        assertEquals(listOf(false, true), lift.move(1, 0).sets.map { it.ticked })
+        assertEquals(listOf(true, false), lift.landed("e1", setOf(lift.sets[0].id)).tick(1).back().sets.map { it.ticked })
+        assertFalse(lift.landed("e1", setOf(lift.sets[0].id)).gone().saved)
+
+        val two = LogDraft("2026-12-28", listOf(lift)).addLift()
+        assertEquals("", two.lift.name)
+        // One empty lift is enough, and dropping the last one leaves an empty form.
+        assertEquals(two.lifts, two.show(0).addLift().lifts)
+        assertEquals(1, two.show(0).addLift().active)
+        assertEquals("Bench Press", two.drop(two.lift.id).lift.name)
+        assertTrue(two.drop(two.lifts[1].id).drop(lift.id).empty)
+        assertFalse(two.together)
+    }
+
+    @Test fun `a picker offers what the typed text could still become`() {
+        val lifts = LiftNames(LiftsView("2026-12-28", listOf(
+            LiftName("Bench Press", listOf("Flat Bench", "Bench Presses"), false, LiftName.From.LOG),
+            LiftName("Kettlebell Swing", listOf("KB Swing"), false, LiftName.From.CATALOGUE),
+            LiftName("Press-up", listOf("Push-up"), false, LiftName.From.SPELLING),
+            LiftName("Sled Drag", emptyList(), false, LiftName.From.NAMED),
+        ), emptyList()))
+        assertEquals(listOf(LiftNames.Match("Bench Press")), lifts.suggest("press"))
+        assertEquals(listOf(LiftNames.Match("Kettlebell Swing", "KB Swing")), lifts.suggest("kb-sw"))
+        assertEquals(listOf(LiftNames.Match("Bench Press")), lifts.suggest("bench presses"))
+        assertEquals(emptyList<LiftNames.Match>(), lifts.suggest("Bench Press"))
+        assertTrue(lifts.isNew("sled drag") && lifts.isNew("Zercher Carry"))
+        assertFalse(lifts.isNew("push up"))
     }
 
     @Test fun `every sheet's view decodes whole`() {

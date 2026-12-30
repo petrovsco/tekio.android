@@ -189,7 +189,7 @@ fun LogSets(model: AppModel, muscle: String, draft: LiftDraft, onBack: () -> Uni
         StepHeader(draft.name.uppercase(), onBack, close)
         if (names != null && names.unknown(draft.name)) {
             Column(Modifier.padding(bottom = 8.dp)) {
-                MovementQuestion(names.movements, draft.pattern, { draft.pattern = it }, draft.timed, draft::hold)
+                MovementQuestion(names.movements, draft.pattern, { draft.pattern = it }, draft.timed, draft::hold, thumb = true)
                 val movement = names.movements.flatMap { it.choices }.find { it.pattern == draft.pattern }
                 if (movement != null && muscle !in movement.muscles) {
                     Text("That movement does not count for $muscle.", style = type(11, Ink.secondary), modifier = Modifier.padding(top = 4.dp))

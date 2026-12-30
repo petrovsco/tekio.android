@@ -41,10 +41,10 @@ import java.time.ZoneOffset
 
 /** A field's box around a value that a tap changes. */
 @Composable
-private fun Picked(label: String, value: String, onClick: () -> Unit, glyph: Glyph? = null) {
+private fun Picked(label: String, value: String, onClick: () -> Unit, glyph: Glyph? = null, enabled: Boolean = true) {
     val shape = RoundedCornerShape(3.dp)
     Row(
-        Modifier.fillMaxWidth().background(Ink.card, shape).clickable(role = Role.Button, onClick = onClick)
+        Modifier.fillMaxWidth().background(Ink.card, shape).clickable(enabled, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = "$label, $value" }
             .framed(Ink.edge, shape).padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -57,11 +57,11 @@ private fun Picked(label: String, value: String, onClick: () -> Unit, glyph: Gly
 /** The day something happened on, picked from a calendar; null is any day. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
+fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     var open by remember { mutableStateOf(false) }
     Column(modifier) {
         FieldLabel(label)
-        Picked(label, value?.let { dayInWords(Days.parse(it), weekday = false) } ?: "Any day", { open = true })
+        Picked(label, value?.let { dayInWords(Days.parse(it), weekday = false) } ?: "Any day", { open = true }, enabled = enabled)
     }
     if (!open) return
     // The system's own calendar, in the app's ink instead of its colours.

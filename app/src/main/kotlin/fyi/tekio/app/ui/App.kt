@@ -4,11 +4,14 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -47,6 +50,7 @@ fun App(model: AppModel) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Shell(model: AppModel) {
     var menu by rememberSaveable { mutableStateOf(false) }
@@ -55,7 +59,10 @@ private fun Shell(model: AppModel) {
     BackHandler(enabled = tab != Tab.Home) { model.go(Tab.Home) }
 
     val sheet = model.sheet
-    Column(Modifier.fillMaxSize().covered(menu || sheet != null || model.editing.isNotEmpty())) {
+    val asks = tab == Tab.Weights && model.log.asks
+    // The bar leaves while somebody types, so it does not ride up on the keyboard.
+    val typing = WindowInsets.isImeVisible
+    Column(Modifier.fillMaxSize().covered(menu || sheet != null || asks || model.editing.isNotEmpty()).imePadding()) {
         Column(Modifier.weight(1f).statusBarsPadding()) {
             if (BuildConfig.STAGING) StagingBanner()
             // Home carries its own header, the wordmark; the shell's would double it.
@@ -70,7 +77,7 @@ private fun Shell(model: AppModel) {
                 }
             }
         }
-        BottomBar(tab, model::go, onMore = { menu = true })
+        if (!typing) BottomBar(tab, model::go, onMore = { menu = true })
     }
     Menu(menu, model, onClose = { menu = false })
     Box(Modifier.covered(model.editing.isNotEmpty())) {
@@ -84,6 +91,7 @@ private fun Shell(model: AppModel) {
             }
         }
     }
+    if (tab == Tab.Weights) LogQuestions(model)
     model.editing.let { if (it.isNotEmpty()) key(it) { EditSheet(model, it) } }
     // Over every sheet: a refused write is usually said from inside one.
     model.toast?.let {

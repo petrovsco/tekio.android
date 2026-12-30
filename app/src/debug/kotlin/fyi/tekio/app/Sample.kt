@@ -2,25 +2,30 @@ package fyi.tekio.app
 
 import android.app.Application
 import fyi.tekio.api.Entry
+import fyi.tekio.api.FinishLift
 import fyi.tekio.api.Logged
 import fyi.tekio.api.Person
 import fyi.tekio.api.Refused
 import fyi.tekio.api.Wire
+import fyi.tekio.api.words
 import fyi.tekio.client.models.CheckInAnswers
+import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeightsView
+import java.time.Instant
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
-import java.time.Instant
 
 /** A test build's way to look around with no account: the views in fixtures/,
  *  which the API's own code wrote from invented rows. Nothing is sent. */
@@ -45,12 +50,17 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
     override fun weights(date: String): WeightsView = view("weights", WeightsView.serializer())
     override fun lift(exercise: String, entry: String?, date: String): LiftView =
         view("lift", MapSerializer(String.serializer(), LiftView.serializer())).getValue(exercise)
+    /** Worked out by the API's own code for each session in the sample; no other sets have an answer. */
+    override fun oneRepMax(sets: List<LiftSet>): OneRepMax? =
+        view("one-rep-max", MapSerializer(String.serializer(), OneRepMax.serializer()))[sets.joinToString { it.words() }]
+    override fun finish(lifts: List<FinishLift>, date: String): FinishView = view("finish", FinishView.serializer())
     override fun rows(): StartRows = view("start", StartRows.serializer())
 
     private fun nothing(): Nothing = throw Refused("This is sample data: nothing is saved.")
     override fun add(entry: Entry): String = nothing()
     override fun edit(id: String, entry: Entry) = nothing()
     override fun remove(logged: Logged<*>) = nothing()
+    override fun planLogged(plan: String, entry: String) = nothing()
     override fun morningHrv(ms: Double, date: String) = nothing()
     override fun checkIn(answers: CheckInAnswers, date: String) = nothing()
 

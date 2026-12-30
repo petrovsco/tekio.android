@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fyi.tekio.api.AskedCode
 import fyi.tekio.api.Days
+import fyi.tekio.api.FinishLift
 import fyi.tekio.api.LiftNames
 import fyi.tekio.api.Logged
 import fyi.tekio.api.Person
@@ -16,11 +17,14 @@ import fyi.tekio.api.SignInProblem
 import fyi.tekio.api.SignedOut
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
+import fyi.tekio.client.models.FinishView
 import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
@@ -58,8 +62,13 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data class Quality(val quality: QualityView.Quality) : Ask<QualityView>({ it.quality(quality) })
     data object Lifts : Ask<LiftNames>({ LiftNames(it.lifts()) })
     data object Weights : Ask<WeightsView>({ it.weights() })
-    data class Lift(val exercise: String) : Ask<LiftView>({ it.lift(exercise) })
+    data class Lift(val exercise: String, val entry: String? = null) : Ask<LiftView>({ it.lift(exercise, entry) })
+    data class Max(val sets: List<LiftSet>) : Ask<MaxAnswer>({ MaxAnswer(it.oneRepMax(sets)) })
+    data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
 }
+
+/** A one-rep max, or that these sets support none. */
+data class MaxAnswer(val max: OneRepMax?)
 
 /** A sheet over Home: what a tap there reveals. */
 sealed interface Sheet {
@@ -71,8 +80,9 @@ sealed interface Sheet {
     data class Fold(val kind: FoldTile.Kind) : Sheet
 }
 
-/** A view as last read; `failed` only when there is none to show. */
-data class Viewed<out T : Any>(val view: T? = null, val failed: Boolean = false)
+/** A view as last read; `failed` only when there is none to show, and `fresh`
+ *  when no newer answer is on its way. */
+data class Viewed<out T : Any>(val view: T? = null, val failed: Boolean = false, val fresh: Boolean = false)
 
 /** The line that says when Garmin last reached Tekiō (RFC 0110). */
 data class SyncState(val last: String? = null, val syncing: Boolean = false, val failed: String? = null)
@@ -85,6 +95,7 @@ data class SyncState(val last: String? = null, val syncing: Boolean = false, val
 class AppModel(
     private val tekio: Tekio,
     private val sample: Person? = null,
+    drafts: DraftStore? = null,
     private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
     /** Whose rows are shown; null shows the sign-in screen. */
@@ -119,6 +130,9 @@ class AppModel(
         private set
     private val views = mutableStateMapOf<Ask<*>, Viewed<*>>()
 
+    /** The Weights log form. */
+    val log = LogForm(this, viewModelScope, drafts).apply { if (tekio.signedIn) open(tekio.email) }
+
     fun go(to: Tab) {
         tab = to
         sheet = null
@@ -128,6 +142,10 @@ class AppModel(
 
     fun toastSeen() {
         toast = null
+    }
+
+    fun say(words: String) {
+        toast = words
     }
 
     // ── Signing in ────────────────────────────────────────────────────────
@@ -170,6 +188,8 @@ class AppModel(
     private fun enter(to: Person) {
         person = to
         tab = Tab.Home
+        // The sample is nobody's, so nothing typed into it is kept.
+        log.open(to.email.takeIf { to === tekio })
         opened()
     }
 
@@ -179,7 +199,7 @@ class AppModel(
         viewModelScope.launch {
             try {
                 if (person === tekio) withContext(io) { tekio.signOut() }
-                leave()
+                leave(forget = true)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -190,8 +210,11 @@ class AppModel(
         }
     }
 
-    /** Nobody is signed in any more: none of their rows stay in memory. */
-    private fun leave() {
+    /** Nobody is signed in any more: none of their rows stay in memory.
+     *
+     *  @param forget they signed out themselves, so a half-typed form goes too. */
+    private fun leave(forget: Boolean = false) {
+        log.close(forget && person === tekio)
         working.values.forEach { it.cancel() }
         working.clear()
         person = null
@@ -218,6 +241,7 @@ class AppModel(
      *  logged elsewhere meanwhile. */
     fun opened() {
         val from = person ?: return
+        log.opened()
         if (home?.date != Days.today() && from === tekio) {
             home = null
             views.clear()
@@ -255,6 +279,7 @@ class AppModel(
         work("rows", { from.rows() }, failed = { rowsFailed = rows == null }) {
             rows = it
             rowsFailed = false
+            log.settle(it)
         }
     }
 
@@ -288,9 +313,9 @@ class AppModel(
 
     fun <T : Any> read(ask: Ask<T>) {
         val from = person ?: return
-        if (viewed(ask).failed) views[ask] = Viewed<T>()
+        views[ask] = Viewed(viewed(ask).view)
         work(ask, { ask.read(from) }, failed = { if (viewed(ask).view == null) views[ask] = Viewed<T>(failed = true) }) {
-            views[ask] = Viewed(it)
+            views[ask] = Viewed(it, fresh = true)
         }
     }
 
@@ -327,12 +352,43 @@ class AppModel(
         if (writing) return
         writing = true
         work("write", { call(to) }, failed = { toast = (it as? Refused)?.reason ?: failed }, done = { writing = false }) {
-            said?.let { words -> toast = words }
+            said?.let(::say)
             then(it)
             readHome()
-            readRows()
-            for (ask in onScreen.toSet() + Ask.Readiness) read(ask)
+            readLogged(Ask.Readiness)
         }
+    }
+
+    /**
+     * Sends one of a form's own writes, which follow each other and never hold
+     * a button. Home is read again when it is next opened.
+     *
+     * @return whether it went in; a refused one has said why.
+     */
+    internal suspend fun send(said: String?, call: (Person) -> Unit): Boolean {
+        val to = person ?: return false
+        try {
+            withContext(io) { call(to) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: SignedOut) {
+            if (person === to) leave()
+            return false
+        } catch (e: Exception) {
+            if (person === to) say((e as? Refused)?.reason ?: "Failed to save.")
+            return false
+        }
+        if (person === to) {
+            said?.let(::say)
+            readLogged()
+        }
+        return true
+    }
+
+    /** Reads again what a write may have changed: the rows, and what is on screen. */
+    private fun readLogged(vararg also: Ask<*>) {
+        readRows()
+        for (ask in onScreen.toSet() + also) read(ask)
     }
 
     fun syncGarmin() {

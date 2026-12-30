@@ -92,11 +92,16 @@ private class Shapes(map: BodyMap) {
 @Composable
 fun BodyMapView(
     zones: List<ZoneFill>,
-    callouts: List<MapCallout>,
-    zeroData: Boolean,
+    callouts: List<MapCallout> = emptyList(),
+    zeroData: Boolean = false,
     modifier: Modifier = Modifier,
     /** Muscles today's open plan would reach (RFC 0098): outlined, never filled. */
     planned: Set<String> = emptySet(),
+    /** Muscles the entry being finished reaches: edged in ink, so a set that
+     *  does not move a muscle's band still shows where it landed. */
+    trained: Set<String> = emptySet(),
+    /** Figures only, for the finish dialog's before and after side by side. */
+    compact: Boolean = false,
     /** Opens a muscle: the one tapped, by its zone or its callout. */
     onPick: ((String) -> Unit)? = null,
 ) {
@@ -115,24 +120,29 @@ fun BodyMapView(
             picker.nearest(at / s, 1.dp.toPx() / s, placed, words)?.let { m -> pick?.invoke(byMuscle[m]?.pick ?: m) }
         }
     }
+    val shownWidth = if (compact) COMPACT_WIDTH else map.viewBox[0]
     Canvas(
-        modifier.fillMaxWidth().aspectRatio((map.viewBox[0] / map.viewBox[1]).toFloat())
+        modifier.fillMaxWidth().aspectRatio((shownWidth / map.viewBox[1]).toFloat())
             .semantics { contentDescription = "Muscle gap map" }.then(taps),
     ) {
-        val s = size.width / map.viewBox[0].toFloat()
+        val s = size.width / shownWidth.toFloat()
         // Map units → pixels for type: the map scales, so its text does too.
         fun units(u: Double): TextUnit = (u * s / density / fontScale).sp
 
         // Shapes in the map's own units, scaled; type in pixels, at the
         // scaled place, so it is measured at the size it is drawn.
-        withTransform({ scale(s, s, pivot = Offset.Zero) }) {
-            figure(map, shapes, shapes.front, map.figures.front, byMuscle, planned, abs = true)
-            figure(map, shapes, shapes.back, map.figures.back, byMuscle, planned, abs = false)
+        val from = if (compact) COMPACT_FROM else 0f
+        withTransform({
+            scale(s, s, pivot = Offset.Zero)
+            translate(-from, 0f)
+        }) {
+            figure(map, shapes, shapes.front, map.figures.front, byMuscle, planned, trained, abs = true)
+            figure(map, shapes, shapes.back, map.figures.back, byMuscle, planned, trained, abs = false)
             leaders(placed)
         }
         val label = TextStyle(fontSize = units(7.0), color = Ink.label, letterSpacing = units(1.0))
-        text(measurer, "FRONT", 117f * s, 8f * s, label, Anchor.MIDDLE)
-        text(measurer, "BACK", 215f * s, 8f * s, label, Anchor.MIDDLE)
+        text(measurer, "FRONT", (117f - from) * s, 8f * s, label, Anchor.MIDDLE)
+        text(measurer, "BACK", (215f - from) * s, 8f * s, label, Anchor.MIDDLE)
         for (p in placed) {
             val x = (if (p.left) 80f else 254f) * s
             val anchor = if (p.left) Anchor.END else Anchor.START
@@ -154,6 +164,7 @@ private fun DrawScope.figure(
     at: BodyMap.Offset,
     fills: Map<String, ZoneFill>,
     planned: Set<String>,
+    trained: Set<String>,
     abs: Boolean,
 ) {
     val k = map.figures.scale.toFloat()
@@ -187,9 +198,14 @@ private fun DrawScope.figure(
         // after every fill, so a neighbour never covers it.
         for ((zone, path) in zones) {
             if (zone.muscle in planned) drawPath(path, Ink.planned, style = plannedEdge(1.4f))
+            if (zone.muscle in trained) drawPath(path, Ink.primary, style = Stroke(1.4f, join = StrokeJoin.Round))
         }
     }
 }
+
+/** The part of the map the figures themselves take, without the callouts' margins. */
+private const val COMPACT_FROM = 64f
+private const val COMPACT_WIDTH = 210.0
 
 private fun plannedEdge(width: Float) =
     Stroke(width, join = StrokeJoin.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(2f, 1.2f)))

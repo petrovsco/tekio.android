@@ -219,7 +219,7 @@ private fun Missing(view: HomeView, onMuscle: (String) -> Unit, onAdaptations: (
     Card(Modifier.padding(top = 8.dp)) {
         Column(Modifier.padding(start = 10.dp, end = 10.dp, top = 7.dp)) {
             SectionLabel("WHAT IS MISSING", "— ranked on the body · worst first")
-            BodyMapView(view.map.zones, view.map.callouts, view.zeroData, Modifier.padding(top = 2.dp), planned, onMuscle)
+            BodyMapView(view.map.zones, view.map.callouts, view.zeroData, Modifier.padding(top = 2.dp), planned, onPick = onMuscle)
             MapLegend(planned.isNotEmpty(), Modifier.padding(top = 4.dp))
             // The day's plan is a layer (RFC 0098): the fill, the callouts, the
             // verdict and the line below stay logged work only.

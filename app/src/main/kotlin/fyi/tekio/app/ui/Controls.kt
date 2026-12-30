@@ -100,6 +100,7 @@ fun Field(
     placeholder: String = "",
     keyboardType: KeyboardType = KeyboardType.Text,
     enabled: Boolean = true,
+    readOnly: Boolean = false,
     /** What a password manager may fill in here. */
     fills: ContentType? = null,
     textStyle: TextStyle = type(12, line = XS),
@@ -107,7 +108,8 @@ fun Field(
     /** When this changes to something, the whole value is selected, so typing
      *  replaces it and a tap still corrects one character. */
     selectAll: Any? = null,
-    onDone: () -> Unit = {},
+    /** What the keyboard's Done does; by itself it puts the keyboard away. */
+    onDone: (() -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     var held by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
@@ -124,10 +126,11 @@ fun Field(
             },
             singleLine = true,
             enabled = enabled,
+            readOnly = readOnly,
             textStyle = textStyle,
             cursorBrush = SolidColor(Ink.primary),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Done, autoCorrectEnabled = false),
-            keyboardActions = KeyboardActions(onDone = { onDone() }),
+            keyboardActions = onDone?.let { KeyboardActions(onDone = { it() }) } ?: KeyboardActions.Default,
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focus)
@@ -161,14 +164,15 @@ fun CardTitle(text: String, modifier: Modifier = Modifier, beside: (@Composable 
     }
 }
 
-/** A white card with the 1 px edge and 3 px radius (§2). */
+/** A white card with the 1 px edge and 3 px radius (§2). The edge is under what
+ *  the card holds, so a list that opens past the card is not crossed by it. */
 @Composable
 fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Column(
         modifier
             .fillMaxWidth()
-            .background(Ink.card, RoundedCornerShape(3.dp))
-            .framed(Ink.edge, RoundedCornerShape(3.dp)),
+            .background(Ink.edge, RoundedCornerShape(3.dp)).padding(1.dp)
+            .background(Ink.card, RoundedCornerShape(2.dp)),
     ) { content() }
 }
 
