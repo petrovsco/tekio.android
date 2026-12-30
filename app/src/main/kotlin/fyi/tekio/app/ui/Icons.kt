@@ -38,6 +38,9 @@ enum class Glyph(val d: String) {
     Heart("M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"),
     Pause("M9 6v12M15 6v12"),
     ArrowRight("M5 12h14M13 6l6 6-6 6"),
+    Ring("M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"),
+    Dash("M5 12h14"),
+    Tick("M5 12l5 5L19 7"),
     Spinner("M21 12a9 9 0 1 1-9-9"),
     Sync("M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"),
 }

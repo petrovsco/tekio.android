@@ -27,14 +27,11 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.SignInState.Busy
 
@@ -43,7 +40,7 @@ import fyi.tekio.app.SignInState.Busy
 // first time an address asks, so there is no separate sign-up.
 
 private val looksLikeEmail = Regex("""^[^\s@]+@[^\s@]+\.[^\s@]+$""")
-private val note = TextStyle(fontSize = 11.sp, lineHeight = 15.4.sp, color = Ink.label)
+private val note = type(11, Ink.label, line = 1.4)
 
 @Composable
 fun SignInScreen(model: AppModel) {
@@ -101,7 +98,7 @@ private fun Code(model: AppModel) {
                 withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(asked.email) }
                 append(".")
             },
-            style = TextStyle(fontSize = 14.sp, lineHeight = 19.6.sp, color = Ink.primary),
+            style = type(14, line = 1.4),
         )
         Field(
             "Code", code,
@@ -113,7 +110,7 @@ private fun Code(model: AppModel) {
             },
             placeholder = "1234 5678", keyboardType = KeyboardType.Number, enabled = !ended, focus = focus,
             selectAll = state.problem,
-            textStyle = TextStyle(fontSize = 19.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.08.em, fontFeatureSettings = "tnum", color = Ink.primary),
+            textStyle = type(19, weight = FontWeight.Bold, tracking = 0.08).copy(fontFeatureSettings = "tnum"),
             onDone = { if (digits.length == 8) model.answerCode(digits) },
         )
         Problem(model)

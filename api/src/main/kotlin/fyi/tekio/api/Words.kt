@@ -10,12 +10,21 @@ import java.time.temporal.ChronoUnit
 // The few sentences that depend on the phone's own clock, so the API cannot
 // write them. Each is the web's, word for word (tekio.web, src/lib).
 
+private val WEEKDAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 private val MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec")
 
 /** Day first, the month as a word, the year only when it is another one:
- *  "8 Oct", "3 Mar 2025". */
-fun dayInWords(day: LocalDate, today: LocalDate = LocalDate.now()): String =
-    "${day.dayOfMonth} ${MONTHS[day.monthValue - 1]}" + if (day.year == today.year) "" else " ${day.year}"
+ *  "8 Oct", "Wed 8 Oct", "3 Mar 2025". A chart's axis leaves the year out. */
+fun dayInWords(day: LocalDate, today: LocalDate = LocalDate.now(), weekday: Boolean = false, year: Boolean = true): String =
+    (if (weekday) "${WEEKDAYS[day.dayOfWeek.value - 1]} " else "") +
+        "${day.dayOfMonth} ${MONTHS[day.monthValue - 1]}" +
+        if (!year || day.year == today.year) "" else " ${day.year}"
+
+/** A month's name on a chart's axis. */
+fun monthInWords(day: LocalDate): String = MONTHS[day.monthValue - 1]
+
+/** A number with no needless decimals: "18", "7.5". */
+fun plain(n: Double): String = if (n % 1.0 == 0.0) n.toLong().toString() else n.toString()
 
 /** "just now", "08:02", "yesterday 08:01" or "8 Oct": when Garmin last reached
  *  Tekiō (RFC 0110). */

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-28",
+ "opensOn": "read",
+ "reading": null,
+ "missing": "No readiness yet. Pick how it is measured in Profile.",
+ "notes": [],
+ "trend": null,
+ "footnote": null,
+ "log": [
+  {
+   "step": "sauna",
+   "label": "SAUNA",
+   "meta": "nothing this week"
+  },
+  {
+   "step": "cold",
+   "label": "COLD",
+   "meta": "nothing this week"
+  },
+  {
+   "step": "sleep",
+   "label": "SLEEP",
+   "meta": "nothing on record"
+  }
+ ]
+}

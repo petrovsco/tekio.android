@@ -1,0 +1,54 @@
+{
+ "anaerobic_capacity": {
+  "date": "2026-12-28",
+  "quality": "anaerobic_capacity",
+  "eyebrow": "ANAEROBIC · LAST 14 DAYS",
+  "title": "0 of 2 sessions",
+  "sub": "Nothing on record has credited anaerobic yet.",
+  "rows": [],
+  "last": null
+ },
+ "vo2max": {
+  "date": "2026-12-28",
+  "quality": "vo2max",
+  "eyebrow": "VO₂MAX · LAST 14 DAYS",
+  "title": "0 of 2 sessions",
+  "sub": "Nothing on record has credited vo₂max yet.",
+  "rows": [],
+  "last": null
+ },
+ "endurance": {
+  "date": "2026-12-28",
+  "quality": "endurance",
+  "eyebrow": "ENDURANCE · LAST 14 DAYS",
+  "title": "193 of 300 min",
+  "sub": null,
+  "rows": [
+   {
+    "kind": "cardio",
+    "id": "c2",
+    "name": "Cycling",
+    "facts": "1:02:30 · 24 km · 128 bpm",
+    "also": null,
+    "day": "Yesterday"
+   },
+   {
+    "kind": "cardio",
+    "id": "c1",
+    "name": "Running",
+    "facts": "40:00 · 7 km · 150 bpm",
+    "also": null,
+    "day": "Thu 24 Dec"
+   },
+   {
+    "kind": "sport",
+    "id": "sp1",
+    "name": "Tennis",
+    "facts": "1:30:00 · 141 bpm",
+    "also": null,
+    "day": "Tue 22 Dec"
+   }
+  ],
+  "last": null
+ }
+}

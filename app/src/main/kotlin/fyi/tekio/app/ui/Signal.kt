@@ -1,9 +1,18 @@
 package fyi.tekio.app.ui
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
@@ -41,20 +50,45 @@ object Ink {
     val scrim = Color(0x571A1A1A)
 }
 
+/**
+ * A size of type as the web sets it. A line is half as tall again as its type
+ * unless `line` says otherwise, and keeps that height at the first and last
+ * line too, as CSS does and Compose by default does not.
+ */
+fun type(
+    size: Number,
+    color: Color = Ink.primary,
+    weight: FontWeight = FontWeight.Normal,
+    line: Double = 1.5,
+    tracking: Double = 0.0,
+    family: FontFamily? = null,
+    align: TextAlign = TextAlign.Unspecified,
+) = TextStyle(
+    fontSize = size.toDouble().sp,
+    lineHeight = (size.toDouble() * line).sp,
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+    color = color, fontWeight = weight, letterSpacing = tracking.em, fontFamily = family, textAlign = align,
+)
+
+/** The line height of the web's `text-xs`: 12 px on 16. */
+const val XS = 16.0 / 12.0
+
+/** A border as CSS draws it: around the padding, not over it. */
+fun Modifier.framed(ink: Color, shape: Shape, width: Dp = 1.dp): Modifier = border(width, ink, shape).padding(width)
+
+/** Text that wraps like the web's `text-pretty`: no lone last word. */
+val pretty = TextStyle(lineBreak = LineBreak.Paragraph)
+
 /** Two faces (§5): the sans for everything, the serif for the verdict only. */
 object Type {
-    val wordmark = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.14.em, color = Ink.primary)
-    val verdict = TextStyle(
-        fontFamily = FontFamily.Serif, fontSize = 28.sp, lineHeight = 31.36.sp, fontWeight = FontWeight.Bold,
-        letterSpacing = (-0.01).em, color = Ink.accent,
-    )
-    val body = TextStyle(fontSize = 12.sp, lineHeight = 16.8.sp, color = Ink.primary)
+    val wordmark = type(15, weight = FontWeight.Bold, tracking = 0.14)
+    val verdict = type(28, Ink.accent, FontWeight.Bold, line = 1.12, tracking = -0.01, family = FontFamily.Serif)
+    val body = type(12, line = 1.4)
     val sub = body.copy(color = Ink.secondary)
-    val meta = TextStyle(fontSize = 11.sp, color = Ink.secondary)
+    val meta = type(11, Ink.secondary)
 
     /** Section labels: 9–10 px, bold, uppercase, tracked, in the label ink. */
-    fun label(size: Int = 9, tracking: Double = 0.14) =
-        TextStyle(fontSize = size.sp, fontWeight = FontWeight.Bold, letterSpacing = tracking.em, color = Ink.label)
+    fun label(size: Int = 9, tracking: Double = 0.14) = type(size, Ink.label, FontWeight.Bold, tracking = tracking)
 
-    val note = TextStyle(fontSize = 9.sp, color = Ink.aside)
+    val note = type(9, Ink.aside)
 }

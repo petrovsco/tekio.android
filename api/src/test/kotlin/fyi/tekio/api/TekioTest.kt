@@ -16,6 +16,13 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.QualityView
+import fyi.tekio.client.models.ReadinessView
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -98,6 +105,19 @@ class TekioTest {
         assertNull(asked.headers["X-Device-Key"])
         assertEquals("2026-12-28", asked.url.queryParameter("lastNight"))
         assertEquals(GateColumn.Bar.GAUGE, view.readiness.columns[1].bar)
+    }
+
+    @Test fun `a sheet is read by its muscle or quality`() {
+        val tekio = tekio(MemoryKeyStore("session-1"))
+        val file = { name: String -> Json.parseToJsonElement(javaClass.getResource("/views/$name.json")!!.readText()).jsonObject }
+        answer(file("muscles").getValue("Upper Back / Traps").toString())
+        assertEquals("Upper Back / Traps", tekio.muscle("Upper Back / Traps", "2026-12-28").muscle)
+        assertEquals("Upper Back / Traps", server.takeRequest().url.queryParameter("muscle"))
+        answer(file("qualities").getValue("vo2max").toString())
+        assertEquals(QualityView.Quality.VO2MAX, tekio.quality(QualityView.Quality.VO2MAX, "2026-12-28").quality)
+        assertEquals("vo2max", server.takeRequest().url.queryParameter("quality"))
+        answer(file("readiness").toString())
+        assertEquals("OK", tekio.readiness("2026-12-28").reading!!.band)
     }
 
     @Test fun `only SIGNED_OUT signs the app out`() {
@@ -193,6 +213,15 @@ class SharedTest {
         assertEquals("2026-10-20", Days.lastNight(LocalDateTime.of(2026, 10, 20, 4, 0)))
     }
 
+    @Test fun `a day is printed day first, with its year only when it is another one`() {
+        val now = LocalDate.of(2026, 12, 28)
+        assertEquals("Mon 28 Dec", dayInWords(now, now, weekday = true))
+        assertEquals("8 Sept 2025", dayInWords(LocalDate.of(2025, 9, 8), now))
+        assertEquals("8 Sept", dayInWords(LocalDate.of(2025, 9, 8), now, year = false))
+        assertEquals("18", plain(18.0))
+        assertEquals("7.5", plain(7.5))
+    }
+
     @Test fun `the sync line says when, on the phone's clock`() {
         val now = ZonedDateTime.of(2026, 12, 28, 10, 0, 0, 0, ZoneId.of("Europe/Sofia"))
         assertEquals("just now", syncWhen("2026-12-28T07:59:30.000Z", now))
@@ -231,5 +260,18 @@ class SharedTest {
         assertTrue(view("home-held").readiness.gated)
         assertTrue(view("home-empty").zeroData)
         assertEquals(listOf("weight", "blood"), view("home").folds.map { it.kind.value })
+    }
+
+    @Test fun `every sheet's view decodes whole`() {
+        fun <T> views(name: String, of: KSerializer<T>): T = Serializer.kotlinxSerializationJson
+            .decodeFromString(of, javaClass.getResource("/views/$name.json")!!.readText())
+        val muscles = views("muscles", MapSerializer(String.serializer(), MuscleView.serializer()))
+        assertEquals(emptySet<String>(), BodyMap.load().run { front + back }.map { it.muscle }.toSet() - muscles.keys)
+        assertEquals(6, muscles.getValue("Lats").weeks.bars.size)
+        val qualities = views("qualities", MapSerializer(String.serializer(), QualityView.serializer()))
+        assertEquals(QualityView.Quality.entries.map { it.value }.toSet(), qualities.keys)
+        assertTrue(views("readiness", ReadinessView.serializer()).trend!!.`data`.full)
+        assertFalse(views("readiness-check-in", ReadinessView.serializer()).trend!!.words.dots)
+        assertNull(views("readiness-none", ReadinessView.serializer()).reading)
     }
 }

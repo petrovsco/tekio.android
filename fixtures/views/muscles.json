@@ -1,0 +1,2172 @@
+{
+ "Upper Back / Traps": {
+  "date": "2026-12-28",
+  "muscle": "Upper Back / Traps",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Anterior Deltoid": {
+  "date": "2026-12-28",
+  "muscle": "Anterior Deltoid",
+  "verdict": {
+   "standing": "recovering",
+   "text": "Recently hit — leave it.",
+   "sub": "Last stimulus 1 d ago — inside the 48 h recovery window."
+  },
+  "stimulus": {
+   "value": "2",
+   "unit": "/ 20 hard sets",
+   "pct": 10,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "1",
+   "unit": "days ago",
+   "pct": 50,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "2",
+     "share": 0.2,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Bench Press",
+    "sets": "2 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "2",
+     "of": "/20",
+     "pct": 10,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Lateral Deltoid": {
+  "date": "2026-12-28",
+  "muscle": "Lateral Deltoid",
+  "verdict": {
+   "standing": "over",
+   "text": "Recovered — but back off.",
+   "sub": "At 120% of the 14-day target with 24 sets. It is available; it is just not what is missing."
+  },
+  "stimulus": {
+   "value": "24",
+   "unit": "/ 20 hard sets",
+   "pct": 100,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "8",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "24",
+     "share": 1,
+     "tone": "met"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Lateral Raise",
+    "sets": "24 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "24",
+     "of": "/20",
+     "pct": 100,
+     "step": 3,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "24",
+     "of": "/12",
+     "pct": 100,
+     "step": 3,
+     "none": false
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Chest": {
+  "date": "2026-12-28",
+  "muscle": "Chest",
+  "verdict": {
+   "standing": "recovering",
+   "text": "Recently hit — leave it.",
+   "sub": "Last stimulus 1 d ago — inside the 48 h recovery window."
+  },
+  "stimulus": {
+   "value": "4",
+   "unit": "/ 20 hard sets",
+   "pct": 20,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "1",
+   "unit": "days ago",
+   "pct": 50,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "4",
+     "share": 0.4,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Bench Press",
+    "sets": "4 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "4",
+     "of": "/20",
+     "pct": 20,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Biceps": {
+  "date": "2026-12-28",
+  "muscle": "Biceps",
+  "verdict": {
+   "standing": "gap",
+   "text": "Train it.",
+   "sub": "Fully recovered and under target: 8 sets in 14 days, last stimulus 5 d ago."
+  },
+  "stimulus": {
+   "value": "8",
+   "unit": "/ 20 hard sets",
+   "pct": 40,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "5",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "8",
+     "share": 0.8,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Lat Pulldown",
+    "sets": "8 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "8",
+     "of": "/20",
+     "pct": 40,
+     "step": 2,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Forearms": {
+  "date": "2026-12-28",
+  "muscle": "Forearms",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Obliques": {
+  "date": "2026-12-28",
+  "muscle": "Obliques",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Rectus Abdominis": {
+  "date": "2026-12-28",
+  "muscle": "Rectus Abdominis",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Hip Flexors": {
+  "date": "2026-12-28",
+  "muscle": "Hip Flexors",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Quadriceps": {
+  "date": "2026-12-28",
+  "muscle": "Quadriceps",
+  "verdict": {
+   "standing": "gap",
+   "text": "Train it.",
+   "sub": "Fully recovered and under target: 5 sets in 14 days, last stimulus 3 d ago."
+  },
+  "stimulus": {
+   "value": "5",
+   "unit": "/ 20 hard sets",
+   "pct": 25,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "3",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "5",
+     "share": 0.5,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Back Squat",
+    "sets": "5 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "5",
+     "of": "/12",
+     "pct": 41.66666666666667,
+     "step": 2,
+     "none": false
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "5",
+     "of": "/20",
+     "pct": 25,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Adductors": {
+  "date": "2026-12-28",
+  "muscle": "Adductors",
+  "verdict": {
+   "standing": "gap",
+   "text": "Train it.",
+   "sub": "Fully recovered and under target: 2.5 sets in 14 days, last stimulus 3 d ago."
+  },
+  "stimulus": {
+   "value": "2.5",
+   "unit": "/ 20 hard sets",
+   "pct": 13,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "3",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "2.5",
+     "share": 0.25,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Back Squat",
+    "sets": "2.5 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "2.5",
+     "of": "/12",
+     "pct": 20.833333333333336,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "2.5",
+     "of": "/20",
+     "pct": 12.5,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Calves": {
+  "date": "2026-12-28",
+  "muscle": "Calves",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Lats": {
+  "date": "2026-12-28",
+  "muscle": "Lats",
+  "verdict": {
+   "standing": "close",
+   "text": "Recovered, close to target.",
+   "sub": "16 sets in 14 days — 80% of the target and recovered."
+  },
+  "stimulus": {
+   "value": "16",
+   "unit": "/ 20 hard sets",
+   "pct": 80,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "5",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "16",
+     "share": 1,
+     "tone": "met"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Lat Pulldown",
+    "sets": "16 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "16",
+     "of": "/20",
+     "pct": 80,
+     "step": 3,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Rhomboids": {
+  "date": "2026-12-28",
+  "muscle": "Rhomboids",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Rotator Cuff": {
+  "date": "2026-12-28",
+  "muscle": "Rotator Cuff",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Posterior Deltoid": {
+  "date": "2026-12-28",
+  "muscle": "Posterior Deltoid",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Triceps": {
+  "date": "2026-12-28",
+  "muscle": "Triceps",
+  "verdict": {
+   "standing": "recovering",
+   "text": "Recently hit — leave it.",
+   "sub": "Last stimulus 1 d ago — inside the 48 h recovery window."
+  },
+  "stimulus": {
+   "value": "2",
+   "unit": "/ 20 hard sets",
+   "pct": 10,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "1",
+   "unit": "days ago",
+   "pct": 50,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "2",
+     "share": 0.2,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Bench Press",
+    "sets": "2 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "2",
+     "of": "/20",
+     "pct": 10,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Erectors": {
+  "date": "2026-12-28",
+  "muscle": "Erectors",
+  "verdict": {
+   "standing": "untrained",
+   "text": "Never trained.",
+   "sub": "Zero sets in the last 14 days and no logged history — the biggest kind of gap."
+  },
+  "stimulus": {
+   "value": "0",
+   "unit": "/ 20 hard sets",
+   "pct": 0,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "—",
+   "unit": "never trained",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "0",
+     "of": "/20",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Glutes": {
+  "date": "2026-12-28",
+  "muscle": "Glutes",
+  "verdict": {
+   "standing": "gap",
+   "text": "Train it.",
+   "sub": "Fully recovered and under target: 5 sets in 14 days, last stimulus 3 d ago."
+  },
+  "stimulus": {
+   "value": "5",
+   "unit": "/ 20 hard sets",
+   "pct": 25,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "3",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w6",
+     "value": "5",
+     "share": 0.5,
+     "tone": "under"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Back Squat",
+    "sets": "5 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "5",
+     "of": "/12",
+     "pct": 41.66666666666667,
+     "step": 2,
+     "none": false
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "5",
+     "of": "/20",
+     "pct": 25,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ },
+ "Hamstrings": {
+  "date": "2026-12-28",
+  "muscle": "Hamstrings",
+  "verdict": {
+   "standing": "gap",
+   "text": "Train it.",
+   "sub": "Fully recovered and under target: 3 sets in 14 days, last stimulus 10 d ago."
+  },
+  "stimulus": {
+   "value": "3",
+   "unit": "/ 20 hard sets",
+   "pct": 15,
+   "note": "14-day window · 10/wk · power sets count on their own map"
+  },
+  "recovery": {
+   "value": "10",
+   "unit": "days ago",
+   "pct": 100,
+   "note": "recovered after 48 h"
+  },
+  "weeks": {
+   "title": "SETS PER WEEK, LAST 6 WEEKS",
+   "target": "target 10/wk",
+   "bars": [
+    {
+     "label": "w1",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w2",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w3",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w4",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    },
+    {
+     "label": "w5",
+     "value": "3",
+     "share": 0.3,
+     "tone": "under"
+    },
+    {
+     "label": "w6",
+     "value": "0",
+     "share": 0,
+     "tone": "none"
+    }
+   ]
+  },
+  "fedBy": [
+   {
+    "exercise": "Leg Curl",
+    "sets": "3 sets"
+   }
+  ],
+  "fedByNone": "— nothing in the last 14 days",
+  "mix": {
+   "title": "QUALITY MIX, LAST 14 DAYS",
+   "items": [
+    {
+     "key": "strength",
+     "label": "STRENGTH",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "hypertrophy",
+     "label": "HYPERTROPHY",
+     "value": "3",
+     "of": "/20",
+     "pct": 15,
+     "step": 1,
+     "none": false
+    },
+    {
+     "key": "muscular_endurance",
+     "label": "MUSC. END",
+     "value": "0",
+     "of": "/12",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    },
+    {
+     "key": "power",
+     "label": "POWER",
+     "value": "0",
+     "of": "/4 sess",
+     "pct": 0,
+     "step": 0,
+     "none": true
+    }
+   ]
+  }
+ }
+}

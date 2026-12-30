@@ -1,6 +1,7 @@
 package fyi.tekio.app
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -14,6 +15,9 @@ import fyi.tekio.api.SignedOut
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.QualityView
+import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.SyncRun
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -38,6 +42,16 @@ data class SignInState(
 ) {
     enum class Busy { Sending, Checking }
 }
+
+/** A sheet over Home: what a tap there reveals, and the read that prints it. */
+sealed class Sheet<T : Any>(internal val read: (Reads) -> T) {
+    data object Readiness : Sheet<ReadinessView>({ it.readiness() })
+    data class Muscle(val name: String) : Sheet<MuscleView>({ it.muscle(name) })
+    data class Quality(val quality: QualityView.Quality, val name: String) : Sheet<QualityView>({ it.quality(quality) })
+}
+
+/** A sheet's view as last read; `failed` only when there is none to show. */
+data class Viewed<out T : Any>(val view: T? = null, val failed: Boolean = false)
 
 /** The line that says when Garmin last reached Tekiō (RFC 0110). */
 data class SyncState(val last: String? = null, val syncing: Boolean = false, val failed: String? = null)
@@ -79,8 +93,14 @@ class AppModel(
     var toast by mutableStateOf<String?>(null)
         private set
 
+    /** The sheet open over the screen. */
+    var sheet by mutableStateOf<Sheet<*>?>(null)
+        private set
+    private val views = mutableStateMapOf<Sheet<*>, Viewed<*>>()
+
     fun go(to: Tab) {
         tab = to
+        sheet = null
         if (to == Tab.Home) readHome()
     }
 
@@ -154,6 +174,8 @@ class AppModel(
         working.clear()
         reads = null
         home = null
+        sheet = null
+        views.clear()
         homeFailed = false
         homeReading = false
         sync = SyncState()
@@ -168,7 +190,10 @@ class AppModel(
      *  logged elsewhere meanwhile. */
     fun opened() {
         val from = reads ?: return
-        if (home?.date != Days.today() && from === tekio) home = null
+        if (home?.date != Days.today() && from === tekio) {
+            home = null
+            views.clear()
+        }
         readHome()
         work({ from.lastSync() }) { run -> run?.finishedAt?.let { sync = sync.copy(last = it) } }
         if (from === tekio && System.currentTimeMillis() - checkedAt > CHECK_EVERY_MS) {
@@ -184,6 +209,30 @@ class AppModel(
         work({ from.home() }, failed = { homeFailed = true }, done = { homeReading = false }) {
             home = it
             homeFailed = false
+            // Asked for while Home shows, so that its sheet opens on it.
+            if (viewed(Sheet.Readiness).view == null) read(Sheet.Readiness)
+        }
+    }
+
+    /** What a sheet has to show: the last answer stays while a new one is on
+     *  its way. */
+    @Suppress("UNCHECKED_CAST") // A sheet's own read is all that is kept under it.
+    fun <T : Any> viewed(sheet: Sheet<T>): Viewed<T> = (views[sheet] ?: Viewed<T>()) as Viewed<T>
+
+    fun open(to: Sheet<*>) {
+        sheet = to
+        read(to)
+    }
+
+    fun closeSheet() {
+        sheet = null
+    }
+
+    fun <T : Any> read(sheet: Sheet<T>) {
+        val from = reads ?: return
+        if (viewed(sheet).failed) views[sheet] = Viewed<T>()
+        work({ sheet.read(from) }, failed = { if (viewed(sheet).view == null) views[sheet] = Viewed<T>(failed = true) }) {
+            views[sheet] = Viewed(it)
         }
     }
 

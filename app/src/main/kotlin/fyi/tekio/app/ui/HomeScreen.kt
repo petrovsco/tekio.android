@@ -30,32 +30,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import fyi.tekio.api.syncStale
 import fyi.tekio.api.syncWhen
 import fyi.tekio.app.AppModel
+import fyi.tekio.app.Sheet
 import fyi.tekio.app.SyncState
 import fyi.tekio.app.Tab
 import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.GateColumn
-import fyi.tekio.client.models.GateColumnGauge
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.QualityTile
+import fyi.tekio.client.models.QualityView
 
 // Home, as the web's HomeTab prints it: the whole five-second answer and
 // nothing else. Every word and every state comes from GET /api/view/home; this
-// file only lays them out in the SIGNAL language. The sheets behind each tap
-// come with the next step (RFC 0096).
-
-/** Text that wraps like the web's `text-pretty`: no lone last word. */
-internal val pretty = TextStyle(lineBreak = LineBreak.Paragraph)
+// file only lays them out in the SIGNAL language.
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,13 +106,13 @@ private fun Home(view: HomeView, model: AppModel) {
     Text(view.verdict.text, style = Type.verdict.merge(pretty))
     Text(view.verdict.sub, style = Type.sub.merge(pretty), modifier = Modifier.padding(top = 6.dp))
 
-    ReadinessCard(view, Modifier.padding(top = 12.dp))
+    ReadinessCard(view, { model.open(Sheet.Readiness) }, Modifier.padding(top = 12.dp))
     view.readiness.hint?.let {
-        Text(it, style = TextStyle(fontSize = 10.sp, lineHeight = 13.5.sp, color = Ink.label).merge(pretty), modifier = Modifier.padding(top = 4.dp))
+        Text(it, style = type(10, Ink.label, line = 1.35).merge(pretty), modifier = Modifier.padding(top = 4.dp))
     }
     view.banner?.let { Banner(it) }
-    Missing(view, onAdaptations = { model.go(Tab.Adaptations) })
-    WholeBody(view)
+    Missing(view, onMuscle = { model.open(Sheet.Muscle(it)) }, onAdaptations = { model.go(Tab.Adaptations) })
+    WholeBody(view, onOpen = { model.open(Sheet.Quality(QualityView.Quality.entries.first { q -> q.value == it.key.value }, it.name)) })
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         view.folds.forEach { Fold(it, Modifier.weight(1f)) }
     }
@@ -136,14 +129,17 @@ private fun tone(t: GateColumn.Tone, gated: Boolean): Color = when (t) {
 /** Systemic readiness. It inverts to ink when the day is held: the gate
  *  changes the instruction, never the facts. */
 @Composable
-private fun ReadinessCard(view: HomeView, modifier: Modifier = Modifier) {
+private fun ReadinessCard(view: HomeView, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val card = view.readiness
     val gated = card.gated
     val shape = RoundedCornerShape(3.dp)
     val text = if (gated) Ink.card else Ink.primary
     val quiet = if (gated) Ink.aside else Ink.label
     val line = if (gated) Ink.invertLine else Ink.edge
-    Column(modifier.fillMaxWidth().background(if (gated) Ink.primary else Ink.card, shape).border(1.dp, Ink.primary, shape)) {
+    Column(
+        modifier.fillMaxWidth().background(if (gated) Ink.primary else Ink.card, shape)
+            .clickable(onClickLabel = "How readiness was read", role = Role.Button, onClick = onOpen).framed(Ink.primary, shape),
+    ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 7.dp, bottom = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -153,27 +149,32 @@ private fun ReadinessCard(view: HomeView, modifier: Modifier = Modifier) {
             Text("SYSTEMIC READINESS", style = Type.label(10, 0.1).copy(color = text))
             card.method?.let { Text("· $it", style = Type.label(9, 0.1).copy(color = quiet)) }
             Spacer(Modifier.weight(1f))
-            Text(card.band, style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.06.em, color = text))
+            Text(card.band, style = type(13, text, FontWeight.Bold, tracking = 0.06))
+            // Recovery is logged behind this tap: the card that raises "can I
+            // push?" is where the input belongs (P1).
+            Box(Modifier.size(15.dp).border(1.dp, line, RoundedCornerShape(2.dp)), contentAlignment = Alignment.Center) {
+                Text("+", style = type(11, quiet, FontWeight.Bold, line = 1.0))
+            }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(line))
         Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 7.dp, bottom = 8.dp)) {
             for (col in card.columns) {
                 Column(Modifier.weight(1f).padding(end = 8.dp)) {
-                    Text(col.label, style = TextStyle(fontSize = 9.sp, letterSpacing = 0.05.em, color = quiet), modifier = Modifier.padding(bottom = 3.dp))
+                    Text(col.label, style = type(9, quiet, tracking = 0.05), modifier = Modifier.padding(bottom = 3.dp))
                     Text(
                         col.`value`,
-                        style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (col.ask == true && !gated) Ink.accent else text),
+                        style = type(12, if (col.ask == true && !gated) Ink.accent else text, FontWeight.SemiBold, line = XS),
                     )
                     Box(Modifier.padding(top = 4.dp)) {
-                        if (col.bar == GateColumn.Bar.GAUGE) ReadinessGauge(col.gauge, gated)
+                        if (col.bar == GateColumn.Bar.GAUGE) ReadinessGauge(col.gauge?.let { Place(it.at, it.normal) }, inverted = gated)
                         else FillBar(col.pct ?: 0.0, tone(col.tone, gated), line)
                     }
-                    col.note?.let { Text(it, style = TextStyle(fontSize = 10.sp, color = quiet), modifier = Modifier.padding(top = 5.dp)) }
+                    col.note?.let { Text(it, style = type(10, quiet), modifier = Modifier.padding(top = 5.dp)) }
                 }
             }
         }
         card.note?.let {
-            Text(it, style = TextStyle(fontSize = 10.sp, color = quiet), modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 7.dp))
+            Text(it, style = type(10, quiet), modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 7.dp))
         }
     }
 }
@@ -189,36 +190,6 @@ private fun FillBar(pct: Double, fill: Color, track: Color) {
     }
 }
 
-/** A reading against the person's own normal: a grey band for the normal and
- *  a dot for the reading (the web's ReadinessGauge, card size). Null draws
- *  the empty track: no reading to place yet. */
-@Composable
-private fun ReadinessGauge(gauge: GateColumnGauge?, inverted: Boolean) {
-    val dotD = 9.dp
-    Canvas(Modifier.fillMaxWidth().height(dotD + 3.dp)) {
-        val trackH = 3.dp.toPx()
-        val dot = dotD.toPx()
-        val cy = size.height / 2
-        drawRoundRect(
-            if (inverted) Ink.invertLine else Ink.edge,
-            topLeft = Offset(0f, cy - trackH / 2), size = Size(size.width, trackH), cornerRadius = CornerRadius(2.dp.toPx()),
-        )
-        if (gauge == null) return@Canvas
-        // Band and dot share one inner span, inset by the dot's radius, so a
-        // dot pinned to an end still sits whole on the track.
-        val left = dot / 2
-        val span = size.width - dot
-        drawRect(
-            if (inverted) Ink.label else Ink.outline,
-            topLeft = Offset(left + span * gauge.normal.from.toFloat(), cy - trackH / 2),
-            size = Size(span * (gauge.normal.to - gauge.normal.from).toFloat(), trackH),
-        )
-        val at = Offset(left + span * gauge.at.toFloat().coerceIn(0f, 1f), cy)
-        drawCircle(if (inverted) Ink.primary else Ink.card, dot / 2 + 1.5.dp.toPx(), at)
-        drawCircle(if (inverted) Ink.card else Ink.primary, dot / 2, at)
-    }
-}
-
 /** The held day's banner. */
 @Composable
 private fun Banner(text: String) {
@@ -228,7 +199,7 @@ private fun Banner(text: String) {
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Icon(Glyph.Pause, 13.dp, Ink.card)
-        Text(text, style = TextStyle(fontSize = 11.sp, lineHeight = 14.3.sp, color = Ink.card).merge(pretty))
+        Text(text, style = type(11, Ink.card, line = 1.3).merge(pretty))
     }
 }
 
@@ -243,17 +214,17 @@ private fun SectionLabel(label: String, aside: String) {
 /** What is missing is the map: the ranked callouts on the body are the list.
  *  Under it, the seven qualities by name, the untouched ones in the accent. */
 @Composable
-private fun Missing(view: HomeView, onAdaptations: () -> Unit) {
+private fun Missing(view: HomeView, onMuscle: (String) -> Unit, onAdaptations: () -> Unit) {
     val planned = view.plan?.reached.orEmpty().toSet()
     Card(Modifier.padding(top = 8.dp)) {
         Column(Modifier.padding(start = 10.dp, end = 10.dp, top = 7.dp)) {
             SectionLabel("WHAT IS MISSING", "— ranked on the body · worst first")
-            BodyMapView(view.map.zones, view.map.callouts, view.zeroData, Modifier.padding(top = 2.dp), planned)
+            BodyMapView(view.map.zones, view.map.callouts, view.zeroData, Modifier.padding(top = 2.dp), planned, onMuscle)
             MapLegend(planned.isNotEmpty(), Modifier.padding(top = 4.dp))
             // The day's plan is a layer (RFC 0098): the fill, the callouts, the
             // verdict and the line below stay logged work only.
             view.plan?.let {
-                Text(it.line, style = Type.meta.copy(lineHeight = 14.85.sp).merge(pretty), modifier = Modifier.padding(top = 4.dp))
+                Text(it.line, style = type(11, Ink.secondary, line = 1.35).merge(pretty), modifier = Modifier.padding(top = 4.dp))
             }
             val q = view.qualities
             val line = buildAnnotatedString {
@@ -289,7 +260,7 @@ private fun Door(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text("What to do about it", style = TextStyle(fontSize = 10.sp, color = Ink.secondary), modifier = Modifier.weight(1f))
+        Text("What to do about it", style = type(10, Ink.secondary), modifier = Modifier.weight(1f))
         Text("ADAPTATIONS", style = Type.label(9, 0.06))
         Icon(Glyph.ArrowRight, 12.dp, Ink.secondary)
     }
@@ -305,14 +276,14 @@ private fun tileEdge(edge: QualityTile.Edge): Color = when (edge) {
 
 /** The whole-body qualities: one state each, all cardio. */
 @Composable
-private fun WholeBody(view: HomeView) {
+private fun WholeBody(view: HomeView, onOpen: (QualityTile) -> Unit) {
     Card(Modifier.padding(top = 8.dp)) {
         Column(Modifier.padding(start = 10.dp, end = 10.dp, top = 7.dp, bottom = 8.dp)) {
             SectionLabel("WHOLE-BODY QUALITIES", "— all cardio · fill = ${view.windowDays} d coverage")
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (t in view.wholeBody) {
                     Column(
-                        Modifier.weight(1f).border(1.dp, Ink.edge, RoundedCornerShape(2.dp)).padding(start = 5.dp, end = 5.dp, top = 4.dp, bottom = 5.dp),
+                        Modifier.weight(1f).clickable(onClickLabel = t.label, role = Role.Button) { onOpen(t) }.framed(Ink.edge, RoundedCornerShape(2.dp)).padding(start = 5.dp, end = 5.dp, top = 4.dp, bottom = 5.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Canvas(Modifier.size(8.dp)) {
@@ -322,9 +293,9 @@ private fun WholeBody(view: HomeView) {
                                 drawRoundRect(tileFill(t.step), Offset(inset, inset), s, r)
                                 drawRoundRect(tileEdge(t.edge), Offset(inset, inset), s, r, style = Stroke(1.dp.toPx()))
                             }
-                            Text(t.name, style = TextStyle(fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.02.em, color = Ink.primary))
+                            Text(t.name, style = type(9, weight = FontWeight.Bold, tracking = 0.02))
                         }
-                        Text(t.note, style = TextStyle(fontSize = 9.sp, color = Ink.secondary), modifier = Modifier.padding(top = 2.dp))
+                        Text(t.note, style = type(9, Ink.secondary), modifier = Modifier.padding(top = 2.dp))
                     }
                 }
             }
@@ -336,9 +307,9 @@ private fun WholeBody(view: HomeView) {
 @Composable
 private fun Fold(t: FoldTile, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(3.dp)
-    Column(modifier.background(Ink.card, shape).border(1.dp, Ink.edge, shape).padding(start = 7.dp, end = 7.dp, top = 4.dp, bottom = 5.dp)) {
-        Text(t.label, style = TextStyle(fontSize = 8.sp, letterSpacing = 0.08.em, color = Ink.label))
-        Text(t.`value`, style = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Ink.primary), modifier = Modifier.padding(top = 1.dp))
-        Text(t.note, style = TextStyle(fontSize = 8.sp, color = if (t.accent) Ink.accent else Ink.label))
+    Column(modifier.background(Ink.card, shape).framed(Ink.edge, shape).padding(start = 7.dp, end = 7.dp, top = 4.dp, bottom = 5.dp)) {
+        Text(t.label, style = type(8, Ink.label, tracking = 0.08))
+        Text(t.`value`, style = type(13, weight = FontWeight.Bold), modifier = Modifier.padding(top = 1.dp))
+        Text(t.note, style = type(8, if (t.accent) Ink.accent else Ink.label))
     }
 }

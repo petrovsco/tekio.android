@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -29,6 +30,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.BuildConfig
+import fyi.tekio.app.Sheet
 import fyi.tekio.app.Tab
 
 /** Signed out, the one sign-in screen; signed in, the shell and its screens. */
@@ -69,6 +71,15 @@ private fun Shell(model: AppModel) {
         BottomBar(tab, model::go, onMore = { menu = true })
     }
     Menu(menu, model, onClose = { menu = false })
+    val sheet = model.sheet
+    key(sheet) {
+        when (sheet) {
+            null -> {}
+            Sheet.Readiness -> ReadinessSheet(model)
+            is Sheet.Muscle -> MuscleSheet(model, sheet)
+            is Sheet.Quality -> QualitySheet(model, sheet)
+        }
+    }
 }
 
 /** Said out loud when this build is not the one people install (0037): staging

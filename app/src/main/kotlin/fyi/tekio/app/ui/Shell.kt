@@ -42,14 +42,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.Tab
 import kotlinx.coroutines.delay
@@ -70,7 +67,7 @@ fun Header(tab: Tab, onMenu: () -> Unit, onProfile: () -> Unit) {
             GlyphButton(Glyph.Menu, "Open menu", onMenu)
             Text(
                 tab.title.uppercase(),
-                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.1.em, color = Ink.primary),
+                style = type(12, weight = FontWeight.Bold, line = XS, tracking = 0.1),
                 modifier = Modifier.weight(1f).semantics { heading() },
                 textAlign = TextAlign.Center,
             )
@@ -81,7 +78,7 @@ fun Header(tab: Tab, onMenu: () -> Unit, onProfile: () -> Unit) {
 }
 
 @Composable
-private fun GlyphButton(glyph: Glyph, says: String, onClick: () -> Unit) {
+internal fun GlyphButton(glyph: Glyph, says: String, onClick: () -> Unit) {
     Box(
         Modifier.size(36.dp).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = says },
         contentAlignment = Alignment.Center,
@@ -179,7 +176,7 @@ private fun MenuItem(glyph: Glyph, label: String, active: Boolean, enabled: Bool
         Box(Modifier.width(2.dp).height(26.dp).background(if (active) Ink.primary else Ink.card))
         Icon(glyph, 18.dp, ink, Modifier.padding(start = 14.dp))
         Text(
-            label, style = TextStyle(fontSize = 12.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal, color = ink),
+            label, style = type(12, ink, if (active) FontWeight.Bold else FontWeight.Normal, line = XS),
             modifier = Modifier.padding(start = 12.dp),
         )
     }
@@ -194,7 +191,7 @@ fun Toast(text: String, onSeen: () -> Unit) {
     }
     Text(
         text,
-        style = TextStyle(fontSize = 12.sp, lineHeight = 16.8.sp, color = Ink.card),
+        style = type(12, Ink.card, line = XS),
         modifier = Modifier
             .padding(16.dp)
             .background(Ink.primary, RoundedCornerShape(3.dp))

@@ -1,8 +1,6 @@
 package fyi.tekio.app.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,7 +38,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** Buttons in the chip tones one size up (§8): solid ink commits, ghost is
  *  the third-rank action. A spinner shows while a commit is on its way. */
@@ -58,14 +55,15 @@ fun Btn(
     Row(
         modifier
             .alpha(if (enabled) 1f else 0.4f)
-            .then(if (solid) Modifier.background(Ink.primary, shape).border(1.dp, Ink.primary, shape) else Modifier)
+            .then(if (solid) Modifier.background(Ink.primary, shape) else Modifier)
             .clickable(enabled = enabled && !working, role = Role.Button, onClick = onClick)
+            .padding(1.dp)
             .padding(horizontal = if (!solid) 0.dp else if (small) 10.dp else 12.dp, vertical = if (small) 4.dp else 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (working) Spinner(13.dp, if (solid) Ink.card else Ink.primary)
-        Text(text, style = TextStyle(fontSize = if (small) 11.sp else 12.sp, fontWeight = FontWeight.SemiBold, color = if (solid) Ink.card else Ink.label))
+        Text(text, style = type(if (small) 11 else 12, if (solid) Ink.card else Ink.label, FontWeight.SemiBold, line = if (small) 1.5 else XS))
     }
 }
 
@@ -81,7 +79,7 @@ fun Field(
     enabled: Boolean = true,
     /** What a password manager may fill in here. */
     fills: ContentType? = null,
-    textStyle: TextStyle = TextStyle(fontSize = 12.sp, color = Ink.primary),
+    textStyle: TextStyle = type(12, line = XS),
     focus: FocusRequester = remember { FocusRequester() },
     /** When this changes to something, the whole value is selected, so typing
      *  replaces it and a tap still corrects one character. */
@@ -120,7 +118,7 @@ fun Field(
                     Modifier
                         .fillMaxWidth()
                         .background(Ink.card, RoundedCornerShape(3.dp))
-                        .border(BorderStroke(1.dp, if (focused) Ink.primary else Ink.edge), RoundedCornerShape(3.dp))
+                        .framed(if (focused) Ink.primary else Ink.edge, RoundedCornerShape(3.dp))
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                 ) {
                     if (value.isEmpty()) Text(placeholder, style = textStyle.copy(color = Ink.aside, fontWeight = FontWeight.Normal))
@@ -138,7 +136,7 @@ fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
         modifier
             .fillMaxWidth()
             .background(Ink.card, RoundedCornerShape(3.dp))
-            .border(1.dp, Ink.edge, RoundedCornerShape(3.dp)),
+            .framed(Ink.edge, RoundedCornerShape(3.dp)),
     ) { content() }
 }
 

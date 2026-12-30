@@ -1,7 +1,9 @@
 package fyi.tekio.app.ui
 
+import android.graphics.Region as AndroidRegion
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -25,11 +29,15 @@ import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -42,8 +50,11 @@ import androidx.compose.ui.unit.sp
 import fyi.tekio.api.BodyMap
 import fyi.tekio.client.models.MapCallout
 import fyi.tekio.client.models.ZoneFill
+import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sin
 import kotlin.math.sqrt
 
 // The "what is missing" map, as the web's GapMap draws it: the API's figure
@@ -82,18 +93,32 @@ fun BodyMapView(
     modifier: Modifier = Modifier,
     /** Muscles today's open plan would reach (RFC 0098): outlined, never filled. */
     planned: Set<String> = emptySet(),
+    /** Opens a muscle: the one tapped, by its zone or its callout. */
+    onPick: ((String) -> Unit)? = null,
 ) {
     val map = remember { BodyMap.load() }
     val shapes = remember(map) { Shapes(map) }
     val measurer = rememberTextMeasurer()
     val byMuscle = remember(zones) { zones.associateBy { it.muscle } }
 
-    Canvas(modifier.fillMaxWidth().aspectRatio((map.viewBox[0] / map.viewBox[1]).toFloat())) {
+    val placed = remember(map, callouts, zeroData) { if (zeroData) emptyList() else place(map, callouts) }
+    val picker = remember(shapes) { Picker(map, shapes) }
+    val pick by rememberUpdatedState(onPick)
+    val taps = if (onPick == null) Modifier else Modifier.pointerInput(zones, placed) {
+        detectTapGestures { at ->
+            val s = size.width / map.viewBox[0].toFloat()
+            val words = placed.map { it.words(measurer, density * fontScale) }
+            picker.nearest(at / s, 1.dp.toPx() / s, placed, words)?.let { m -> pick?.invoke(byMuscle[m]?.pick ?: m) }
+        }
+    }
+    Canvas(
+        modifier.fillMaxWidth().aspectRatio((map.viewBox[0] / map.viewBox[1]).toFloat())
+            .semantics { contentDescription = "Muscle gap map" }.then(taps),
+    ) {
         val s = size.width / map.viewBox[0].toFloat()
         // Map units → pixels for type: the map scales, so its text does too.
         fun units(u: Double): TextUnit = (u * s / density / fontScale).sp
 
-        val placed = if (zeroData) emptyList() else place(map, callouts)
         // Shapes in the map's own units, scaled; type in pixels, at the
         // scaled place, so it is measured at the size it is drawn.
         withTransform({ scale(s, s, pivot = Offset.Zero) }) {
@@ -211,7 +236,66 @@ private fun DrawScope.hatch(path: Path) {
     }
 }
 
-private class Placed(val callout: MapCallout, val dot: Offset, val left: Boolean, var labelY: Float = 0f)
+private class Placed(val callout: MapCallout, val dot: Offset, val left: Boolean, var labelY: Float = 0f) {
+    /** The ground its two lines of type cover, in map units. */
+    fun words(measurer: TextMeasurer, perSp: Float): List<Rect> = listOf(
+        Triple(callout.label, 9f, 3f), Triple(callout.sub, 7.5f, 13f),
+    ).map { (text, units, below) ->
+        // Measured ten times over, so that whole pixels round nothing off.
+        val bold = if (callout.rank != null && units == 9f) FontWeight.Bold else FontWeight.Normal
+        val w = measurer.measure(text, TextStyle(fontSize = (units * 10 / perSp).sp, fontWeight = bold)).size.width / 10f
+        val x = if (left) 80f - w else 254f
+        Rect(x, labelY + below - units, x + w, labelY + below + units * 0.25f)
+    }
+}
+
+/** Finds the muscle a finger means. Most zones are 3 to 16 dp wide and a
+ *  fingertip lands 6 to 8 from where it aims (RFC 0100), so an exact hit wins,
+ *  and otherwise the muscle most of the nearest ring of points lands on. */
+private class Picker(private val map: BodyMap, shapes: Shapes) {
+    private val whole = AndroidRegion(-FINE * 200, -FINE * 200, FINE * 400, FINE * 400)
+    private fun region(p: Path): AndroidRegion {
+        val scaled = Path().apply { addPath(p); transform(Matrix().apply { scale(FINE.toFloat(), FINE.toFloat()) }) }
+        return AndroidRegion().apply { setPath(scaled.asAndroidPath(), whole) }
+    }
+    private val body = AndroidRegion(region(shapes.half)).apply { op(region(shapes.halfMirrored), AndroidRegion.Op.UNION) }
+    private val zones = listOf(map.figures.back to shapes.back, map.figures.front to shapes.front).map { (at, zones) ->
+        at to zones.map { (zone, path) -> zone.muscle to region(path) }.asReversed()
+    }
+
+    private fun at(p: Offset, placed: List<Placed>, words: List<List<Rect>>): String? {
+        placed.forEachIndexed { i, c ->
+            if ((p - c.dot).getDistance() <= 2.9f || words[i].any { it.contains(p) }) return c.callout.muscle
+        }
+        for ((figure, list) in zones) {
+            val x = ((p.x - figure.x) / map.figures.scale * FINE).toInt()
+            val y = ((p.y - figure.y) / map.figures.scale * FINE).toInt()
+            if (body.contains(x, y)) list.firstOrNull { it.second.contains(x, y) }?.let { return it.first }
+        }
+        return null
+    }
+
+    /** @param dp one dp in map units. */
+    fun nearest(p: Offset, dp: Float, placed: List<Placed>, words: List<List<Rect>>): String? {
+        at(p, placed, words)?.let { return it }
+        for (ring in RINGS) {
+            val hits = (0 until SPOKES).mapNotNull { i ->
+                val a = 2 * PI * i / SPOKES
+                at(p + Offset(cos(a).toFloat(), sin(a).toFloat()) * (ring * dp), placed, words)
+            }
+            if (hits.isNotEmpty()) return hits.groupingBy { it }.eachCount().maxBy { it.value }.key
+        }
+        return null
+    }
+
+    private companion object {
+        /** Regions hold whole numbers, so shapes are measured this much larger. */
+        const val FINE = 16
+        /** How far from the finger a tap still finds a muscle, in dp. */
+        val RINGS = listOf(4f, 8f, 11f, 14f)
+        const val SPOKES = 12
+    }
+}
 
 /** Positions for the callouts: front muscles label to the left, back to the
  *  right; labels on one side are nudged apart and the leader follows. */

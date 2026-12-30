@@ -6,6 +6,10 @@ import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.infrastructure.Serializer
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
+import fyi.tekio.client.models.QualityView
+import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.SyncRun
 import kotlinx.serialization.builtins.nullable
 import okhttp3.Interceptor
@@ -101,6 +105,13 @@ class Tekio(
     }
 
     override fun home(date: String, lastNight: String): HomeView = authed { api.getHomeView(date, lastNight) }
+
+    override fun readiness(date: String): ReadinessView = authed { api.getReadinessView(date) }
+
+    override fun muscle(name: String, date: String): MuscleView = authed { api.getMuscleView(date, name) }
+
+    override fun quality(quality: QualityView.Quality, date: String): QualityView =
+        authed { api.getQualityView(date, QualityGetQualityView.entries.first { it.value == quality.value }) }
 
     // Asked by hand: the answer may be `null`, which the generated client cannot
     // say of a whole answer.

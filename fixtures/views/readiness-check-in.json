@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-28",
+ "opensOn": "read",
+ "reading": {
+  "band": "OK",
+  "from": "check-in",
+  "gauge": {
+   "side": "inside",
+   "at": 0.5869565217391304,
+   "normal": {
+    "from": 0.3,
+    "to": 0.7
+   }
+  },
+  "labels": {
+   "value": "18 of 25",
+   "low": "16",
+   "high": "19"
+  },
+  "lines": [
+   "Today 18 of 25, inside your usual of 16–19."
+  ],
+  "source": "Your usual comes from your check-ins over the 28 days before today.",
+  "fellBack": null
+ },
+ "missing": null,
+ "notes": [],
+ "trend": {
+  "data": {
+   "days": [
+    {
+     "date": "2026-12-05",
+     "single": 16,
+     "read": 16,
+     "printed": 16
+    },
+    {
+     "date": "2026-12-06",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-07",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-08",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-09",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-10",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-11",
+     "single": 16,
+     "read": 16,
+     "printed": 16
+    },
+    {
+     "date": "2026-12-12",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-13",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-14",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-15",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-16",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-17",
+     "single": 16,
+     "read": 16,
+     "printed": 16
+    },
+    {
+     "date": "2026-12-18",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-19",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-20",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-21",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-22",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-23",
+     "single": 16,
+     "read": 16,
+     "printed": 16
+    },
+    {
+     "date": "2026-12-24",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    },
+    {
+     "date": "2026-12-25",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-26",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-27",
+     "single": 17,
+     "read": 17,
+     "printed": 17
+    },
+    {
+     "date": "2026-12-28",
+     "single": 18,
+     "read": 18,
+     "printed": 18
+    }
+   ],
+   "normal": {
+    "low": 15.130434782608695,
+    "high": 19.130434782608695
+   },
+   "full": false
+  },
+  "words": {
+   "title": "CHECK-IN",
+   "span": "28 DAYS + TODAY",
+   "singleName": "check-in",
+   "lineName": "daily total",
+   "bandName": "your usual",
+   "unit": " of 25",
+   "dots": false
+  }
+ },
+ "footnote": "Less certain than HRV. A 1-minute morning HRV reading would read your body directly.",
+ "log": [
+  {
+   "step": "check_in",
+   "label": "CHECK-IN",
+   "meta": "answered today"
+  },
+  {
+   "step": "sauna",
+   "label": "SAUNA",
+   "meta": "1× this week · 15 min"
+  },
+  {
+   "step": "cold",
+   "label": "COLD",
+   "meta": "nothing this week"
+  },
+  {
+   "step": "sleep",
+   "label": "SLEEP",
+   "meta": "nothing on record"
+  }
+ ]
+}

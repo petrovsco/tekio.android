@@ -1,6 +1,9 @@
 package fyi.tekio.api
 
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.QualityView
+import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.SyncRun
 
 /** Everything the app draws or asks for once somebody is signed in. [Tekio]
@@ -11,6 +14,15 @@ interface Reads {
 
     /** Everything Home prints, for the person's own day and last night. */
     fun home(date: String = Days.today(), lastNight: String = Days.lastNight()): HomeView
+
+    /** The readiness sheet: where the day's reading came from. */
+    fun readiness(date: String = Days.today()): ReadinessView
+
+    /** One muscle's sheet. */
+    fun muscle(name: String, date: String = Days.today()): MuscleView
+
+    /** The sessions that credited one whole-body quality. */
+    fun quality(quality: QualityView.Quality, date: String = Days.today()): QualityView
 
     /** The newest Garmin sync that brought data in, or null with none ever. */
     fun lastSync(): SyncRun?
