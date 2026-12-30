@@ -55,7 +55,7 @@ private fun Shell(model: AppModel) {
     BackHandler(enabled = tab != Tab.Home) { model.go(Tab.Home) }
 
     val sheet = model.sheet
-    Column(Modifier.fillMaxSize().covered(menu || sheet != null || model.editing != null)) {
+    Column(Modifier.fillMaxSize().covered(menu || sheet != null || model.editing.isNotEmpty())) {
         Column(Modifier.weight(1f).statusBarsPadding()) {
             if (BuildConfig.STAGING) StagingBanner()
             // Home carries its own header, the wordmark; the shell's would double it.
@@ -64,6 +64,7 @@ private fun Shell(model: AppModel) {
                 Box(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
                     when (tab) {
                         Tab.Home -> HomeScreen(model)
+                        Tab.Weights -> WeightsScreen(model)
                         else -> NotHereYet(tab)
                     }
                 }
@@ -72,7 +73,7 @@ private fun Shell(model: AppModel) {
         BottomBar(tab, model::go, onMore = { menu = true })
     }
     Menu(menu, model, onClose = { menu = false })
-    Box(Modifier.covered(model.editing != null)) {
+    Box(Modifier.covered(model.editing.isNotEmpty())) {
         key(sheet) {
             when (sheet) {
                 null -> {}
@@ -83,7 +84,7 @@ private fun Shell(model: AppModel) {
             }
         }
     }
-    model.editing?.let { key(it) { EditSheet(model, it) } }
+    model.editing.let { if (it.isNotEmpty()) key(it) { EditSheet(model, it) } }
     // Over every sheet: a refused write is usually said from inside one.
     model.toast?.let {
         Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.TopCenter) { Toast(it, model::toastSeen) }

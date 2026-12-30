@@ -50,6 +50,11 @@ import kotlin.math.roundToInt
  *  exercises, ready for the next one. */
 @Composable
 fun MuscleSheet(model: AppModel, sheet: Sheet.Muscle) {
+    val ask = Ask.Muscle(sheet.name)
+    val (view, failed) = model.shown(ask)
+    // Asked for with the read, so the exercises are there by the time they are opened.
+    model.shown(Ask.MuscleLifts(sheet.name))
+    model.shown(Ask.Lifts)
     var picking by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf<LiftDraft?>(null) }
     var saved by rememberSaved()
@@ -62,20 +67,16 @@ fun MuscleSheet(model: AppModel, sheet: Sheet.Muscle) {
                 draft = null
             }
             picking -> PickLift(model, sheet.name, saved, onUndone = { saved = null }, onBack = { picking = false }) { draft = it }
-            else -> {
-                val ask = Ask.Muscle(sheet.name)
-                val (view, failed) = model.viewed(ask)
-                BottomSheet(
-                    sheet.name, model::closeSheet,
-                    footer = {
-                        saved?.let { SavedNote(model, it) { saved = null } }
-                        FootButton("Log sets for ${sheet.name}", { picking = true }, glyph = Glyph.Plus)
-                    },
-                ) { close ->
-                    SheetHeader(close, title = sheet.name)
-                    if (view != null) Readout(view)
-                    else if (failed) ReadFailed(sheet.name, { model.read(ask) }, Modifier.padding(top = 4.dp, bottom = 12.dp))
-                }
+            else -> BottomSheet(
+                sheet.name, model::closeSheet,
+                footer = {
+                    saved?.let { SavedNote(model, it) { saved = null } }
+                    FootButton("Log sets for ${sheet.name}", { picking = true }, glyph = Glyph.Plus)
+                },
+            ) { close ->
+                SheetHeader(close, title = sheet.name)
+                if (view != null) Readout(view)
+                else if (failed) ReadFailed(sheet.name, { model.read(ask) }, Modifier.padding(top = 4.dp, bottom = 12.dp))
             }
         }
     }

@@ -2,6 +2,7 @@ package fyi.tekio.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,34 +21,81 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import fyi.tekio.api.Entry
 import fyi.tekio.api.Logged
+import fyi.tekio.api.SetText
 import fyi.tekio.api.plain
+import fyi.tekio.api.problem
+import fyi.tekio.api.sets
+import fyi.tekio.api.text
+import fyi.tekio.api.timed
 import fyi.tekio.api.typed
 import fyi.tekio.app.AppModel
 import fyi.tekio.client.models.DonationEntry
+import fyi.tekio.client.models.LiftSet
 
-/** An entry already on record, corrected in place. */
+/** What is already on record, corrected in place: one entry, or a superset's
+ *  lifts together. */
 @Composable
-fun EditSheet(model: AppModel, logged: Logged<*>) = when (val entry = logged.entry) {
-    is Entry.Lift -> Unit // Corrected on Weights, which the phone does not have yet.
+fun EditSheet(model: AppModel, together: List<Logged<*>>) {
+    val lifts = together.mapNotNull { l -> (l.entry as? Entry.Lift)?.let { Logged(l.id, it) } }
+    if (lifts.isNotEmpty()) LiftsForm(model, lifts) else EntryForm(model, together.single())
+}
+
+@Composable
+private fun EntryForm(model: AppModel, logged: Logged<*>) = when (val entry = logged.entry) {
+    is Entry.Lift -> Unit
     is Entry.Bout -> BoutForm(model, logged, entry)
     is Entry.Sleep -> SleepForm(model, logged, entry)
     is Entry.Weight -> WeightForm(model, logged, entry)
     is Entry.Donation -> DonationForm(model, logged, entry)
 }
 
-/** @param changed the entry as the fields now say it, or null while one of them
- *    does not hold a number: Save waits for it. */
+/** @param changed what the fields now say, or null while one of them does not
+ *    hold a number: Save waits for it. */
+@Composable
+private fun Corrected(model: AppModel, title: String, changed: List<Logged<*>>?, fields: @Composable () -> Unit) = Modal(
+    title, model::closeEdit,
+    footer = {
+        Btn("Cancel", model::closeEdit, Modifier.weight(1f), tone = Tone.Outline)
+        Btn("Save", {
+            changed?.let { to -> model.write({ p -> to.forEach { p.edit(it.id, it.entry) } }, "Updated!", "Failed to update.") { model.closeEdit() } }
+        }, Modifier.weight(1f), enabled = changed != null && !model.writing, working = model.writing)
+    },
+) { fields() }
+
+/** A lift's sets and their day, or every lift of a superset's (RFC 0106). */
+@Composable
+private fun LiftsForm(model: AppModel, lifts: List<Logged<Entry.Lift>>) {
+    var date by remember { mutableStateOf(lifts[0].entry.date) }
+    val grids = remember { lifts.map { mutableStateOf<List<SetText>>(it.entry.sets.map(LiftSet::text)) } }
+    // A logged hold stays a hold (RFC 0107).
+    val timed = remember { lifts.map { l -> l.entry.sets.any { it.timed } } }
+    val changed = lifts.mapIndexed { i, l -> Logged(l.id, l.entry.copy(date = date, sets = grids[i].value.sets(timed[i]))) }
+    // Savable only with at least one set each, and none the log would refuse.
+    val ok = changed.all { it.entry.sets.isNotEmpty() } && grids.withIndex().all { (i, g) -> g.value.problem(timed[i]) == null }
+    val name = lifts[0].entry.exercise
+    Corrected(model, "Edit ${if (lifts.size == 1) "Exercise" else groupName(lifts.size)}", changed.takeIf { ok }) {
+        if (lifts.size == 1) {
+            Text(name, style = type(13, weight = FontWeight.Bold))
+            DateField("Date", date, { date = it })
+            SetsGrid(name, grids[0].value, timed[0]) { grids[0].value = it }
+        } else Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            DateField("Date", date, { date = it })
+            for ((i, l) in lifts.withIndex()) {
+                Column(Modifier.fillMaxWidth().background(Ink.hairline, RoundedCornerShape(3.dp)).framed(Ink.edge, RoundedCornerShape(3.dp)).padding(10.dp)) {
+                    Row(Modifier.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        SupersetBadge()
+                        Text(l.entry.exercise, style = type(12, weight = FontWeight.Bold, line = XS))
+                    }
+                    SetsGrid(l.entry.exercise, grids[i].value, timed[i]) { grids[i].value = it }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun Form(model: AppModel, logged: Logged<*>, title: String, changed: Entry?, fields: @Composable () -> Unit) {
-    Modal(
-        title, model::closeEdit,
-        footer = {
-            Btn("Cancel", model::closeEdit, Modifier.weight(1f), tone = Tone.Outline)
-            Btn("Save", {
-                changed?.let { to -> model.write({ it.edit(logged.id, to) }, "Updated!", "Failed to update.") { model.closeEdit() } }
-            }, Modifier.weight(1f), enabled = changed != null && !model.writing, working = model.writing)
-        },
-    ) {
+    Corrected(model, title, changed?.let { listOf(Logged(logged.id, it)) }) {
         fields()
         // Sauna, cold and sleep have no history screen of their own to be deleted from.
         if (logged.entry is Entry.Bout || logged.entry is Entry.Sleep) {
@@ -65,7 +113,7 @@ private fun InRow(content: @Composable RowScope.() -> Unit) =
 
 @Composable
 private fun Number(label: String, value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier) =
-    Field(label, value, onChange, modifier, placeholder, KeyboardType.Decimal)
+    Field(label, value, onChange, modifier, placeholder = placeholder, keyboardType = KeyboardType.Decimal)
 
 /** An empty box is no value; anything else has to be a number. */
 private fun optional(text: String): Pair<Double?, Boolean> = typed(text).let { it to (it != null || text.isBlank()) }

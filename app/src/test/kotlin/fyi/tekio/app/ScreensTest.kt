@@ -7,8 +7,10 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -27,6 +29,8 @@ import fyi.tekio.api.NoAnswer
 import fyi.tekio.api.Person
 import fyi.tekio.api.Refused
 import fyi.tekio.api.Tekio
+import fyi.tekio.api.logged
+import fyi.tekio.app.ui.gridlines
 import fyi.tekio.app.ui.App
 import fyi.tekio.client.models.BodyweightEntry
 import fyi.tekio.client.models.CheckInAnswers
@@ -455,13 +459,91 @@ class ScreensTest {
         assertEquals(emptyList<Any>(), log.sent)
     }
 
+    @Test @Config(qualifiers = "w412dp-h1060dp-420dpi")
+    fun `the lift log opens in full, and draws a lift's progress`() {
+        val model = around(sample("home"))
+        compose.runOnIdle { model.go(Tab.Weights) }
+        compose.onNodeWithText("Show 11 more").assertIsDisplayed()
+        // One session is no progress to draw.
+        compose.onNodeWithText("Not enough data to chart").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Exercise, Back Squat").performClick()
+        compose.onAllNodesWithText("Bench Press").onLast().performClick()
+        compose.onNodeWithContentDescription("Exercise, Bench Press").assertIsDisplayed()
+        shot("weights-log")
+        val chart = compose.onNodeWithContentDescription("Max weight, ", substring = true)
+        chart.performTouchInput { click(Offset(width * 0.55f, height * 0.4f)) }
+        compose.onNodeWithText("Max weight : ", substring = true).assertIsDisplayed()
+        shot("weights-point")
+        compose.onNodeWithText("Volume").performClick()
+        compose.onNodeWithContentDescription("Volume, ", substring = true).assertIsDisplayed()
+        // A hold is drawn by its seconds, and has no volume to pick.
+        compose.onNodeWithContentDescription("Exercise, Bench Press").performClick()
+        compose.onNodeWithText("Plank").performClick()
+        compose.onNodeWithText("LONGEST HOLD").assertIsDisplayed()
+        shot("weights-hold")
+        compose.onNodeWithText("Show 11 more").performScrollTo().performClick()
+        compose.onAllNodesWithText("S1: 57.5kg×8").onFirst().performScrollTo()
+        compose.onNodeWithText("SS").assertIsDisplayed()
+        shot("weights-open")
+        compose.onNodeWithText("Show less").performScrollTo().performClick()
+        compose.onNodeWithText("Show 11 more").assertExists()
+    }
+
+    /** What recharts' own getNiceTickValues answers for the same ranges. */
+    @Test fun `the chart has the web's gridlines`() {
+        val web = mapOf(
+            (50.0 to 60.0) to listOf(48.0, 51.0, 54.0, 57.0, 60.0), (20.0 to 22.5) to listOf(19.5, 20.25, 21.0, 21.75, 22.5),
+            (1500.0 to 4200.0) to listOf(1400.0, 2100.0, 2800.0, 3500.0, 4200.0), (0.0 to 0.0) to listOf(0.0, 1.0, 2.0, 3.0, 4.0),
+            (60.0 to 60.0) to listOf(58.0, 59.0, 60.0, 61.0, 62.0), (97.5 to 102.5) to listOf(96.0, 98.0, 100.0, 102.0, 104.0),
+            (0.0 to 45.0) to listOf(0.0, 15.0, 30.0, 45.0, 60.0), (33.0 to 181.0) to listOf(0.0, 50.0, 100.0, 150.0, 200.0),
+        )
+        assertEquals(web, web.mapValues { (range, _) -> gridlines(range.first, range.second) })
+    }
+
+    @Test fun `a logged lift is corrected and deleted, a superset as one`() {
+        val log = Log()
+        val model = around(log)
+        compose.runOnIdle { model.go(Tab.Weights) }
+        compose.onAllNodesWithContentDescription("Edit").onFirst().performScrollTo().performClick()
+        shot("edit-lift")
+        compose.onNodeWithContentDescription("Bench Press, set 1 reps").performTextReplacement("8.5")
+        compose.onNodeWithText("Set 1: Reps must be a whole number.").assertIsDisplayed()
+        compose.onNodeWithText("Save").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Bench Press, set 1 reps").performTextReplacement("9")
+        compose.onNodeWithContentDescription("Remove set 4").performClick()
+        // A new row is not a set until its reps are typed.
+        compose.onNodeWithText("+ Add set").performClick()
+        compose.onNodeWithText("Save").performClick()
+        val day = log.rows().weights.first { it.id == "w1" }.date
+        val sets = listOf(LiftSet(60.0, 9.0), LiftSet(60.0, 8.0), LiftSet(60.0, 8.0))
+        assertEquals(listOf<Any>("w1" to Entry.Lift(day, "Bench Press", sets)), log.sent)
+        compose.onNodeWithText("Edit Exercise").assertDoesNotExist()
+
+        compose.onAllNodesWithContentDescription("Delete").onFirst().performScrollTo().performClick()
+        compose.onNodeWithText("No").performClick()
+        assertEquals(1, log.sent.size)
+        compose.onAllNodesWithContentDescription("Delete").onFirst().performClick()
+        compose.onNodeWithText("Yes").performClick()
+        assertEquals("remove w1", log.sent.last())
+
+        compose.onNodeWithText("Show 11 more").performScrollTo().performClick()
+        log.sent.clear()
+        compose.runOnIdle { model.edit(log.rows().weights.filter { it.supersetId != null }.map { it.logged() }) }
+        compose.onNodeWithText("Edit Superset").assertIsDisplayed()
+        shot("edit-superset")
+        compose.onNodeWithContentDescription("Leg Extension, set 3 weight").performScrollTo().performTextReplacement("50")
+        compose.onNodeWithText("Save").performClick()
+        assertEquals(listOf("h1", "h2"), log.sent.map { (it as Pair<*, *>).first })
+        assertEquals(50.0, ((log.sent.last() as Pair<*, *>).second as Entry.Lift).sets.last().weight, 0.0)
+    }
+
     @Test fun `the bar, the menu and a screen that is not here yet`() {
         val model = around(sample("home"))
         compose.onNodeWithText("What to do about it", useUnmergedTree = true).assertExists()
-        compose.onNode(hasText("WEIGHTS")).performClick()
-        assertEquals(Tab.Weights, model.tab)
-        compose.onNodeWithText("Weights is not in the phone app yet. The web app has it.").assertIsDisplayed()
-        shot("weights-not-yet")
+        compose.onNode(hasText("CARDIO")).performClick()
+        assertEquals(Tab.Cardio, model.tab)
+        compose.onNodeWithText("Cardio is not in the phone app yet. The web app has it.").assertIsDisplayed()
+        shot("not-yet")
         compose.onNode(hasText("MORE")).performClick()
         compose.waitForIdle()
         shot("menu")

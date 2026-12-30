@@ -78,7 +78,7 @@ private enum class Step(val value: String) {
  */
 @Composable
 fun ReadinessSheet(model: AppModel) {
-    val (view, failed) = model.viewed(Ask.Readiness)
+    val (view, failed) = model.shown(Ask.Readiness)
     var picked by rememberSaveable { mutableStateOf<Step?>(null) }
     // When today's reading is the thing missing, the sheet opens on it, also
     // when the view that says so arrives after the sheet.

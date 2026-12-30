@@ -54,14 +54,14 @@ private fun Picked(label: String, value: String, onClick: () -> Unit, glyph: Gly
     }
 }
 
-/** The day something happened on, picked from a calendar. */
+/** The day something happened on, picked from a calendar; null is any day. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DateField(label: String, value: String, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
+fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     Column(modifier) {
         FieldLabel(label)
-        Picked(label, dayInWords(Days.parse(value), weekday = false), { open = true })
+        Picked(label, value?.let { dayInWords(Days.parse(it), weekday = false) } ?: "Any day", { open = true })
     }
     if (!open) return
     // The system's own calendar, in the app's ink instead of its colours.
@@ -72,7 +72,7 @@ fun DateField(label: String, value: String, onPick: (String) -> Unit, modifier: 
         ),
     ) {
         // The calendar counts in UTC days, so the day goes in and out as one.
-        val state = rememberDatePickerState(LocalDate.parse(value).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val state = rememberDatePickerState(LocalDate.parse(value ?: Days.today()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
         DatePickerDialog(
             onDismissRequest = { open = false },
             confirmButton = {
@@ -89,10 +89,10 @@ fun DateField(label: String, value: String, onPick: (String) -> Unit, modifier: 
 
 /** One of a short list, in a menu. */
 @Composable
-fun <T> SelectField(label: String, value: T, options: List<T>, words: (T) -> String, onPick: (T) -> Unit, modifier: Modifier = Modifier) {
+fun <T> SelectField(label: String, value: T, options: List<T>, words: (T) -> String, onPick: (T) -> Unit, modifier: Modifier = Modifier, bare: Boolean = false) {
     var open by remember { mutableStateOf(false) }
     Column(modifier) {
-        FieldLabel(label)
+        if (!bare) FieldLabel(label)
         Box {
             Picked(label, words(value), { open = true }, Glyph.ChevronDown)
             DropdownMenu(open, { open = false }, containerColor = Ink.card, shape = RoundedCornerShape(3.dp)) {

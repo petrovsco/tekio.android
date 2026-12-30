@@ -1,0 +1,1509 @@
+{
+ "Back Squat": {
+  "date": "2026-12-28",
+  "exercise": "Back Squat",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "w2",
+    "day": "25 Dec",
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ],
+    "line": "90kg×5 · 90kg×5 · 90kg×5 · 90kg×5 · 90kg×5"
+   },
+   {
+    "from": "strength",
+    "label": "Strength",
+    "id": "w2",
+    "day": "25 Dec",
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ],
+    "line": "90kg×5 · 90kg×5 · 90kg×5 · 90kg×5 · 90kg×5"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "w2",
+    "day": "25 Dec",
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ],
+    "line": "90kg×5 · 90kg×5 · 90kg×5 · 90kg×5 · 90kg×5"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "w2",
+    "day": "25 Dec",
+    "sets": [
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     },
+     {
+      "weight": 90,
+      "reps": 5
+     }
+    ],
+    "line": "90kg×5 · 90kg×5 · 90kg×5 · 90kg×5 · 90kg×5"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 90,
+    "reps": 5
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "w2",
+     "label": "25 Dec",
+     "maxWeight": 90,
+     "volume": 2250,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Bench Press": {
+  "date": "2026-12-28",
+  "exercise": "Bench Press",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "w1",
+    "day": "yesterday",
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ],
+    "line": "60kg×8 · 60kg×8 · 60kg×8 · 60kg×8"
+   },
+   {
+    "from": "hypertrophy",
+    "label": "Hypertrophy",
+    "id": "w1",
+    "day": "yesterday",
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ],
+    "line": "60kg×8 · 60kg×8 · 60kg×8 · 60kg×8"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "w1",
+    "day": "yesterday",
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ],
+    "line": "60kg×8 · 60kg×8 · 60kg×8 · 60kg×8"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "w1",
+    "day": "yesterday",
+    "sets": [
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     },
+     {
+      "weight": 60,
+      "reps": 8
+     }
+    ],
+    "line": "60kg×8 · 60kg×8 · 60kg×8 · 60kg×8"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 60,
+    "reps": 8
+   },
+   {
+    "weight": 50,
+    "reps": 10
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "b5",
+     "label": "1 Nov",
+     "maxWeight": 50,
+     "volume": 1200,
+     "longest": 0
+    },
+    {
+     "key": "b4",
+     "label": "8 Nov",
+     "maxWeight": 50,
+     "volume": 1500,
+     "longest": 0
+    },
+    {
+     "key": "b3",
+     "label": "15 Nov",
+     "maxWeight": 52.5,
+     "volume": 1260,
+     "longest": 0
+    },
+    {
+     "key": "b2",
+     "label": "22 Nov",
+     "maxWeight": 55,
+     "volume": 1320,
+     "longest": 0
+    },
+    {
+     "key": "b1",
+     "label": "29 Nov",
+     "maxWeight": 57.5,
+     "volume": 1610,
+     "longest": 0
+    },
+    {
+     "key": "b0",
+     "label": "6 Dec",
+     "maxWeight": 57.5,
+     "volume": 1840,
+     "longest": 0
+    },
+    {
+     "key": "w1",
+     "label": "27 Dec",
+     "maxWeight": 60,
+     "volume": 1920,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Cable Face Pull": {
+  "date": "2026-12-28",
+  "exercise": "Cable Face Pull",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "h1",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     }
+    ],
+    "line": "20kg×15 · 20kg×15 · 20kg×15"
+   },
+   {
+    "from": "muscular_endurance",
+    "label": "Endurance",
+    "id": "h1",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     }
+    ],
+    "line": "20kg×15 · 20kg×15 · 20kg×15"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "h1",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     }
+    ],
+    "line": "20kg×15 · 20kg×15 · 20kg×15"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "h1",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     },
+     {
+      "weight": 20,
+      "reps": 15
+     }
+    ],
+    "line": "20kg×15 · 20kg×15 · 20kg×15"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 20,
+    "reps": 15
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "h1",
+     "label": "11 Dec",
+     "maxWeight": 20,
+     "volume": 900,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Lat Pulldown": {
+  "date": "2026-12-28",
+  "exercise": "Lat Pulldown",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "w3",
+    "day": "23 Dec",
+    "sets": [
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     }
+    ],
+    "line": "55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10"
+   },
+   {
+    "from": "hypertrophy",
+    "label": "Hypertrophy",
+    "id": "w3",
+    "day": "23 Dec",
+    "sets": [
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     }
+    ],
+    "line": "55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "w3",
+    "day": "23 Dec",
+    "sets": [
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     }
+    ],
+    "line": "55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "w3",
+    "day": "23 Dec",
+    "sets": [
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     },
+     {
+      "weight": 55,
+      "reps": 10
+     }
+    ],
+    "line": "55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10 · 55kg×10"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 55,
+    "reps": 10
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "w3",
+     "label": "23 Dec",
+     "maxWeight": 55,
+     "volume": 8800,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Lateral Raise": {
+  "date": "2026-12-28",
+  "exercise": "Lateral Raise",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "w4",
+    "day": "20 Dec",
+    "sets": [
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     }
+    ],
+    "line": "8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15"
+   },
+   {
+    "from": "muscular_endurance",
+    "label": "Endurance",
+    "id": "w4",
+    "day": "20 Dec",
+    "sets": [
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     }
+    ],
+    "line": "8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "w4",
+    "day": "20 Dec",
+    "sets": [
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     }
+    ],
+    "line": "8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "w4",
+    "day": "20 Dec",
+    "sets": [
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     },
+     {
+      "weight": 8,
+      "reps": 15
+     }
+    ],
+    "line": "8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15 · 8kg×15"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 8,
+    "reps": 15
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "w4",
+     "label": "20 Dec",
+     "maxWeight": 8,
+     "volume": 2880,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Leg Curl": {
+  "date": "2026-12-28",
+  "exercise": "Leg Curl",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "w5",
+    "day": "18 Dec",
+    "sets": [
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     }
+    ],
+    "line": "40kg×12 · 40kg×12 · 40kg×12"
+   },
+   {
+    "from": "hypertrophy",
+    "label": "Hypertrophy",
+    "id": "w5",
+    "day": "18 Dec",
+    "sets": [
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     }
+    ],
+    "line": "40kg×12 · 40kg×12 · 40kg×12"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "w5",
+    "day": "18 Dec",
+    "sets": [
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     }
+    ],
+    "line": "40kg×12 · 40kg×12 · 40kg×12"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "w5",
+    "day": "18 Dec",
+    "sets": [
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     },
+     {
+      "weight": 40,
+      "reps": 12
+     }
+    ],
+    "line": "40kg×12 · 40kg×12 · 40kg×12"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 40,
+    "reps": 12
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "w5",
+     "label": "18 Dec",
+     "maxWeight": 40,
+     "volume": 1440,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Leg Extension": {
+  "date": "2026-12-28",
+  "exercise": "Leg Extension",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "h2",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 47.5,
+      "reps": 10
+     }
+    ],
+    "line": "45kg×12 · 45kg×12 · 47.5kg×10"
+   },
+   {
+    "from": "hypertrophy",
+    "label": "Hypertrophy",
+    "id": "h2",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 47.5,
+      "reps": 10
+     }
+    ],
+    "line": "45kg×12 · 45kg×12 · 47.5kg×10"
+   },
+   {
+    "from": "max_weight",
+    "label": "Max weight",
+    "id": "h2",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 47.5,
+      "reps": 10
+     }
+    ],
+    "line": "45kg×12 · 45kg×12 · 47.5kg×10"
+   },
+   {
+    "from": "max_volume",
+    "label": "Max volume",
+    "id": "h2",
+    "day": "11 Dec",
+    "sets": [
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 45,
+      "reps": 12
+     },
+     {
+      "weight": 47.5,
+      "reps": 10
+     }
+    ],
+    "line": "45kg×12 · 45kg×12 · 47.5kg×10"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 45,
+    "reps": 12
+   },
+   {
+    "weight": 47.5,
+    "reps": 10
+   }
+  ],
+  "progress": {
+   "timed": false,
+   "points": [
+    {
+     "key": "h2",
+     "label": "11 Dec",
+     "maxWeight": 47.5,
+     "volume": 1555,
+     "longest": 0
+    }
+   ]
+  }
+ },
+ "Plank": {
+  "date": "2026-12-28",
+  "exercise": "Plank",
+  "fills": [
+   {
+    "from": "last",
+    "label": "Last",
+    "id": "h3",
+    "day": "10 Dec",
+    "sets": [
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 45
+     },
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 45
+     },
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 60
+     }
+    ],
+    "line": "45 s · 45 s · 60 s"
+   },
+   {
+    "from": "muscular_endurance",
+    "label": "Endurance",
+    "id": "h3",
+    "day": "10 Dec",
+    "sets": [
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 45
+     },
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 45
+     },
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 60
+     }
+    ],
+    "line": "45 s · 45 s · 60 s"
+   },
+   {
+    "from": "max_weight",
+    "label": "Longest",
+    "id": "h3",
+    "day": "10 Dec",
+    "sets": [
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 45
+     },
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 45
+     },
+     {
+      "weight": 0,
+      "reps": 1,
+      "seconds": 60
+     }
+    ],
+    "line": "45 s · 45 s · 60 s"
+   }
+  ],
+  "bests": [
+   {
+    "weight": 0,
+    "reps": 1,
+    "seconds": 60
+   },
+   {
+    "weight": 5,
+    "reps": 1,
+    "seconds": 40
+   }
+  ],
+  "progress": {
+   "timed": true,
+   "points": [
+    {
+     "key": "h4",
+     "label": "3 Dec",
+     "maxWeight": 5,
+     "volume": 0,
+     "longest": 40
+    },
+    {
+     "key": "h3",
+     "label": "10 Dec",
+     "maxWeight": 0,
+     "volume": 0,
+     "longest": 60
+    }
+   ]
+  }
+ }
+}

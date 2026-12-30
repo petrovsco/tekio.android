@@ -13,6 +13,7 @@ import fyi.tekio.client.models.ApiWeightsIdPatchRequest
 import fyi.tekio.client.models.ApiWeightsPostRequest
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
@@ -21,6 +22,7 @@ import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeightsView
 import kotlinx.serialization.builtins.nullable
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -126,6 +128,9 @@ class Tekio(
 
     override fun lifts(date: String): LiftsView = authed { api.getLiftsView(date) }
     override fun muscleLifts(name: String, date: String): MuscleLiftsView = authed { api.getMuscleLiftsView(date, name) }
+
+    override fun weights(date: String): WeightsView = authed { api.getWeightsView(date) }
+    override fun lift(exercise: String, entry: String?, date: String): LiftView = authed { api.getLiftView(date, exercise, entry) }
 
     override fun rows(): StartRows = authed { api.apiStartGet() }
 

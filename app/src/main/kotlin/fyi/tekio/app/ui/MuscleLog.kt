@@ -17,14 +17,11 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -88,9 +85,6 @@ class LiftDraft(lift: MuscleLift) {
     }
 }
 
-/** How many rows of the list a frame draws: a screenful. */
-private const val ROWS_A_FRAME = 16
-
 /** Every exercise that can feed the muscle, as the API orders them. A search
  *  covers the whole catalogue and everything logged, by name or by any of its
  *  spellings; a match that does not train this muscle says so. */
@@ -113,16 +107,7 @@ fun PickLift(model: AppModel, muscle: String, saved: Saved?, onUndone: () -> Uni
         val again = saved != null || choices.orEmpty().any { it.today }
         StepHeader("${if (again) "ADD ANOTHER" else "LOG SETS"} FOR ${muscle.uppercase()}", onBack, close)
         Search(query) { query = it }
-        // A broad search finds hundreds: the first screenful at once, the rest
-        // over the next frames, so typing never waits for them.
-        var drawn by remember(shown) { mutableIntStateOf(ROWS_A_FRAME) }
-        LaunchedEffect(shown) {
-            while (drawn < shown.size) {
-                withFrameNanos { }
-                drawn += ROWS_A_FRAME
-            }
-        }
-        for (lift in shown.take(drawn)) key(lift.name) { LiftRow(lift) { onPick(LiftDraft(lift)) } }
+        ByFrames(shown) { _, lift -> key(lift.name) { LiftRow(lift) { onPick(LiftDraft(lift)) } } }
         if (lifts.failed) ReadFailed("The exercises for $muscle", { model.read(Ask.MuscleLifts(muscle)) }, Modifier.padding(vertical = 12.dp))
         if (sought.isNotEmpty() && namesFailed) ReadFailed("The exercise list", { model.read(Ask.Lifts) }, Modifier.padding(vertical = 12.dp))
         if (choices != null && (sought.isEmpty() || names != null) && shown.isEmpty() && newName == null) {

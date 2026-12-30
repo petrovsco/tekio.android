@@ -86,9 +86,38 @@ internal fun valueAxis(values: List<Double>): ValueAxis {
     return ValueAxis(from, to, (ceil(from / step).toInt()..floor(to / step).toInt()).map { it * step })
 }
 
+/** Touching a chart reads the point under the finger, sliding moves it, and a
+ *  second tap at the same place puts it away.
+ *
+ *  @param n how many points stand on an even step between `left` and `right`. */
+internal fun Modifier.read(key: Any, n: Int, left: Dp, right: Dp, shown: () -> Int?, show: (Int?) -> Unit) = pointerInput(key) {
+    val from = left.toPx()
+    val plot = size.width - from - right.toPx()
+    fun x(i: Int) = from + plot * i / (n - 1)
+    fun showAt(at: Offset) = show((((at.x - from) / plot).coerceIn(0f, 1f) * (n - 1)).roundToInt())
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        val away = shown()?.let { abs(down.position.x - x(it)) <= REACH.toPx() } == true
+        if (!away) showAt(down.position)
+        val slid = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ ->
+            change.consume()
+            showAt(change.position)
+        }
+        if (slid != null) {
+            horizontalDrag(slid.id) {
+                it.consume()
+                showAt(it.position)
+            }
+        } else if (away || currentEvent.changes.any { it.pressed }) {
+            // A second tap, or a touch the screen took for a scroll.
+            show(null)
+        }
+    }
+}
+
 /** A monotone cubic through points on an even step (Steffen's method, as d3's
  *  curveMonotoneX): smooth, and never past a day's own value. */
-private fun monotone(pts: List<Offset>): Path {
+internal fun monotone(pts: List<Offset>): Path {
     val n = pts.size
     val s = (0 until n - 1).map { (pts[it + 1].y - pts[it].y) / (pts[it + 1].x - pts[it].x) }
     val t = FloatArray(n) { i ->
@@ -136,30 +165,7 @@ fun ReadinessTrend(trend: ReadinessViewTrend, modifier: Modifier = Modifier) {
         Canvas(
             Modifier.fillMaxWidth().height(HEIGHT)
                 .semantics { contentDescription = "${words.title}: the ${words.lineName} against ${words.bandName}, ${head.lowercase()}" }
-                .pointerInput(trend) {
-                    val left = LEFT.toPx()
-                    val plot = size.width - left - RIGHT.toPx()
-                    fun x(i: Int) = left + plot * i / (n - 1)
-                    fun show(at: Offset) { shown = (((at.x - left) / plot).coerceIn(0f, 1f) * (n - 1)).roundToInt() }
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        val away = shown?.let { abs(down.position.x - x(it)) <= REACH.toPx() } == true
-                        if (!away) show(down.position)
-                        val slid = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ ->
-                            change.consume()
-                            show(change.position)
-                        }
-                        if (slid != null) {
-                            horizontalDrag(slid.id) {
-                                it.consume()
-                                show(it.position)
-                            }
-                        } else if (away || currentEvent.changes.any { it.pressed }) {
-                            // A second tap, or a touch the sheet took for a scroll.
-                            shown = null
-                        }
-                    }
-                },
+                .read(trend, n, LEFT, RIGHT, { shown }) { shown = it },
         ) {
             val left = LEFT.toPx()
             val top = TOP.toPx()

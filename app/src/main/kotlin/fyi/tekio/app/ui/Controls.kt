@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.TextRange
@@ -94,6 +95,8 @@ fun Field(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** The label is only said, where a column's head or a card already prints it. */
+    bare: Boolean = false,
     placeholder: String = "",
     keyboardType: KeyboardType = KeyboardType.Text,
     enabled: Boolean = true,
@@ -111,7 +114,7 @@ fun Field(
     val shown = if (held.text == value) held else TextFieldValue(value, TextRange(value.length))
     LaunchedEffect(selectAll) { if (selectAll != null) held = TextFieldValue(value, TextRange(0, value.length)) }
     Column(modifier) {
-        FieldLabel(label)
+        if (!bare) FieldLabel(label)
         BasicTextField(
             value = shown,
             onValueChange = {
@@ -146,6 +149,15 @@ fun Field(
                 }
             },
         )
+    }
+}
+
+/** A card's heading: what it holds, and what can be picked beside it. The title keeps its own margin, as on the web. */
+@Composable
+fun CardTitle(text: String, modifier: Modifier = Modifier, beside: (@Composable () -> Unit)? = null) {
+    Row(modifier.fillMaxWidth().padding(bottom = if (beside == null) 0.dp else 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text.uppercase(), style = Type.label(9, 0.14), modifier = Modifier.weight(1f).padding(bottom = 8.dp).semantics { heading() })
+        beside?.invoke()
     }
 }
 

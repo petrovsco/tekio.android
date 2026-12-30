@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-28",
+ "log": [
+  {
+   "date": "2026-12-27",
+   "day": "Yesterday",
+   "group": null,
+   "lifts": [
+    {
+     "id": "w1",
+     "exercise": "Bench Press",
+     "sets": [
+      "60kg×8",
+      "60kg×8",
+      "60kg×8",
+      "60kg×8"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "day": "25 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "w2",
+     "exercise": "Back Squat",
+     "sets": [
+      "90kg×5",
+      "90kg×5",
+      "90kg×5",
+      "90kg×5",
+      "90kg×5"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "day": "23 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "w3",
+     "exercise": "Lat Pulldown",
+     "sets": [
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10",
+      "55kg×10"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "day": "20 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "w4",
+     "exercise": "Lateral Raise",
+     "sets": [
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15",
+      "8kg×15"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "day": "18 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "w5",
+     "exercise": "Leg Curl",
+     "sets": [
+      "40kg×12",
+      "40kg×12",
+      "40kg×12"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "day": "11 Dec",
+   "group": "Superset",
+   "lifts": [
+    {
+     "id": "h1",
+     "exercise": "Cable Face Pull",
+     "sets": [
+      "20kg×15",
+      "20kg×15",
+      "20kg×15"
+     ]
+    },
+    {
+     "id": "h2",
+     "exercise": "Leg Extension",
+     "sets": [
+      "45kg×12",
+      "45kg×12",
+      "47.5kg×10"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "day": "10 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "h3",
+     "exercise": "Plank",
+     "sets": [
+      "45 s",
+      "45 s",
+      "60 s"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "day": "6 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "b0",
+     "exercise": "Bench Press",
+     "sets": [
+      "57.5kg×8",
+      "57.5kg×8",
+      "57.5kg×8",
+      "57.5kg×8"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "day": "3 Dec",
+   "group": null,
+   "lifts": [
+    {
+     "id": "h4",
+     "exercise": "Plank",
+     "sets": [
+      "5kg · 40 s"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "day": "29 Nov",
+   "group": null,
+   "lifts": [
+    {
+     "id": "b1",
+     "exercise": "Bench Press",
+     "sets": [
+      "57.5kg×7",
+      "57.5kg×7",
+      "57.5kg×7",
+      "57.5kg×7"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-22",
+   "day": "22 Nov",
+   "group": null,
+   "lifts": [
+    {
+     "id": "b2",
+     "exercise": "Bench Press",
+     "sets": [
+      "55kg×8",
+      "55kg×8",
+      "55kg×8"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "day": "15 Nov",
+   "group": null,
+   "lifts": [
+    {
+     "id": "b3",
+     "exercise": "Bench Press",
+     "sets": [
+      "52.5kg×8",
+      "52.5kg×8",
+      "52.5kg×8"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "day": "8 Nov",
+   "group": null,
+   "lifts": [
+    {
+     "id": "b4",
+     "exercise": "Bench Press",
+     "sets": [
+      "50kg×10",
+      "50kg×10",
+      "50kg×10"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "day": "1 Nov",
+   "group": null,
+   "lifts": [
+    {
+     "id": "b5",
+     "exercise": "Bench Press",
+     "sets": [
+      "50kg×8",
+      "50kg×8",
+      "50kg×8"
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  "Back Squat",
+  "Bench Press",
+  "Cable Face Pull",
+  "Lat Pulldown",
+  "Lateral Raise",
+  "Leg Curl",
+  "Leg Extension",
+  "Plank"
+ ],
+ "oneRepMax": {
+  "upToReps": 5,
+  "notToFailure": "No estimate — the formula is only validated on a set taken to failure."
+ }
+}

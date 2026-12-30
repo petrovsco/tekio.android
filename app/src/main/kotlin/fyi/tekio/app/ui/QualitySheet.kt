@@ -27,7 +27,7 @@ import fyi.tekio.client.models.QualitySessionRow
 @Composable
 fun QualitySheet(model: AppModel, sheet: Sheet.Quality) {
     val ask = Ask.Quality(sheet.quality)
-    val (view, failed) = model.viewed(ask)
+    val (view, failed) = model.shown(ask)
     BottomSheet(sheet.name, model::closeSheet) { close ->
         SheetHeader(close, Modifier.padding(bottom = 8.dp), eyebrow = view?.eyebrow ?: sheet.name, title = view?.title, sub = view?.sub)
         if (failed) ReadFailed("These sessions", { model.read(ask) }, Modifier.padding(top = 4.dp, bottom = 12.dp))

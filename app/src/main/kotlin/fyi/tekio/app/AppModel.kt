@@ -18,12 +18,14 @@ import fyi.tekio.api.Tekio
 import fyi.tekio.api.signInProblem
 import fyi.tekio.client.models.FoldTile
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeightsView
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -55,18 +57,18 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data class MuscleLifts(val name: String) : Ask<MuscleLiftsView>({ it.muscleLifts(name) })
     data class Quality(val quality: QualityView.Quality) : Ask<QualityView>({ it.quality(quality) })
     data object Lifts : Ask<LiftNames>({ LiftNames(it.lifts()) })
+    data object Weights : Ask<WeightsView>({ it.weights() })
+    data class Lift(val exercise: String) : Ask<LiftView>({ it.lift(exercise) })
 }
 
-/** A sheet over Home: what a tap there reveals, and the views it is made of. */
-sealed class Sheet(internal vararg val asks: Ask<*>) {
-    data object Readiness : Sheet(Ask.Readiness)
-
-    /** The lifts are asked for with the read, so the list is there by the time it is opened. */
-    data class Muscle(val name: String) : Sheet(Ask.Muscle(name), Ask.MuscleLifts(name), Ask.Lifts)
-    data class Quality(val quality: QualityView.Quality, val name: String) : Sheet(Ask.Quality(quality))
+/** A sheet over Home: what a tap there reveals. */
+sealed interface Sheet {
+    data object Readiness : Sheet
+    data class Muscle(val name: String) : Sheet
+    data class Quality(val quality: QualityView.Quality, val name: String) : Sheet
 
     /** Body weight or blood, logged behind its tile. */
-    data class Fold(val kind: FoldTile.Kind) : Sheet()
+    data class Fold(val kind: FoldTile.Kind) : Sheet
 }
 
 /** A view as last read; `failed` only when there is none to show. */
@@ -120,7 +122,7 @@ class AppModel(
     fun go(to: Tab) {
         tab = to
         sheet = null
-        editing = null
+        editing = emptyList()
         if (to == Tab.Home) readHome()
     }
 
@@ -197,7 +199,7 @@ class AppModel(
         rows = null
         rowsFailed = false
         sheet = null
-        editing = null
+        editing = emptyList()
         writing = false
         views.clear()
         homeFailed = false
@@ -222,6 +224,7 @@ class AppModel(
         }
         readHome()
         readRows()
+        onScreen.toSet().forEach { read(it) }
         work("last sync", { from.lastSync() }) { run -> run?.finishedAt?.let { sync = sync.copy(last = it) } }
         if (from === tekio && System.currentTimeMillis() - checkedAt > CHECK_EVERY_MS) {
             checkedAt = System.currentTimeMillis()
@@ -260,9 +263,22 @@ class AppModel(
     @Suppress("UNCHECKED_CAST") // An ask's own answer is all that is kept under it.
     fun <T : Any> viewed(ask: Ask<T>): Viewed<T> = (views[ask] ?: Viewed<T>()) as Viewed<T>
 
+    /** The views on screen, one mention for each place that shows one. */
+    private val onScreen = mutableListOf<Ask<*>>()
+
+    /** A view came on screen: it is read now, and again after every write
+     *  until it [leaves]. */
+    fun shows(ask: Ask<*>) {
+        onScreen += ask
+        read(ask)
+    }
+
+    fun leaves(ask: Ask<*>) {
+        onScreen -= ask
+    }
+
     fun open(to: Sheet) {
         sheet = to
-        for (ask in to.asks) read(ask)
         if (rows == null) readRows()
     }
 
@@ -284,16 +300,19 @@ class AppModel(
     var writing by mutableStateOf(false)
         private set
 
-    /** The entry being corrected, over whatever is open. */
-    var editing by mutableStateOf<Logged<*>?>(null)
+    /** The entry being corrected, over whatever is open. Several are a
+     *  superset's lifts, corrected together. */
+    var editing by mutableStateOf<List<Logged<*>>>(emptyList())
         private set
 
-    fun edit(logged: Logged<*>) {
-        editing = logged
+    fun edit(logged: Logged<*>) = edit(listOf(logged))
+
+    fun edit(together: List<Logged<*>>) {
+        editing = together
     }
 
     fun closeEdit() {
-        editing = null
+        editing = emptyList()
     }
 
     /**
@@ -312,7 +331,7 @@ class AppModel(
             then(it)
             readHome()
             readRows()
-            for (ask in setOf<Ask<*>>(Ask.Readiness) + sheet?.asks.orEmpty()) read(ask)
+            for (ask in onScreen.toSet() + Ask.Readiness) read(ask)
         }
     }
 

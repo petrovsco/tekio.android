@@ -18,6 +18,7 @@ import org.junit.Before
 import org.junit.Test
 import fyi.tekio.client.models.LiftName
 import fyi.tekio.client.models.LiftSet
+import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MovementAreaChoicesInner.Pattern
 import fyi.tekio.client.models.MuscleLiftsView
@@ -25,6 +26,7 @@ import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
+import fyi.tekio.client.models.WeightsView
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -124,6 +126,16 @@ class TekioTest {
         assertEquals("vo2max", server.takeRequest().url.queryParameter("quality"))
         answer(file("readiness").toString())
         assertEquals("OK", tekio.readiness("2026-12-28").reading!!.band)
+        answer(file("weights").toString())
+        assertEquals("Bench Press", tekio.weights("2026-12-28").log.first().lifts.first().exercise)
+        assertEquals(listOf("/api/view/readiness", "/api/view/weights"), List(2) { server.takeRequest().url.encodedPath })
+        answer(file("lift").getValue("Bench Press").toString())
+        // The entry being logged is not its own last session, so it is named; without one the field is left out.
+        assertEquals(false, tekio.lift("Bench Press", "w1", "2026-12-28").progress.timed)
+        assertEquals("w1", server.takeRequest().url.queryParameter("entry"))
+        answer(file("lift").getValue("Plank").toString())
+        assertEquals(true, tekio.lift("Plank", null, "2026-12-28").progress.timed)
+        assertNull(server.takeRequest().url.queryParameter("entry"))
     }
 
     @Test fun `a log is written to its own route, and an empty field is left out of it`() {
@@ -343,6 +355,23 @@ class SharedTest {
         assertEquals(listOf("Dips", "Push-ups"), names.searchable.map { it.name })
     }
 
+    @Test fun `a set is typed as text and refused before it is sent`() {
+        assertEquals(LiftSet(62.5, 8.0), SetText("62,5", "8").toSet(false))
+        assertEquals(LiftSet(0.0, 1.0, 45.0), SetText("", "45").toSet(true))
+        assertFalse(SetText("", "8").filled(false))
+        assertEquals(SetText("62.5", "45"), LiftSet(62.5, 1.0, 45.0).text())
+        assertEquals("60kg×8", LiftSet(60.0, 8.0).words())
+        assertEquals(listOf("45 s", "2.5kg · 45 s"), listOf(0.0, 2.5).map { LiftSet(it, 1.0, 45.0).words() })
+        // Half-typed rows are no problem, and no set either.
+        val rows = listOf(SetText("60", "8"), SetText("60", ""))
+        assertNull(rows.problem(false))
+        assertEquals(1, rows.sets(false).size)
+        for ((row, why) in mapOf(SetText("60", "8.5") to "Reps must be a whole number.", SetText("60", "0") to "Reps must be a whole number.",
+            SetText("-5", "8") to "Weight must be a number of 0 or more.", SetText("6-", "8") to "Weight must be a number of 0 or more.",
+        )) assertEquals("Set 2: $why", listOf(rows[0], row).problem(false))
+        assertEquals("Set 1: Seconds must be a whole number.", listOf(SetText("", "0.5")).problem(true))
+    }
+
     @Test fun `every sheet's view decodes whole`() {
         fun <T> views(name: String, of: KSerializer<T>): T = Wire.json
             .decodeFromString(of, javaClass.getResource("/views/$name.json")!!.readText())
@@ -350,6 +379,9 @@ class SharedTest {
         assertEquals(emptySet<String>(), BodyMap.load().run { front + back }.map { it.muscle }.toSet() - muscles.keys)
         assertEquals(6, muscles.getValue("Lats").weeks.bars.size)
         assertEquals(muscles.keys, views("muscle-lifts", MapSerializer(String.serializer(), MuscleLiftsView.serializer())).keys)
+        val log = views("weights", WeightsView.serializer())
+        assertEquals("Superset", log.log.first { it.group != null }.group)
+        assertEquals(log.exercises.toSet(), views("lift", MapSerializer(String.serializer(), LiftView.serializer())).keys)
         assertTrue(views("lifts", LiftsView.serializer()).movements.isNotEmpty())
         val qualities = views("qualities", MapSerializer(String.serializer(), QualityView.serializer()))
         assertEquals(QualityView.Quality.entries.map { it.value }.toSet(), qualities.keys)

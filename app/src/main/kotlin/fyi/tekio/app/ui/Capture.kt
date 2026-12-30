@@ -19,14 +19,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -40,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
@@ -48,10 +52,13 @@ import fyi.tekio.api.Logged
 import fyi.tekio.api.oneDecimal
 import fyi.tekio.api.plain
 import fyi.tekio.app.AppModel
+import fyi.tekio.app.Ask
+import fyi.tekio.app.Viewed
 import fyi.tekio.client.models.StartRows
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToLong
 
 // The pieces every capture is built from (design-system §8). A capture never
@@ -60,17 +67,49 @@ import kotlin.math.roundToLong
 
 private val corner = RoundedCornerShape(3.dp)
 
+/** A view for as long as it is on screen: read when it comes, and again after
+ *  every write. */
+@Composable
+fun <T : Any> AppModel.shown(ask: Ask<T>): Viewed<T> {
+    DisposableEffect(this, ask) {
+        shows(ask)
+        onDispose { leaves(ask) }
+    }
+    return viewed(ask)
+}
+
+/** A long list, a screenful at once and the rest over the next frames, so a
+ *  tap or a keystroke never waits for hundreds of rows. */
+@Composable
+fun <T> ByFrames(items: List<T>, row: @Composable (Int, T) -> Unit) {
+    var drawn by remember(items) { mutableIntStateOf(ROWS_A_FRAME) }
+    LaunchedEffect(items) {
+        while (drawn < items.size) {
+            withFrameNanos { }
+            drawn += ROWS_A_FRAME
+        }
+    }
+    for (i in 0 until min(drawn, items.size)) row(i, items[i])
+}
+
+private const val ROWS_A_FRAME = 16
+
+/** Said where a list or a chart has nothing to show. */
+@Composable
+fun Nothing(text: String) =
+    Text(text, style = type(12, Ink.label, line = XS).copy(textAlign = TextAlign.Center), modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp))
+
 /** Says which of a few is picked to whoever cannot see it. */
 fun Modifier.selected(on: Boolean): Modifier = semantics { selected = on }
 
 /** One of a few, wherever they wrap: the picked one is solid ink. */
 @Composable
-fun Pick(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun Pick(text: String, on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, small: Boolean = false) {
     Box(
         modifier.background(if (on) Ink.primary else Ink.card, corner).clickable(role = Role.RadioButton, onClick = onClick).selected(on)
-            .framed(if (on) Ink.primary else Ink.edge, corner).padding(horizontal = 10.dp, vertical = 5.dp),
+            .framed(if (on) Ink.primary else Ink.edge, corner).padding(horizontal = if (small) 8.dp else 10.dp, vertical = if (small) 3.dp else 5.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = type(11, if (on) Ink.card else Ink.secondary, FontWeight.SemiBold)) }
+    ) { Text(text, style = type(if (small) 10 else 11, if (on) Ink.card else Ink.secondary, FontWeight.SemiBold)) }
 }
 
 /** A chip: solid ink commits, an outline only moves a value. */

@@ -2,6 +2,7 @@ package fyi.tekio.api
 
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.HomeView
+import fyi.tekio.client.models.LiftView
 import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
@@ -9,6 +10,7 @@ import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
+import fyi.tekio.client.models.WeightsView
 
 /** Everything the app draws, asks for or writes once somebody is signed in.
  *  [Tekio] answers it from the API; a test build's sample data from files. */
@@ -33,6 +35,13 @@ interface Person {
 
     /** What can be logged for one muscle, each with the sets it was last done with. */
     fun muscleLifts(name: String, date: String = Days.today()): MuscleLiftsView
+
+    /** The lift log, newest first. */
+    fun weights(date: String = Days.today()): WeightsView
+
+    /** One lift: the sessions its sets can be filled from, the sets to beat and
+     *  its progress. `entry` is the one being logged, which is not its own past. */
+    fun lift(exercise: String, entry: String? = null, date: String = Days.today()): LiftView
 
     /** The logs' own rows: what a form starts from and what can be corrected. */
     fun rows(): StartRows
