@@ -99,7 +99,7 @@ dependencies {
     debugImplementation(libs.compose.ui.test.manifest)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
-    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi)
     testImplementation(libs.compose.ui.test)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.coroutines.test)
