@@ -189,7 +189,10 @@ fun MapLegend(planned: Boolean, modifier: Modifier = Modifier) {
 @Composable
 private fun Mark(says: String, width: Dp, draw: DrawScope.() -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Canvas(Modifier.size(width, 8.dp)) { withTransform({ scale(density, density, pivot = Offset.Zero) }) { draw() } }
+        Canvas(Modifier.size(width, 8.dp)) {
+            val k = density
+            withTransform({ scale(k, k, pivot = Offset.Zero) }) { draw() }
+        }
         Text(says, style = Type.note.copy(color = Ink.secondary))
     }
 }
