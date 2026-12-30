@@ -10,14 +10,15 @@ import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
 import fyi.tekio.client.models.ApiCardioPostRequest
 import fyi.tekio.client.models.ApiDonationsPostRequest
+import fyi.tekio.client.models.ApiMobilityPostRequest
+import fyi.tekio.client.models.ApiMobilityPostRequestExercisesInner
 import fyi.tekio.client.models.ApiPlansLiftsIdLoggedPutRequest
 import fyi.tekio.client.models.ApiPlansLiftsPatchRequest
 import fyi.tekio.client.models.ApiPlansLiftsPostRequest
-import fyi.tekio.client.models.ApiMobilityPostRequest
-import fyi.tekio.client.models.ApiMobilityPostRequestExercisesInner
 import fyi.tekio.client.models.ApiPlansSessionsPostRequest
 import fyi.tekio.client.models.ApiReadinessDateMorningHrvPutRequest
 import fyi.tekio.client.models.ApiSaunaPostRequest
+import fyi.tekio.client.models.ApiSectionsKeyPatchRequest
 import fyi.tekio.client.models.ApiSleepPostRequest
 import fyi.tekio.client.models.ApiSportPostRequest
 import fyi.tekio.client.models.ApiSportPostRequestNewSport
@@ -38,8 +39,10 @@ import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.PlannedSession
+import fyi.tekio.client.models.ProfileView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.Section
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeekView
@@ -160,6 +163,7 @@ class Tekio(
     override fun lift(exercise: String, entry: String?, date: String): LiftView = authed { api.getLiftView(date, exercise, entry) }
     override fun cardio(date: String): CardioView = authed { api.getCardioView(date) }
     override fun adaptations(date: String): AdaptationsView = authed { api.getAdaptationsView(date) }
+    override fun profile(date: String): ProfileView = authed { api.getProfileView(date) }
     override fun mobility(date: String): MobilityView = authed { api.getMobilityView(date) }
     override fun cardioProgress(lens: CardioProgressView.Lens, filter: String, date: String): CardioProgressView =
         authed { api.getCardioProgress(date, LensGetCardioProgress.entries.first { it.value == lens.value }, filter) }
@@ -220,7 +224,7 @@ class Tekio(
         // leaves out, so this one body is written by hand.
         if (alone) {
             val body = Wire.json.encodeToJsonElement(plan.sent(null)).jsonObject + ("supersetId" to JsonNull)
-            byHand("/api/plans/lifts/$id") { put(JsonObject(body).toString().toRequestBody("application/json".toMediaType())) }
+            byHand("/api/plans/lifts/$id") { put(JsonObject(body).toBody()) }
         } else api.apiPlansLiftsIdPut(id, plan.sent(superset))
     }
 
@@ -238,6 +242,14 @@ class Tekio(
     override fun planLogged(plan: String, entry: String) = authed { api.apiPlansLiftsIdLoggedPut(plan, ApiPlansLiftsIdLoggedPutRequest(entry)) }
 
     override fun sessionLogged(plan: String, entry: String) = authed { api.apiPlansSessionsIdLoggedPut(plan, ApiPlansLiftsIdLoggedPutRequest(entry)) }
+
+    // By hand: the generated client leaves a null out, and here it means "take it back".
+    override fun set(setting: Setting) {
+        authed { byHand("/api/profile") { patch(setting.sent().toBody()) } }
+    }
+
+    override fun arrange(sections: List<Section>) = authed { api.apiSectionsPut(sections) }
+    override fun show(section: String, on: Boolean) = authed { api.apiSectionsKeyPatch(section, ApiSectionsKeyPatchRequest(on)) }
 
     override fun morningHrv(ms: Double, date: String) {
         authed { api.apiReadinessDateMorningHrvPut(date, ApiReadinessDateMorningHrvPutRequest(ms)) }
@@ -284,6 +296,7 @@ class Tekio(
     }
 }
 
+private fun JsonObject.toBody() = toString().toRequestBody("application/json".toMediaType())
 private fun Entry.Lift.sent() = ApiWeightsPostRequest(
     date, exercise, sets, supersetId?.let(UUID::fromString),
     pattern?.let { p -> ApiWeightsPostRequest.Pattern.entries.first { it.value == p.value } },

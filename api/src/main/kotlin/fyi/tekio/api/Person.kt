@@ -15,8 +15,10 @@ import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.PlannedSession
+import fyi.tekio.client.models.ProfileView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.Section
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeekView
@@ -67,6 +69,9 @@ interface Person {
 
     /** The week's stretching against its target, each stretch over time and every session. */
     fun mobility(date: String = Days.today()): MobilityView
+
+    /** The max heart rate the reads use, and the ways readiness can be measured. */
+    fun profile(date: String = Days.today()): ProfileView
 
     /** The one-rep max these sets support, or null when none does. */
     fun oneRepMax(sets: List<LiftSet>): OneRepMax?
@@ -119,6 +124,15 @@ interface Person {
 
     /** Ticks a planned session: it became this entry. */
     fun sessionLogged(plan: String, entry: String)
+
+    /** Changes one setting and leaves the rest. */
+    fun set(setting: Setting)
+
+    /** The menu's sections, in their new order. */
+    fun arrange(sections: List<Section>)
+
+    /** Shows a section in the menu, or hides it. */
+    fun show(section: String, on: Boolean)
 
     /** This morning's typed HRV, in ms. A second one replaces it. */
     fun morningHrv(ms: Double, date: String = Days.today())

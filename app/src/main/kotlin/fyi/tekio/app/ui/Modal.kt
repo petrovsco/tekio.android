@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
  *  stay in place while the fields scroll. It has no handle, so a drag among
  *  typed numbers never throws them away. */
 @Composable
-fun Modal(title: String, onClose: () -> Unit, footer: @Composable RowScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun Modal(title: String, onClose: () -> Unit, footer: (@Composable RowScope.() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
     BackHandler(onBack = onClose)
     BoxWithConstraints(Modifier.fillMaxSize().imePadding().semantics { paneTitle = title }) {
         val wide = maxWidth >= 640.dp
@@ -75,11 +75,12 @@ fun Modal(title: String, onClose: () -> Unit, footer: @Composable RowScope.() ->
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(Ink.hairline))
             Column(
-                Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+                Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState())
+                    .then(if (footer == null) Modifier.navigationBarsPadding() else Modifier).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp), content = content,
             )
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Ink.hairline))
-            Row(
+            if (footer != null) Box(Modifier.fillMaxWidth().height(1.dp).background(Ink.hairline))
+            if (footer != null) Row(
                 Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp), content = footer,
             )

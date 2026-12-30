@@ -1889,17 +1889,17 @@
  },
  "sections": [
   {
-   "sectionKey": "weights",
+   "sectionKey": "Weights",
    "showInMenu": true,
    "sortOrder": 0
   },
   {
-   "sectionKey": "cardio",
+   "sectionKey": "Cardio",
    "showInMenu": true,
    "sortOrder": 1
   },
   {
-   "sectionKey": "mobility",
+   "sectionKey": "Mobility",
    "showInMenu": true,
    "sortOrder": 2
   }

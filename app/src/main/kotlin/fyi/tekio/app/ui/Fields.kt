@@ -55,16 +55,18 @@ private fun Picked(label: String, value: String, onClick: () -> Unit, glyph: Gly
     }
 }
 
-/** The day something happened on, picked from a calendar; null is any day.
+/** The day something happened on, picked from a calendar.
  *
- *  @param from the first day there is to pick. */
+ *  @param from the first day there is to pick.
+ *  @param none what no day means here.
+ *  @param onClear takes the day back. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, from: String? = null) {
+fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, from: String? = null, none: String = "Any day", onClear: (() -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
     Column(modifier) {
         FieldLabel(label)
-        Picked(label, value?.let { dayInWords(Days.parse(it), weekday = false) } ?: "Any day", { open = true }, enabled = enabled)
+        Picked(label, value?.let { dayInWords(Days.parse(it), weekday = false) } ?: none, { open = true }, enabled = enabled)
     }
     if (!open) return
     // The system's own calendar, in the app's ink instead of its colours.
@@ -87,7 +89,12 @@ fun DateField(label: String, value: String?, onPick: (String) -> Unit, modifier:
                     open = false
                 }, Modifier.padding(end = 12.dp, bottom = 12.dp))
             },
-            dismissButton = { Btn("Cancel", { open = false }, Modifier.padding(bottom = 12.dp), tone = Tone.Outline) },
+            dismissButton = {
+                Row(Modifier.padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (onClear != null && value != null) Btn("Clear", { onClear(); open = false }, tone = Tone.Outline)
+                    Btn("Cancel", { open = false }, tone = Tone.Outline)
+                }
+            },
             shape = RoundedCornerShape(6.dp),
         ) { DatePicker(state, showModeToggle = false) }
     }

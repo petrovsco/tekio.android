@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-28",
+ "hrMax": {
+  "status": "Using 185 bpm you typed. A typed average heart rate on a manual session is read against it; set the watch to it too.",
+  "birthDate": "1990-01-01",
+  "measured": 185,
+  "proposal": null
+ },
+ "readiness": {
+  "status": "No verdict yet: overnight HRV has no watch or ring connected.",
+  "picked": true,
+  "methods": [
+   {
+    "method": "overnight_hrv",
+    "label": "Overnight HRV",
+    "needs": "A watch or ring, synced each morning. Nothing to do, the most certain.",
+    "chosen": true,
+    "tag": {
+     "text": "Not connected",
+     "tone": "signal"
+    }
+   },
+   {
+    "method": "morning_hrv",
+    "label": "Morning HRV",
+    "needs": "One minute on waking with a phone-camera app or chest strap, then type the number.",
+    "chosen": false,
+    "tag": {
+     "text": "1 min",
+     "tone": "plain"
+    }
+   },
+   {
+    "method": "check_in",
+    "label": "Check-in",
+    "needs": "How you feel, five quick questions. Less certain.",
+    "chosen": false,
+    "tag": {
+     "text": "5 taps",
+     "tone": "plain"
+    }
+   }
+  ],
+  "connect": {
+   "text": "Connect a watch or ring and the first verdict comes after about three weeks of nights.",
+   "sources": [
+    {
+     "name": "Garmin",
+     "state": "Daily sync"
+    },
+    {
+     "name": "Oura, WHOOP, Apple Watch, Polar",
+     "state": "Not yet"
+    }
+   ],
+   "title": "How to connect Garmin",
+   "how": "Garmin reaches Tekiō through a daily sync that is set up outside the app, on the account that runs it. Connecting from here is not built yet. Until a night arrives, Morning HRV or Check-in gives you a verdict."
+  }
+ }
+}

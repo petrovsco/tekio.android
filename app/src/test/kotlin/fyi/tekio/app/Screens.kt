@@ -19,8 +19,11 @@ import fyi.tekio.api.MemoryKeyStore
 import fyi.tekio.api.Person
 import fyi.tekio.api.Plan
 import fyi.tekio.api.Refused
+import fyi.tekio.api.Setting
 import fyi.tekio.api.Tekio
 import fyi.tekio.api.logged
+import fyi.tekio.api.shown
+import fyi.tekio.api.with
 import fyi.tekio.app.ui.App
 import fyi.tekio.client.models.CardioEntry
 import fyi.tekio.client.models.BodyweightEntry
@@ -29,7 +32,9 @@ import fyi.tekio.client.models.DonationEntry
 import fyi.tekio.client.models.ExposureBout
 import fyi.tekio.client.models.PlannedExercise
 import fyi.tekio.client.models.PlannedSession
+import fyi.tekio.client.models.Section
 import fyi.tekio.client.models.SleepEntry
+import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.WeightEntry
 import java.io.File
 import java.time.LocalDateTime
@@ -59,7 +64,8 @@ abstract class Screens {
     }
 
     protected fun fixture(path: String) = File("../fixtures/$path").readText()
-    protected fun sample(home: String, readiness: String = "readiness", adaptations: String = "adaptations") = Sample(home, readiness, adaptations, ::fixture)
+    protected fun sample(home: String, readiness: String = "readiness", adaptations: String = "adaptations", profile: String = "profile") =
+        Sample(home, readiness, adaptations, profile, ::fixture)
 
     /** What a phone keeps between two openings of the app. */
     protected class Kept(vararg of: Pair<String, String?>) : DeviceStore {
@@ -136,6 +142,10 @@ abstract class Screens {
         }
         override fun forgetMissed(day: String) = write("forget before $day", Unit)
         fun plans(vararg of: PlannedExercise) = apply { rows = rows.copy(plans = of.toList(), sessionPlans = emptyList()) }
+        override fun set(setting: Setting) = write(setting, Unit).also { rows = rows.with(setting) }
+        override fun arrange(sections: List<Section>) = write(sections.map { it.sectionKey }, Unit).also { rows = rows.copy(sections = sections) }
+        override fun show(section: String, on: Boolean) = write("$section ${if (on) "shown" else "hidden"}", Unit).also { rows = rows.shown(section, on) }
+        fun change(how: (StartRows) -> StartRows) = apply { rows = how(rows) }
         override fun morningHrv(ms: Double, date: String) = write(ms, Unit)
         override fun checkIn(answers: CheckInAnswers, date: String) = write(answers, Unit)
     }

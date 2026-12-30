@@ -90,7 +90,7 @@ fun ReadinessSheet(model: AppModel) {
                 footer = saved?.let { note -> { SavedNote(model, note) { saved = null } } },
             ) { close ->
                 SheetHeader(close, Modifier.padding(bottom = 8.dp), eyebrow = "READINESS")
-                if (view != null) ReadinessSource(view, onProfile = { model.go(Tab.Profile) })
+                if (view != null) ReadinessSource(view, onProfile = { model.go(Tab.Profile, forReadiness = true) })
                 else if (failed) ReadFailed("Readiness", { model.read(Ask.Readiness) })
                 Text("LOG", style = Type.label(10, 0.12), modifier = Modifier.padding(top = 16.dp))
                 for (row in view?.log.orEmpty()) LogRow(row) { picked = Step.of(row.step.value) }

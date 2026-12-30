@@ -27,6 +27,7 @@ import fyi.tekio.client.models.LiftsView
 import fyi.tekio.client.models.MovementAreaChoicesInner.Pattern
 import fyi.tekio.client.models.MuscleLiftsView
 import fyi.tekio.client.models.MuscleView
+import fyi.tekio.client.models.ProfileView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
 import fyi.tekio.client.models.SpectrumBand
@@ -472,6 +473,8 @@ class SharedTest {
         assertEquals(SpectrumBand.Key.entries, seven.spectrum.map { it.key })
         assertEquals("Power", seven.howTo.qualities.power.title)
         assertEquals(listOf(null, null, null), views("adaptations-none", AdaptationsView.serializer()).spectrum.map { it.step })
+        assertEquals(176.0, views("profile", ProfileView.serializer()).hrMax.proposal!!.value, 0.0)
+        assertEquals("How to connect Garmin", views("profile-set", ProfileView.serializer()).readiness.connect!!.title)
         val stretching = views("mobility", MobilityView.serializer())
         assertEquals(listOf(false, true), stretching.volume.rows.map { it.met }.distinct())
         assertEquals("left side tighter", stretching.sessions.first().stretches.last().notes)

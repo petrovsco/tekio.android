@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.Tab
+import fyi.tekio.client.models.Section
 import kotlinx.coroutines.delay
 
 // What stands around every screen, as the web's AppShell, BottomNav and Drawer
@@ -58,6 +59,13 @@ private val glyphs = mapOf(
     Tab.Home to Glyph.Home, Tab.Weights to Glyph.Weights, Tab.Cardio to Glyph.Cardio, Tab.Mobility to Glyph.Mobility,
     Tab.Adaptations to Glyph.Adaptations, Tab.Profile to Glyph.Profile, Tab.Settings to Glyph.Settings,
 )
+
+private val sectionTabs = listOf(Tab.Weights, Tab.Cardio, Tab.Mobility)
+
+/** The screen a section of the menu opens. A section the app no longer has is none. */
+internal val Section.tab: Tab? get() = sectionTabs.find { it.title == sectionKey }
+
+internal val Tab.glyph: Glyph get() = glyphs.getValue(this)
 
 /** The screen's name between the menu and the profile. */
 @Composable
@@ -142,7 +150,9 @@ fun Menu(open: Boolean, model: AppModel, onClose: () -> Unit) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
                     for (t in listOf(Tab.Home, Tab.Adaptations)) MenuItem(t, model.tab, go)
                     GroupLabel("LOG")
-                    for (t in listOf(Tab.Weights, Tab.Cardio, Tab.Mobility)) MenuItem(t, model.tab, go)
+                    // In the person's own order, without what they hid; all three until that is known.
+                    val logs = model.rows?.sections?.filter { it.showInMenu }?.mapNotNull { it.tab } ?: sectionTabs
+                    for (t in logs) MenuItem(t, model.tab, go)
                 }
                 GroupLabel("ACCOUNT")
                 model.email?.let {

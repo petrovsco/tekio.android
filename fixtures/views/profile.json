@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-28",
+ "hrMax": {
+  "status": "No number yet — add your birth date, or type a max heart rate from another device or a test. Until then a typed average heart rate on a manual session is not read.",
+  "birthDate": null,
+  "measured": null,
+  "proposal": {
+   "value": 176,
+   "text": "Your tracker recorded 176 bpm twice in the last 24 months (Running, 24 Dec)."
+  }
+ },
+ "readiness": {
+  "status": "Reading overnight HRV, the best you have data for.",
+  "picked": false,
+  "methods": [
+   {
+    "method": "overnight_hrv",
+    "label": "Overnight HRV",
+    "needs": "A watch or ring, synced each morning. Nothing to do, the most certain.",
+    "chosen": true,
+    "tag": {
+     "text": "Garmin",
+     "tone": "ink"
+    }
+   },
+   {
+    "method": "morning_hrv",
+    "label": "Morning HRV",
+    "needs": "One minute on waking with a phone-camera app or chest strap, then type the number.",
+    "chosen": false,
+    "tag": {
+     "text": "1 min",
+     "tone": "plain"
+    }
+   },
+   {
+    "method": "check_in",
+    "label": "Check-in",
+    "needs": "How you feel, five quick questions. Less certain.",
+    "chosen": false,
+    "tag": {
+     "text": "5 taps",
+     "tone": "plain"
+    }
+   }
+  ],
+  "connect": null
+ }
+}

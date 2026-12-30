@@ -697,7 +697,7 @@ class ScreensTest : Screens() {
         assertEquals(50.0, ((log.sent.last() as Pair<*, *>).second as Entry.Lift).sets.last().weight, 0.0)
     }
 
-    @Test fun `the bar, the menu and a screen that is not here yet`() {
+    @Test fun `the bar and the menu`() {
         val model = around(sample("home"))
         compose.onNodeWithText("What to do about it", useUnmergedTree = true).assertExists()
         compose.onNode(hasText("MOBILITY")).performClick()
@@ -705,10 +705,8 @@ class ScreensTest : Screens() {
         compose.onNode(hasText("MORE")).performClick()
         compose.waitForIdle()
         shot("menu")
-        compose.onNodeWithText("Profile").performClick()
-        assertEquals(Tab.Profile, model.tab)
-        compose.onNodeWithText("Profile is not in the phone app yet. The web app has it.").assertIsDisplayed()
-        shot("not-yet")
+        compose.onNodeWithText("Adaptations").performClick()
+        assertEquals(Tab.Adaptations, model.tab)
     }
 
     @Test fun `signing in with a code`() {

@@ -14,6 +14,9 @@ import fyi.tekio.api.Logged
 import fyi.tekio.api.Person
 import fyi.tekio.api.PlanKind
 import fyi.tekio.api.Refused
+import fyi.tekio.api.Setting
+import fyi.tekio.api.shown
+import fyi.tekio.api.with
 import fyi.tekio.api.SignInProblem
 import fyi.tekio.api.SignedOut
 import fyi.tekio.api.Tekio
@@ -34,8 +37,10 @@ import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.OneRepMax
 import fyi.tekio.client.models.PlannedExercise
 import fyi.tekio.client.models.PlannedSession
+import fyi.tekio.client.models.ProfileView
 import fyi.tekio.client.models.QualityView
 import fyi.tekio.client.models.ReadinessView
+import fyi.tekio.client.models.Section
 import fyi.tekio.client.models.StartRows
 import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeekView
@@ -46,6 +51,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** The app's screens. The first four are the bottom bar's, in its order; the
@@ -78,6 +85,7 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data object Cardio : Ask<CardioView>({ it.cardio() })
     data class CardioProgress(val lens: CardioProgressView.Lens, val filter: String) : Ask<CardioProgressView>({ it.cardioProgress(lens, filter) })
     data object Adaptations : Ask<AdaptationsView>({ it.adaptations() })
+    data object Profile : Ask<ProfileView>({ it.profile() })
     data object Mobility : Ask<MobilityView>({ it.mobility() })
     data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
 }
@@ -97,6 +105,11 @@ sealed interface Sheet {
 
     /** Body weight or blood, logged behind its tile. */
     data class Fold(val kind: FoldTile.Kind) : Sheet
+
+    /** The logs, copied out of the app and taken in; and the Terms of Service (RFC 0111). */
+    data object Export : Sheet
+    data object Import : Sheet
+    data object Terms : Sheet
 
     /** The week of plans of every kind (RFC 0114). */
     data object Week : Sheet
@@ -178,8 +191,13 @@ class AppModel(
         store?.write(FOLDED, folded.joinToString(" "))
     }
 
-    fun go(to: Tab) {
+    /** Profile was opened for its readiness card. */
+    var forReadiness by mutableStateOf(false)
+        private set
+
+    fun go(to: Tab, forReadiness: Boolean = false) {
         tab = to
+        this.forReadiness = forReadiness
         sheet = null
         editing = emptyList()
         if (to == Tab.Home) readHome()
@@ -417,9 +435,10 @@ class AppModel(
      * Sends one of a form's own writes, which follow each other and never hold
      * a button. Home is read again when it is next opened.
      *
+     * @param again reads again what it may have changed.
      * @return whether it went in; a refused one has said why.
      */
-    internal suspend fun send(said: String?, call: (Person) -> Unit): Boolean {
+    internal suspend fun send(said: String?, again: Boolean = true, call: (Person) -> Unit): Boolean {
         val to = person ?: return false
         try {
             withContext(io) { call(to) }
@@ -434,10 +453,41 @@ class AppModel(
         }
         if (person === to) {
             said?.let(::say)
-            readLogged()
+            if (again) readLogged()
         }
         return true
     }
+
+    // Settings go out one after another, in the order they were touched.
+    private val settings = Mutex()
+    private var unsaved = 0
+
+    /**
+     * Changes a setting: at once on the screen, then at the API. Nothing waits
+     * for it, and what is on screen is read again after the last of several.
+     */
+    private fun change(now: (StartRows) -> StartRows, call: (Person) -> Unit) {
+        // An answer on its way was written before this.
+        working.remove("rows")?.cancel()
+        rows = rows?.let(now)
+        unsaved++
+        viewModelScope.launch {
+            try {
+                settings.withLock { send(null, again = false, call) }
+            } finally {
+                unsaved--
+            }
+            if (unsaved == 0 && person != null) readLogged()
+        }
+    }
+
+    fun set(setting: Setting) = change({ it.with(setting) }) { it.set(setting) }
+
+    /** Shows a section in the menu, or hides it. */
+    fun show(section: String, on: Boolean) = change({ it.shown(section, on) }) { it.show(section, on) }
+
+    /** The menu's sections, in a new order. */
+    fun arrange(sections: List<Section>) = change({ it.copy(sections = sections) }) { it.arrange(sections) }
 
     /** Reads again what a write may have changed: the rows, and what is on screen. */
     private fun readLogged(vararg also: Ask<*>) {

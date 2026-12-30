@@ -39,13 +39,11 @@ android {
             applicationIdSuffix = ".test"
             versionNameSuffix = "-test"
             buildConfigField("String", "API_URL", "\"https://stg-api.tekio.fyi/\"")
-            buildConfigField("String", "WEB_URL", "\"https://stg-app.tekio.fyi/\"")
             buildConfigField("boolean", "STAGING", "true")
         }
         release {
             isMinifyEnabled = false
             buildConfigField("String", "API_URL", "\"https://api.tekio.fyi/\"")
-            buildConfigField("String", "WEB_URL", "\"https://app.tekio.fyi/\"")
             buildConfigField("boolean", "STAGING", "false")
         }
     }

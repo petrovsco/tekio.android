@@ -14,12 +14,9 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,7 +26,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import fyi.tekio.api.PlanKind
@@ -76,7 +72,8 @@ private fun Shell(model: AppModel) {
                         Tab.Cardio -> CardioScreen(model)
                         Tab.Mobility -> MobilityScreen(model)
                         Tab.Adaptations -> AdaptationsScreen(model)
-                        else -> NotHereYet(tab)
+                        Tab.Profile -> ProfileScreen(model)
+                        Tab.Settings -> SettingsScreen(model)
                     }
                 }
             }
@@ -94,6 +91,9 @@ private fun Shell(model: AppModel) {
                 is Sheet.HowTo -> HowToSheet(model, sheet.quality)
                 is Sheet.Muscles -> MusclesSheet(model, sheet.quality)
                 is Sheet.Fold -> FoldSheet(model, sheet.kind)
+                Sheet.Export -> ExportSheet(model)
+                Sheet.Import -> ImportSheet(model)
+                Sheet.Terms -> TermsSheet(model)
                 Sheet.Week -> WeekSheet(model, tab.adds)
                 is Sheet.Lift -> PlanSheet(model, sheet)
                 is Sheet.Session -> SessionPlanSheet(model, sheet)
@@ -127,15 +127,5 @@ private fun Modifier.covered(by: Boolean): Modifier = if (by) clearAndSetSemanti
 private fun StagingBanner() {
     Box(Modifier.fillMaxWidth().height(24.dp).background(Ink.primary), contentAlignment = Alignment.Center) {
         Text("STAGING · WRITES TO THE LIVE DATABASE", style = Type.label(10, 0.14).copy(color = Ink.paper), maxLines = 1)
-    }
-}
-
-/** A screen the phone does not have yet, and where it is meanwhile. */
-@Composable
-private fun NotHereYet(tab: Tab) {
-    val links = LocalUriHandler.current
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Text("${tab.title} is not in the phone app yet. The web app has it.", style = Type.sub)
-        Btn("Open the web app", { links.openUri(BuildConfig.WEB_URL) }, Modifier.padding(top = 8.dp), small = true)
     }
 }

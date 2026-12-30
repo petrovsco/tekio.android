@@ -38,6 +38,10 @@ the pin together; the build fails when they disagree. An installed app lags the
 API, so a route or a field it reads is never removed there while a released app
 still asks for it.
 
+**The Terms of Service are `tekio.web`'s words** (`tekio.rfcs/rfcs/0111-terms-of-service.md`):
+`scripts/terms.sh <full commit>` takes them from there into
+`api/src/main/resources/fyi/tekio/terms.json`, which is never edited by hand.
+
 ## The sign-in
 
 `tekio.rfcs/rfcs/0119-own-sign-in.md`: a code by email, answered on the phone that
