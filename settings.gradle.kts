@@ -11,6 +11,9 @@ pluginManagement {
                 includeGroupByRegex("com\\.google.*")
             }
         }
+        // Google's copy of Maven Central, asked first: Central itself turns shared
+        // build machines away with 429.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
         gradlePluginPortal()
     }
@@ -27,6 +30,7 @@ dependencyResolutionManagement {
                 includeGroupByRegex("com\\.google.*")
             }
         }
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
 }

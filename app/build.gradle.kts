@@ -70,6 +70,9 @@ android {
                 // Every screen the tests draw is written out as a picture.
                 it.systemProperty("roborazzi.test.record", "true")
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                // Where Robolectric gets Android itself from (settings.gradle.kts).
+                it.systemProperty("robolectric.dependency.repo.id", "maven-central-mirror")
+                it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
                 it.maxHeapSize = "2g"
             }
         }
