@@ -147,7 +147,7 @@ class ScreensTest {
             val at = if (a.fig == "front") map.figures.front else map.figures.back
             compose.onNodeWithContentDescription("Muscle gap map").performTouchInput {
                 val s = width / map.viewBox[0].toFloat()
-                click(Offset((at.x + a.x * map.figures.scale).toFloat() * s + aside, (at.y + a.y * map.figures.scale).toFloat() * s))
+                click(Offset((at.x + a.x * map.figures.scale).toFloat() * s + aside * density, (at.y + a.y * map.figures.scale).toFloat() * s))
             }
         }
         for (muscle in listOf("Lats", "Quadriceps", "Calves")) {
@@ -156,8 +156,11 @@ class ScreensTest {
             if (muscle == "Lats") shot("muscle")
             if (muscle == "Calves") shot("muscle-untrained")
             compose.onNodeWithContentDescription("Close").performClick()
-            assertEquals(null, model.sheet)
+            compose.runOnIdle { assertEquals(null, model.sheet) }
         }
+        // Beside the leg, where nothing is drawn: a fingertip's reach finds it.
+        tap("Calves", aside = 12f)
+        assertEquals(Sheet.Muscle("Calves"), model.sheet)
     }
 
     @Test fun `a whole-body tile opens the sessions behind it`() {
