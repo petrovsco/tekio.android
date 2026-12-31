@@ -75,8 +75,8 @@ abstract class Screens {
     }
 
     /** The app as opened, on a phone that remembers `keys`. */
-    protected fun open(keys: KeyStore = MemoryKeyStore(), sample: Person? = null): AppModel {
-        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), sample, io = Dispatchers.Unconfined)
+    protected fun open(keys: KeyStore = MemoryKeyStore(), sample: Person? = null, store: DeviceStore? = null): AppModel {
+        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), sample, store, io = Dispatchers.Unconfined)
         compose.setContent { App(model) }
         compose.runOnIdle { model.opened() }
         return model

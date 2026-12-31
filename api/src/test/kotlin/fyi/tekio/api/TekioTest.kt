@@ -37,6 +37,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import java.time.LocalDate
+import fyi.tekio.api.SignInProblem.Next
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -226,6 +227,69 @@ class TekioTest {
         assertEquals(before, server.requestCount)
     }
 
+    @Test fun `the account is read, and its devices are signed out one by one or all at once`() {
+        val tekio = tekio(MemoryKeyStore("session-1", "device-1"))
+        answer(javaClass.getResource("/views/account.json")!!.readText())
+        val account = tekio.account()
+        assertEquals("Bearer session-1", server.takeRequest().headers["Authorization"])
+        assertEquals(listOf(false, true, false), account.devices.map { it.thisOne })
+        val sofia = ZoneId.of("Europe/Sofia")
+        Days.clock = { LocalDateTime.parse("2026-12-30T10:00") }
+        try {
+            assertEquals("Sofia BG · signed in 3 Dec · last used yesterday", account.devices[0].words(sofia))
+            assertEquals("Sofia BG · signed in today", account.devices[1].words(sofia))
+            assertEquals("signed in 19 Oct · last used 2 Nov", account.devices[2].words(sofia))
+        } finally {
+            Days.clock = LocalDateTime::now
+        }
+        repeat(2) { answer("", 204) }
+        tekio.endDevice(account.devices[0].id)
+        tekio.endOtherDevices()
+        assertEquals("DELETE /api/auth/v1/account/sessions/${account.devices[0].id}", server.takeRequest().run { "$method ${url.encodedPath}" })
+        assertEquals("DELETE /api/auth/v1/account/sessions", server.takeRequest().run { "$method ${url.encodedPath}" })
+    }
+
+    @Test fun `a new address is proved with a code, and is the one signed in with from then on`() {
+        val keys = MemoryKeyStore("session-1", "device-1", "old@example.com")
+        val tekio = tekio(keys)
+        refuse("FRESH_SIGN_IN_NEEDED", 403)
+        assertEquals("FRESH_SIGN_IN_NEEDED", assertThrows(Refused::class.java) { tekio.sendChangeCode("new@example.com") }.code)
+        answer("""{"id":"$codeId"}""")
+        answer("", 204)
+        tekio.confirm(tekio.sendConfirmCode(), "11111111")
+        answer("""{"id":"$codeId"}""")
+        val id = tekio.sendChangeCode(" new@example.com ")
+        refuse("EMAIL_TAKEN", 409)
+        assertThrows(Refused::class.java) { tekio.changeEmail(id, "22222222", "new@example.com") }
+        assertEquals("old@example.com", keys.email)
+        answer("", 204)
+        tekio.changeEmail(id, "22222222", " new@example.com ")
+        assertEquals("new@example.com", keys.email)
+        assertEquals("session-1", keys.sessionKey)
+        val asked = List(6) { server.takeRequest() }
+        assertEquals(
+            listOf("email", "confirm", "confirm/$codeId", "email", "email/$codeId", "email/$codeId"),
+            asked.map { it.url.encodedPath.removePrefix("/api/auth/v1/account/") },
+        )
+        // A code works only on the device that asked for it.
+        assertEquals(setOf("device-1"), asked.map { it.headers["X-Device-Key"] }.toSet())
+        assertEquals("new@example.com", sent(asked[3].body)["email"]!!.jsonPrimitive.content)
+    }
+
+    @Test fun `only a deletion that was answered forgets the session`() {
+        val keys = MemoryKeyStore("session-1", "device-1", "someone@example.com")
+        val tekio = tekio(keys)
+        refuse("FRESH_SIGN_IN_NEEDED", 403)
+        assertThrows(Refused::class.java) { tekio.deleteAccount() }
+        refuse("UNAVAILABLE", 503)
+        assertThrows(NoAnswer::class.java) { tekio.deleteAccount() }
+        assertTrue(tekio.signedIn)
+        answer("", 204)
+        tekio.deleteAccount()
+        assertFalse(tekio.signedIn)
+        assertNull(keys.email)
+    }
+
     @Test fun `no connection is no answer, and the session stands`() {
         val tekio = tekio(MemoryKeyStore("session-1"))
         server.close()
@@ -333,15 +397,16 @@ class SharedTest {
     }
 
     @Test fun `every refusal of the sign-in has the app's own words`() {
-        fun words(code: String?, tries: Int? = null, wait: Int? = null) = signInProblem(Refused("x", code, tries, wait))
+        fun words(code: String?, tries: Int? = null, wait: Int? = null) = signInProblem(Refused("x", code, tries, wait), TAKEN_MOVING)
         assertEquals("You can ask for another code in 40 seconds.", words("TOO_MANY_CODES", wait = 40).text)
         assertEquals("You can ask for another code in 12 minutes.", words("TOO_MANY_CODES", wait = 661).text)
         assertEquals("You can ask for another code in 2 hours.", words("TOO_MANY_CODES", wait = 5401).text)
         assertEquals("That is not the code. 1 try left.", words("WRONG_CODE", tries = 1).text)
-        assertTrue(words("WRONG_CODE", tries = 0).ended)
-        assertTrue(words("CODE_ENDED").ended)
-        assertFalse(words("EMAIL_NOT_VALID").ended)
-        assertTrue(signInProblem(NoAnswer(java.io.IOException())).text.startsWith("No answer from the server."))
+        assertEquals(Next.Code, words("WRONG_CODE", tries = 0).next)
+        assertEquals(Next.Code, words("CODE_ENDED").next)
+        assertEquals(SignInProblem(TAKEN_MOVING, Next.Address), words("EMAIL_TAKEN"))
+        assertNull(words("EMAIL_NOT_VALID").next)
+        assertTrue(signInProblem(NoAnswer(java.io.IOException()), TAKEN_MOVING).text.startsWith("No answer from the server."))
     }
 
     @Test fun `the body map has a zone for every anchor`() {

@@ -4,6 +4,7 @@ import fyi.tekio.client.apis.DefaultApi
 import fyi.tekio.client.apis.DefaultApi.LensGetCardioProgress
 import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.apis.SignInApi
+import fyi.tekio.client.models.Account
 import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
@@ -91,7 +92,9 @@ class Tekio(
     private val signIn = SignInApi(base, http)
 
     val signedIn: Boolean get() = keys.sessionKey != null
-    override val email: String? get() = keys.email
+
+    /** The address signed in with, or null when nobody is. */
+    val email: String? get() = keys.email
 
     /** The code still waiting for an answer, or null once it is too old. */
     val asked: AskedCode? get() = keys.asked?.takeIf { clock() - it.at < AskedCode.LIVES }
@@ -276,6 +279,26 @@ class Tekio(
     override fun askSync(): SyncRun = authed { api.apiSyncGarminPost() }
 
     override fun syncRun(id: Int): SyncRun = authed { api.apiSyncRunsIdGet(id) }
+
+    override fun account(): Account = authed { signIn.apiAuthV1AccountGet() }
+    override fun endDevice(id: String) = authed { signIn.apiAuthV1AccountSessionsIdDelete(UUID.fromString(id)) }
+    override fun endOtherDevices() = authed { signIn.apiAuthV1AccountSessionsDelete() }
+
+    override fun sendConfirmCode(): String = authed { signIn.apiAuthV1AccountConfirmPost().id }
+    override fun confirm(id: String, code: String) =
+        authed { signIn.apiAuthV1AccountConfirmIdPost(UUID.fromString(id), ApiAuthV1CodesIdPostRequest(code)) }
+
+    override fun sendChangeCode(email: String): String =
+        authed { signIn.apiAuthV1AccountEmailPost(ApiAuthV1CodesPostRequest(email.trim())).id }
+    override fun changeEmail(id: String, code: String, email: String) {
+        authed { signIn.apiAuthV1AccountEmailIdPost(UUID.fromString(id), ApiAuthV1CodesIdPostRequest(code)) }
+        keys.email = email.trim()
+    }
+
+    override fun deleteAccount() {
+        authed { signIn.apiAuthV1AccountDelete() }
+        forgetSession()
+    }
 
     /** Runs a call as the signed-in person. */
     private fun <T> authed(call: () -> T): T {

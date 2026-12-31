@@ -3,7 +3,6 @@ package fyi.tekio.app.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,14 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.SignInState.Busy
@@ -38,9 +30,6 @@ import fyi.tekio.app.SignInState.Busy
 // RFC 0119 — the one screen a signed-out person sees: an address, then the code
 // sent to it. No password to choose, forget or leak. The account is made the
 // first time an address asks, so there is no separate sign-up.
-
-private val looksLikeEmail = Regex("""^[^\s@]+@[^\s@]+\.[^\s@]+$""")
-private val note = type(11, Ink.label, line = 1.4)
 
 @Composable
 fun SignInScreen(model: AppModel) {
@@ -55,7 +44,12 @@ fun SignInScreen(model: AppModel) {
                 Text("TEKIŌ", style = Type.wordmark)
                 Text("Tells you what's missing.", style = Type.sub)
             }
-            if (state.asked == null) Address(model, email) { email = it } else Code(model)
+            val asked = state.asked
+            if (asked == null) Address(model, email) { email = it }
+            else CodeForm(
+                asked.id, asked.email, "Sign in", "Signing in…", state.busy, state.problem,
+                onCode = model::answerCode, onResend = { model.sendCode(asked.email) }, onOther = model::startOver,
+            )
         }
     }
 }
@@ -63,7 +57,7 @@ fun SignInScreen(model: AppModel) {
 @Composable
 private fun Address(model: AppModel, email: String, onEmail: (String) -> Unit) {
     val state = model.signIn
-    val full = looksLikeEmail.matches(email.trim())
+    val full = looksLikeEmail(email)
     val send = { if (full) model.sendCode(email) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
@@ -72,66 +66,10 @@ private fun Address(model: AppModel, email: String, onEmail: (String) -> Unit) {
             "Email", email, onEmail, placeholder = "you@example.com",
             keyboardType = KeyboardType.Email, fills = ContentType.EmailAddress, focus = focus, onDone = send,
         )
-        Problem(model)
+        Problem(state.problem)
         val sending = state.busy == Busy.Sending
         Btn(if (sending) "Sending…" else "Send code", send, Modifier.fillMaxWidth(), enabled = full, working = sending)
-        Text("New here? The same code makes your account.", style = note)
+        Text("New here? The same code makes your account.", style = smallPrint)
         if (model.hasSample) Btn("Look around with sample data", model::lookAround, tone = Tone.Ghost)
-    }
-}
-
-@Composable
-private fun Code(model: AppModel) {
-    val state = model.signIn
-    val asked = state.asked ?: return
-    val ended = state.problem?.ended == true
-    val idle = state.busy == null
-    var code by rememberSaveable(asked.id) { mutableStateOf("") }
-    val digits = code.filter(Char::isDigit)
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(asked.id) { focus.requestFocus() }
-
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            buildAnnotatedString {
-                append("We sent a code to ")
-                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(asked.email) }
-                append(".")
-            },
-            style = type(14, line = 1.4),
-        )
-        Field(
-            "Code", code,
-            onValueChange = {
-                val typed = it.filter(Char::isDigit)
-                code = it
-                // The eighth digit sends it, typed or pasted.
-                if (typed.length == 8 && typed != digits) model.answerCode(typed)
-            },
-            placeholder = "1234 5678", keyboardType = KeyboardType.Number, enabled = !ended, focus = focus,
-            selectAll = state.problem,
-            textStyle = type(19, weight = FontWeight.Bold, tracking = 0.08).copy(fontFeatureSettings = "tnum"),
-            onDone = { if (digits.length == 8) model.answerCode(digits) },
-        )
-        Problem(model)
-        val sending = state.busy == Busy.Sending
-        if (ended) {
-            Btn(if (sending) "Sending…" else "Send a new code", { model.sendCode(asked.email) }, Modifier.fillMaxWidth(), working = sending)
-        } else {
-            val checking = state.busy == Busy.Checking
-            Btn(if (checking) "Signing in…" else "Sign in", { model.answerCode(digits) }, Modifier.fillMaxWidth(), enabled = digits.length == 8, working = checking)
-        }
-        Text("It works for 10 minutes, on this device only. If it does not come, look in spam.", style = note)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Btn("Use a different address", model::startOver, tone = Tone.Ghost, enabled = idle)
-            if (!ended) Btn("Send a new code", { model.sendCode(asked.email) }, tone = Tone.Ghost, enabled = idle)
-        }
-    }
-}
-
-@Composable
-private fun Problem(model: AppModel) {
-    model.signIn.problem?.let {
-        Text(it.text, style = Type.body, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive })
     }
 }

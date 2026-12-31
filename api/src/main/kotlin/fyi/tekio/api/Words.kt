@@ -1,5 +1,6 @@
 package fyi.tekio.api
 
+import fyi.tekio.api.SignInProblem.Next
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -75,22 +76,40 @@ fun waitFor(seconds: Int): String {
     return "$n $unit${if (n == 1) "" else "s"}"
 }
 
-/** Why a code was not sent or not taken. `ended`: the code in hand is worth
- *  nothing any more. */
-data class SignInProblem(val text: String, val ended: Boolean = false)
+/** Where a device signed in and when it was last used: "Dublin IE · signed
+ *  in 3 Dec · last used yesterday". */
+fun Device.words(zone: ZoneId = ZoneId.systemDefault()): String {
+    fun day(at: String) = dayAmongOthers(Instant.parse(at).atZone(zone).toLocalDate().toString(), midSentence = true)
+    return listOfNotNull(place, "signed in ${day(signedInAt)}", if (thisOne) null else "last used ${day(lastSeenAt)}").joinToString(" · ")
+}
 
-fun signInProblem(e: Throwable): SignInProblem {
+/** Why the sign-in said no. `next` when the code in hand is worth nothing any
+ *  more: ask for another one, or for another address. */
+data class SignInProblem(val text: String, val next: Next? = null) {
+    enum class Next { Code, Address }
+}
+
+// What it means that an address is taken, on each screen that asks for one.
+const val TAKEN_SIGNING_IN = "An account moved away from this address in the last 7 days, so nobody else can use it yet. " +
+    "If that was you, sign in with the new address. If it was not, use the link in the email we sent you."
+const val TAKEN_MOVING = "Another account has that address, or had it in the last 7 days."
+const val TAKEN_ALREADY = "That is your address already."
+
+fun signInProblem(e: Throwable, taken: String): SignInProblem {
     val none = SignInProblem("No answer from the server. Check your connection and try again.")
     if (e !is Refused) return none
     return when (e.code) {
         "EMAIL_NOT_VALID" -> SignInProblem("That is not a full email address.")
         "EMAIL_NOT_SENT" -> SignInProblem("The email could not be sent. Try again in a moment.")
+        "EMAIL_TAKEN" -> SignInProblem(taken, Next.Address)
         "TOO_MANY_CODES" -> SignInProblem("You can ask for another code in ${waitFor(e.waitSeconds ?: 60)}.")
         "WRONG_CODE" -> when (val left = e.triesLeft ?: 0) {
-            0 -> SignInProblem("That is not the code, and it was the last try. Ask for a new one.", ended = true)
+            0 -> SignInProblem("That is not the code, and it was the last try. Ask for a new one.", Next.Code)
             else -> SignInProblem("That is not the code. $left ${if (left == 1) "try" else "tries"} left.")
         }
-        "CODE_ENDED" -> SignInProblem("That code no longer works. Ask for a new one.", ended = true)
+        "CODE_ENDED" -> SignInProblem("That code no longer works. Ask for a new one.", Next.Code)
+        // A refusal that names no code carries its own words.
+        null -> SignInProblem(e.reason)
         else -> none
     }
 }

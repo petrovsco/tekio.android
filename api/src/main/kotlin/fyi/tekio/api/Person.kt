@@ -1,5 +1,7 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.models.Account
+import fyi.tekio.client.models.AccountDevicesInner
 import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.AskFinishViewRequestLiftsInner
 import fyi.tekio.client.models.CardioProgressView
@@ -27,12 +29,12 @@ import fyi.tekio.client.models.WeightsView
 /** A lift as the form holds it when it is finished; its sets stand in for its entry's. */
 typealias FinishLift = AskFinishViewRequestLiftsInner
 
+/** A phone or a browser signed in to the account. */
+typealias Device = AccountDevicesInner
+
 /** Everything the app draws, asks for or writes once somebody is signed in.
  *  [Tekio] answers it from the API; a test build's sample data from files. */
 interface Person {
-    /** The address signed in with, or null when nobody knows it. */
-    val email: String?
-
     /** Everything Home prints, for the person's own day and last night. */
     fun home(date: String = Days.today(), lastNight: String = Days.lastNight()): HomeView
 
@@ -148,4 +150,27 @@ interface Person {
 
     /** One sync, to follow it to its end. */
     fun syncRun(id: Int): SyncRun
+
+    // The account itself (RFC 0119). A new address and the end of it all come
+    // back as FRESH_SIGN_IN_NEEDED until the person proved lately who they are.
+
+    /** The address that signs in, and every device signed in with it. */
+    fun account(): Account
+
+    /** Signs another device out. */
+    fun endDevice(id: String)
+    fun endOtherDevices()
+
+    /** Emails a code to the account's own address; answers what it is confirmed under. */
+    fun sendConfirmCode(): String
+    fun confirm(id: String, code: String)
+
+    /** Emails a code to a new address; answers what the address is changed under. */
+    fun sendChangeCode(email: String): String
+
+    /** Moves the account to `email`, where the code went. Every other device is signed out. */
+    fun changeEmail(id: String, code: String, email: String)
+
+    /** Deletes the account and everything logged in it, for good. */
+    fun deleteAccount()
 }

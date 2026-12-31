@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import fyi.tekio.app.AppModel
@@ -57,7 +56,7 @@ import kotlinx.coroutines.delay
 
 private val glyphs = mapOf(
     Tab.Home to Glyph.Home, Tab.Weights to Glyph.Weights, Tab.Cardio to Glyph.Cardio, Tab.Mobility to Glyph.Mobility,
-    Tab.Adaptations to Glyph.Adaptations, Tab.Profile to Glyph.Profile, Tab.Settings to Glyph.Settings,
+    Tab.Adaptations to Glyph.Adaptations, Tab.Account to Glyph.Account, Tab.Profile to Glyph.Profile, Tab.Settings to Glyph.Settings,
 )
 
 private val sectionTabs = listOf(Tab.Weights, Tab.Cardio, Tab.Mobility)
@@ -155,10 +154,7 @@ fun Menu(open: Boolean, model: AppModel, onClose: () -> Unit) {
                     for (t in logs) MenuItem(t, model.tab, go)
                 }
                 GroupLabel("ACCOUNT")
-                model.email?.let {
-                    Text(it, style = Type.meta, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp))
-                }
-                for (t in listOf(Tab.Profile, Tab.Settings)) MenuItem(t, model.tab, go)
+                for (t in listOf(Tab.Account, Tab.Profile, Tab.Settings)) MenuItem(t, model.tab, go)
                 MenuItem(Glyph.SignOut, if (model.signingOut) "Signing out…" else "Sign out", active = false, enabled = !model.signingOut, onClick = model::signOut)
                 Spacer(Modifier.height(16.dp))
             }

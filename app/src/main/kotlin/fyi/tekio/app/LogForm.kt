@@ -79,6 +79,13 @@ class LogForm(private val model: AppModel, private val scope: CoroutineScope, pr
         draft = LogDraft.read(store?.read(DRAFT), to)
     }
 
+    /** The same person under a new address: what is typed goes with them. */
+    fun moved(to: String?) {
+        if (owner == null) return
+        owner = to
+        change { it }
+    }
+
     /** Nobody is signed in. What was typed waits on the device for the same
      *  person, unless they signed out themselves. */
     fun close(forget: Boolean) {
