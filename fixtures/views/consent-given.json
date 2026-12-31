@@ -1,0 +1,21 @@
+{
+  "version": "2026-12-31",
+  "title": "Your health data",
+  "lines": [
+    "Heart rate, heart rate variability, sleep, body weight, sauna, cold, blood donations and how you feel in the morning are health data. Tekiō keeps them only if you agree.",
+    "They are used to show your readiness and what your training is missing. They are never sold and never used for ads.",
+    "If you say no, your training log works without them. You can take a yes back at any time in Settings, which deletes them."
+  ],
+  "box": "I agree that Tekiō keeps my health data and uses it for this.",
+  "withdraw": {
+    "title": "Delete your health data?",
+    "lines": [
+      "This takes back your yes and deletes your sleep, HRV, morning check-ins, body weight, sauna, cold and blood donations, and every heart rate in your sessions and your profile.",
+      "Your training stays: lifts, mobility, and your cardio and sport sessions without a heart rate. This cannot be undone.",
+      "Want to keep a copy? Export your data in Settings first."
+    ]
+  },
+  "given": {
+    "at": "2026-12-29T18:20:00+00:00"
+  }
+}

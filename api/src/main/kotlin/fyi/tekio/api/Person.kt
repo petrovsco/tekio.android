@@ -8,6 +8,7 @@ import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.FinishView
+import fyi.tekio.client.models.HealthConsent
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
@@ -150,6 +151,18 @@ interface Person {
 
     /** One sync, to follow it to its end. */
     fun syncRun(id: Int): SyncRun
+
+    // Health data is kept only with the person's yes (RFC 0120): until then a
+    // write that holds any comes back as [CONSENT_NEEDED].
+
+    /** The words the person agrees to, and when they did. */
+    fun healthConsent(): HealthConsent
+
+    /** Records the yes to the words of this `version`, which is what was read. */
+    fun agreeToHealthData(version: String): HealthConsent
+
+    /** Takes the yes back, which deletes the health data. The training stays. */
+    fun withdrawHealthConsent()
 
     // The account itself (RFC 0119). A new address and the end of it all come
     // back as FRESH_SIGN_IN_NEEDED until the person proved lately who they are.

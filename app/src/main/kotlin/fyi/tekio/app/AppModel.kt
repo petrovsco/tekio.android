@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fyi.tekio.api.AskedCode
+import fyi.tekio.api.CONSENT_NEEDED
 import fyi.tekio.api.Days
 import fyi.tekio.api.Device
 import fyi.tekio.api.FinishLift
@@ -48,6 +49,7 @@ import fyi.tekio.client.models.SyncRun
 import fyi.tekio.client.models.WeekView
 import fyi.tekio.client.models.WeightsView
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -113,6 +115,9 @@ sealed interface Sheet {
     data object Export : Sheet
     data object Import : Sheet
     data object Terms : Sheet
+
+    /** The yes to keeping health data, read again or taken back (RFC 0120). */
+    class HealthConsent(val form: ConsentForm) : Sheet
 
     /** What changes the account (RFC 0119). A closed one is forgotten: it holds
      *  codes that were asked for. */
@@ -286,6 +291,65 @@ class AppModel(
         }
     }
 
+    // ── The yes to keeping health data ────────────────────────────────────
+
+    /** The question, over whatever was being saved (RFC 0120). */
+    var asking by mutableStateOf<ConsentForm?>(null)
+        private set
+    private var question: CompletableDeferred<Boolean>? = null
+    private var agreed = false
+
+    /**
+     * Runs a call off the main thread. One that waits for the person's yes asks
+     * for it and goes out again, so no form knows about any of it; after a "Not
+     * now" it is refused in the API's own words.
+     */
+    private suspend fun <T> sent(call: () -> T): T {
+        var again = false
+        while (true) {
+            val no = try {
+                return withContext(io) { call() }
+            } catch (e: Refused) {
+                if (e.code != CONSENT_NEEDED) throw e
+                e
+            }
+            // Refused after a yes: it was taken back somewhere else.
+            if (again) agreed = false
+            again = true
+            if (!agreed && !agrees()) throw no
+        }
+    }
+
+    /** Calls that wait at the same time share one question. */
+    private suspend fun agrees(): Boolean {
+        val of = question ?: CompletableDeferred<Boolean>().also { question = it }
+        if (asking == null) asking = ConsentForm(this) { answered(true) }
+        return of.await()
+    }
+
+    internal fun agreed(yes: Boolean) {
+        agreed = yes
+    }
+
+    /** The question got its answer: what waited goes out, or says it did not. */
+    fun answered(yes: Boolean) {
+        val of = question
+        question = null
+        asking = null
+        of?.complete(yes)
+    }
+
+    /** Nearly everything on every screen held some of it. */
+    internal fun healthDataDeleted() {
+        agreed = false
+        closeSheet()
+        say("Health data deleted.")
+        home = null
+        views.clear()
+        readHome()
+        readLogged()
+    }
+
     // ── The account ───────────────────────────────────────────────────────
 
     /** The device being signed out, by its id; every other one is [OTHERS]. */
@@ -306,8 +370,8 @@ class AppModel(
         }
     }
 
-    /** One step of an account's change, which answers to `form` alone. */
-    internal fun <T> step(form: AccountForm, call: (Person) -> T, failed: (Exception) -> Unit, then: (T) -> Unit) {
+    /** One step of a form that says itself how it went. */
+    internal fun <T> step(form: Any, call: (Person) -> T, failed: (Exception) -> Unit, then: (T) -> Unit) {
         val of = person ?: return
         work(form, { call(of) }, failed) { then(it) }
     }
@@ -352,6 +416,8 @@ class AppModel(
         homeFailed = false
         homeReading = false
         sync = SyncState()
+        agreed = false
+        answered(false)
     }
 
     // ── Reading ───────────────────────────────────────────────────────────
@@ -498,7 +564,7 @@ class AppModel(
     internal suspend fun send(said: String?, again: Boolean = true, call: (Person) -> Unit): Boolean {
         val to = person ?: return false
         try {
-            withContext(io) { call(to) }
+            sent { call(to) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: SignedOut) {
@@ -608,7 +674,7 @@ class AppModel(
         working[kind]?.cancel()
         working[kind] = viewModelScope.launch {
             try {
-                val answer = withContext(io) { call() }
+                val answer = sent(call)
                 done()
                 then(answer)
             } catch (e: CancellationException) {

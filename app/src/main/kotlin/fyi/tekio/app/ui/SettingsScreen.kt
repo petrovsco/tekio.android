@@ -51,6 +51,7 @@ import fyi.tekio.api.logs
 import fyi.tekio.api.moved
 import fyi.tekio.app.AppModel
 import fyi.tekio.app.BuildConfig
+import fyi.tekio.app.ConsentForm
 import fyi.tekio.app.Sheet
 import fyi.tekio.client.models.Section
 import fyi.tekio.client.models.StartRows
@@ -69,7 +70,10 @@ fun SettingsScreen(model: AppModel) {
             Way(Glyph.Export, "Export to clipboard") { model.open(Sheet.Export) }
             Way(Glyph.Import, "Import from clipboard") { model.open(Sheet.Import) }
         }
-        Group("Legal") { Way(Glyph.Info, "Terms of Service") { model.open(Sheet.Terms) } }
+        Group("Legal") {
+            Way(Glyph.Info, "Terms of Service") { model.open(Sheet.Terms) }
+            Way(Glyph.Heart, "Your health data") { model.open(Sheet.HealthConsent(ConsentForm(model))) }
+        }
         Text("v${BuildConfig.VERSION_NAME}", style = type(10, Ink.aside, align = TextAlign.Center), modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
     }
 }

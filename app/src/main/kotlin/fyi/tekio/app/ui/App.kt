@@ -63,7 +63,7 @@ private fun Shell(model: AppModel) {
     val asks = tab == Tab.Weights && model.log.asks
     // The bar leaves while somebody types, so it does not ride up on the keyboard.
     val typing = WindowInsets.isImeVisible
-    Column(Modifier.fillMaxSize().covered(menu || sheet != null || asks || model.editing.isNotEmpty()).imePadding()) {
+    Column(Modifier.fillMaxSize().covered(menu || sheet != null || asks || model.editing.isNotEmpty() || model.asking != null).imePadding()) {
         Column(Modifier.weight(1f).statusBarsPadding()) {
             if (BuildConfig.STAGING) StagingBanner()
             // Home carries its own header, the wordmark; the shell's would double it.
@@ -86,7 +86,7 @@ private fun Shell(model: AppModel) {
         if (!typing) BottomBar(tab, model::go, onMore = { menu = true })
     }
     Menu(menu, model, onClose = { menu = false })
-    Box(Modifier.covered(model.editing.isNotEmpty())) {
+    Box(Modifier.covered(model.editing.isNotEmpty() || model.asking != null)) {
         key(sheet) {
             when (sheet) {
                 null -> {}
@@ -99,6 +99,7 @@ private fun Shell(model: AppModel) {
                 Sheet.Export -> ExportSheet(model)
                 Sheet.Import -> ImportSheet(model)
                 Sheet.Terms -> TermsSheet(model)
+                is Sheet.HealthConsent -> HealthConsentSheet(sheet.form, model::closeSheet)
                 is Sheet.ChangeEmail -> ChangeEmailSheet(model, sheet.form)
                 is Sheet.DeleteAccount -> DeleteAccountSheet(model, sheet.form)
                 Sheet.Week -> WeekSheet(model, tab.adds)
@@ -108,7 +109,10 @@ private fun Shell(model: AppModel) {
         }
     }
     if (tab == Tab.Weights) LogQuestions(model)
-    model.editing.let { if (it.isNotEmpty()) key(it) { EditSheet(model, it) } }
+    Box(Modifier.covered(model.asking != null)) {
+        model.editing.let { if (it.isNotEmpty()) key(it) { EditSheet(model, it) } }
+    }
+    model.asking?.let { HealthConsentSheet(it, onClose = { model.answered(false) }) }
     // Over every sheet: a refused write is usually said from inside one.
     model.toast?.let {
         Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.TopCenter) { Toast(it, model::toastSeen) }

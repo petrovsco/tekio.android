@@ -290,6 +290,24 @@ class TekioTest {
         assertNull(keys.email)
     }
 
+    @Test fun `health data waits for the yes, which is sent with the words' version and can be taken back`() {
+        val tekio = tekio(MemoryKeyStore("session-1"))
+        refuse(CONSENT_NEEDED, 403)
+        assertEquals(CONSENT_NEEDED, assertThrows(Refused::class.java) { tekio.add(Entry.Weight("2026-12-30", 72.5)) }.code)
+        answer(javaClass.getResource("/views/consent.json")!!.readText())
+        val asked = tekio.healthConsent()
+        assertNull(asked.given)
+        assertEquals("Delete your health data?", asked.withdraw.title)
+        answer(javaClass.getResource("/views/consent-given.json")!!.readText())
+        assertEquals("2026-12-29T18:20:00+00:00", tekio.agreeToHealthData(asked.version).given!!.at)
+        answer("", 204)
+        tekio.withdrawHealthConsent()
+        val sent = List(4) { server.takeRequest() }.drop(1)
+        assertEquals(listOf("GET", "PUT", "DELETE").map { "$it /api/consent/health" }, sent.map { "${it.method} ${it.url.encodedPath}" })
+        assertEquals(asked.version, sent(sent[1].body)["version"]!!.jsonPrimitive.content)
+        assertTrue(tekio.signedIn)
+    }
+
     @Test fun `no connection is no answer, and the session stands`() {
         val tekio = tekio(MemoryKeyStore("session-1"))
         server.close()

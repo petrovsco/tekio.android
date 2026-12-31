@@ -155,11 +155,16 @@ private fun Ticked(text: String, on: Boolean, onChange: (Boolean) -> Unit) = Row
     Modifier.fillMaxWidth().toggleable(on, role = Role.Checkbox, onValueChange = onChange),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
 ) {
+    TickBox(on)
+    Text(text, style = type(12, line = XS))
+}
+
+@Composable
+internal fun TickBox(on: Boolean, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(2.dp)
-    Box(Modifier.size(13.dp).background(if (on) Ink.primary else Ink.card, shape).framed(if (on) Ink.primary else Ink.outline, shape), contentAlignment = Alignment.Center) {
+    Box(modifier.size(13.dp).background(if (on) Ink.primary else Ink.card, shape).framed(if (on) Ink.primary else Ink.label, shape), contentAlignment = Alignment.Center) {
         if (on) Icon(Glyph.Tick, 10.dp, Ink.card)
     }
-    Text(text, style = type(12, line = XS))
 }
 
 /** Names typed or picked one at a time, a chip each. */

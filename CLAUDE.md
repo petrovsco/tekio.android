@@ -57,6 +57,15 @@ Keystore ([SealedKeyStore.kt](app/src/main/kotlin/fyi/tekio/app/SealedKeyStore.k
 - A request must never carry `Origin` or `Sec-Fetch-Site`: the API would take the
   app for a browser and answer with a cookie.
 
+## Health data waits for a yes
+
+`tekio.rfcs/rfcs/0120-privacy-policy.md`: the API refuses a write that holds health
+data with `CONSENT_NEEDED` until the person has agreed to the words it prints.
+`AppModel.sent` asks over whatever is open and sends the same call again, so no
+form knows about it, and every call that writes goes through `write`, `send` or
+`work`. A call may therefore run twice: what it did before the refusal must not
+be done again. The words are the API's, never the phone's.
+
 ## Two builds
 
 | | Application id | API |

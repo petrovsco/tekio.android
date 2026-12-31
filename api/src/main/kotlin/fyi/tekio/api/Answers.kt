@@ -18,11 +18,15 @@ class SignedOut : Exception("Signed out.")
 class Refused(
     /** The reason in the API's own words, ready to print for a refused entry. */
     val reason: String,
-    /** The sign-in's reason, which the app puts in its own words. */
+    /** What the app does something about: the sign-in's reasons, which it puts
+     *  in its own words, and [CONSENT_NEEDED]. */
     val code: String? = null,
     val triesLeft: Int? = null,
     val waitSeconds: Int? = null,
 ) : Exception(reason)
+
+/** The [Refused.code] of a write that holds health data nobody agreed to keep yet. */
+const val CONSENT_NEEDED = "CONSENT_NEEDED"
 
 /** Nothing came back that says yes or no: no connection, a timeout, or a server
  *  in trouble. It says nothing about the session, which stands. */
