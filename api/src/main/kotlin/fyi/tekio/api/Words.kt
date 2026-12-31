@@ -96,8 +96,9 @@ const val TAKEN_MOVING = "Another account has that address, or had it in the las
 const val TAKEN_ALREADY = "That is your address already."
 
 fun signInProblem(e: Throwable, taken: String): SignInProblem {
-    val none = SignInProblem("No answer from the server. Check your connection and try again.")
-    if (e !is Refused) return none
+    val trouble = SignInProblem("Tekiō's server has a problem right now. It is not your connection. Try again later.")
+    if (e is NoAnswer && e.reached) return trouble
+    if (e !is Refused) return SignInProblem("No answer from the server. Check your connection and try again.")
     return when (e.code) {
         "EMAIL_NOT_VALID" -> SignInProblem("That is not a full email address.")
         "EMAIL_NOT_SENT" -> SignInProblem("The email could not be sent. Try again in a moment.")
@@ -110,6 +111,6 @@ fun signInProblem(e: Throwable, taken: String): SignInProblem {
         "CODE_ENDED" -> SignInProblem("That code no longer works. Ask for a new one.", Next.Code)
         // A refusal that names no code carries its own words.
         null -> SignInProblem(e.reason)
-        else -> none
+        else -> trouble
     }
 }

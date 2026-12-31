@@ -308,6 +308,23 @@ class TekioTest {
         assertTrue(tekio.signedIn)
     }
 
+    @Test fun `a server in trouble is not blamed on the connection`() {
+        val tekio = tekio(MemoryKeyStore())
+        fun words() = signInProblem(assertThrows(Exception::class.java) { tekio.sendCode("someone@example.com") }, TAKEN_MOVING).text
+        val trouble = "Tekiō's server has a problem right now. It is not your connection. Try again later."
+        // Switched off, in trouble, answering with something else, or refusing for a reason with no words here.
+        refuse("UNAVAILABLE", 503)
+        assertEquals(trouble, words())
+        answer("<html>", 502)
+        assertEquals(trouble, words())
+        answer("[]")
+        assertEquals(trouble, words())
+        refuse("NOT_ALLOWED", 403)
+        assertEquals(trouble, words())
+        server.close()
+        assertEquals("No answer from the server. Check your connection and try again.", words())
+    }
+
     @Test fun `no connection is no answer, and the session stands`() {
         val tekio = tekio(MemoryKeyStore("session-1"))
         server.close()
@@ -424,7 +441,6 @@ class SharedTest {
         assertEquals(Next.Code, words("CODE_ENDED").next)
         assertEquals(SignInProblem(TAKEN_MOVING, Next.Address), words("EMAIL_TAKEN"))
         assertNull(words("EMAIL_NOT_VALID").next)
-        assertTrue(signInProblem(NoAnswer(java.io.IOException()), TAKEN_MOVING).text.startsWith("No answer from the server."))
     }
 
     @Test fun `the body map has a zone for every anchor`() {

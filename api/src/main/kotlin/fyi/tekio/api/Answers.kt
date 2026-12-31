@@ -30,7 +30,11 @@ const val CONSENT_NEEDED = "CONSENT_NEEDED"
 
 /** Nothing came back that says yes or no: no connection, a timeout, or a server
  *  in trouble. It says nothing about the session, which stands. */
-class NoAnswer(cause: Throwable) : Exception("No answer from the server.", cause)
+class NoAnswer(
+    cause: Throwable,
+    /** The server was there, so the person's connection is not what to check. */
+    val reached: Boolean = false,
+) : Exception("No answer from the server.", cause)
 
 /** Runs a call and turns every way it can fail into one of the three above. */
 internal fun <T> answered(call: () -> T): T = try {
@@ -43,7 +47,7 @@ internal fun <T> answered(call: () -> T): T = try {
     throw NoAnswer(e)
 } catch (e: SerializationException) {
     // An answer this version cannot read is no answer either.
-    throw NoAnswer(e)
+    throw NoAnswer(e, reached = true)
 }
 
 /** What an answer that is no success means. */
@@ -56,7 +60,7 @@ internal fun said(body: Any?, status: Int, e: Exception): Exception {
         // The one answer that ends a session. Any other 401 is a fault, and a
         // fault must never sign anybody out.
         code == "SIGNED_OUT" -> SignedOut()
-        code == "UNAVAILABLE" || (status >= 500 && code == null) -> NoAnswer(e)
+        code == "UNAVAILABLE" || (status >= 500 && code == null) -> NoAnswer(e, reached = true)
         else -> Refused(
             json?.get("error")?.jsonPrimitive?.contentOrNull ?: "Something went wrong.",
             code,
