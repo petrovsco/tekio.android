@@ -50,6 +50,9 @@ Keystore ([SealedKeyStore.kt](app/src/main/kotlin/fyi/tekio/app/SealedKeyStore.k
 
 - **Only `SIGNED_OUT` signs the app out.** No connection, a 500 or any other 401
   leaves the session as it is (`Answers.kt`).
+- **The API says when a proof is needed, never the phone.** A new address or a
+  deletion is asked for first; `FRESH_SIGN_IN_NEEDED` brings up "Is it you?", and
+  the right code there runs the same change again (`AccountForm.kt`).
 - **A renewed key is kept before it is used.** The old one works until then.
 - A request must never carry `Origin` or `Sec-Fetch-Site`: the API would take the
   app for a browser and answer with a cookie.

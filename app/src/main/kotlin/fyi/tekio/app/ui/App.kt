@@ -43,7 +43,11 @@ fun App(model: AppModel) {
             .background(Ink.paper)
             .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
     ) {
-        if (model.signedIn) Shell(model) else SignInScreen(model)
+        when {
+            model.signedIn -> Shell(model)
+            model.deleted -> AccountDeleted(model)
+            else -> SignInScreen(model)
+        }
     }
 }
 
@@ -72,6 +76,7 @@ private fun Shell(model: AppModel) {
                         Tab.Cardio -> CardioScreen(model)
                         Tab.Mobility -> MobilityScreen(model)
                         Tab.Adaptations -> AdaptationsScreen(model)
+                        Tab.Account -> AccountScreen(model)
                         Tab.Profile -> ProfileScreen(model)
                         Tab.Settings -> SettingsScreen(model)
                     }
@@ -94,6 +99,8 @@ private fun Shell(model: AppModel) {
                 Sheet.Export -> ExportSheet(model)
                 Sheet.Import -> ImportSheet(model)
                 Sheet.Terms -> TermsSheet(model)
+                is Sheet.ChangeEmail -> ChangeEmailSheet(model, sheet.form)
+                is Sheet.DeleteAccount -> DeleteAccountSheet(model, sheet.form)
                 Sheet.Week -> WeekSheet(model, tab.adds)
                 is Sheet.Lift -> PlanSheet(model, sheet)
                 is Sheet.Session -> SessionPlanSheet(model, sheet)

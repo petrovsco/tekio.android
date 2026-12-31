@@ -741,7 +741,7 @@ class ScreensTest : Screens() {
         compose.onNodeWithText("WHAT IS MISSING").assertExists()
         assertTrue(model.signedIn)
         assertEquals("session-1", keys.sessionKey)
-        assertEquals("someone@example.com", model.email)
+        assertEquals("someone@example.com", keys.email)
     }
 
     @Test fun `a session ended elsewhere brings the sign-in back, and leaves nothing behind`() {

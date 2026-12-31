@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fyi.tekio.api.AskedCode
 import fyi.tekio.api.Days
+import fyi.tekio.api.Device
 import fyi.tekio.api.FinishLift
 import fyi.tekio.api.LiftNames
 import fyi.tekio.api.Logged
@@ -20,6 +21,7 @@ import fyi.tekio.api.with
 import fyi.tekio.api.SignInProblem
 import fyi.tekio.api.SignedOut
 import fyi.tekio.api.Tekio
+import fyi.tekio.api.TAKEN_SIGNING_IN
 import fyi.tekio.api.signInProblem
 import fyi.tekio.api.weekOf
 import fyi.tekio.api.withoutMissed
@@ -59,7 +61,7 @@ import kotlinx.coroutines.withContext
  *  rest are behind More. */
 enum class Tab(val title: String) {
     Home("Home"), Weights("Weights"), Cardio("Cardio"), Mobility("Mobility"),
-    Adaptations("Adaptations"), Profile("Profile"), Settings("Settings"),
+    Adaptations("Adaptations"), Account("My account"), Profile("Profile"), Settings("Settings"),
 }
 
 /** The sign-in screen: an address, then the code sent to it. */
@@ -88,6 +90,7 @@ sealed class Ask<T : Any>(internal val read: (Person) -> T) {
     data object Profile : Ask<ProfileView>({ it.profile() })
     data object Mobility : Ask<MobilityView>({ it.mobility() })
     data class Finish(val lifts: List<FinishLift>) : Ask<FinishView>({ it.finish(lifts) })
+    data object Account : Ask<fyi.tekio.client.models.Account>({ it.account() })
 }
 
 /** A one-rep max, or that these sets support none. */
@@ -110,6 +113,11 @@ sealed interface Sheet {
     data object Export : Sheet
     data object Import : Sheet
     data object Terms : Sheet
+
+    /** What changes the account (RFC 0119). A closed one is forgotten: it holds
+     *  codes that were asked for. */
+    class ChangeEmail(val form: AccountForm) : Sheet
+    class DeleteAccount(val form: AccountForm) : Sheet
 
     /** The week of plans of every kind (RFC 0114). */
     data object Week : Sheet
@@ -143,7 +151,6 @@ class AppModel(
     private var person: Person? by mutableStateOf(if (tekio.signedIn) tekio else null)
     val signedIn: Boolean get() = person != null
     val hasSample: Boolean get() = sample != null
-    val email: String? get() = person?.email
 
     var tab by mutableStateOf(Tab.Home)
         private set
@@ -180,6 +187,10 @@ class AppModel(
 
     /** The Mobility screen's log form. */
     var stretching by mutableStateOf(MobilityForm(this))
+        private set
+
+    /** The account was just deleted, which is said before anything else is shown. */
+    var deleted by mutableStateOf(false)
         private set
 
     /** The cards folded on this phone. */
@@ -243,7 +254,7 @@ class AppModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                signIn = signIn.copy(busy = null, problem = signInProblem(e))
+                signIn = signIn.copy(busy = null, problem = signInProblem(e, TAKEN_SIGNING_IN))
             }
         }
     }
@@ -252,7 +263,7 @@ class AppModel(
         person = to
         tab = Tab.Home
         // The sample is nobody's, so nothing typed into it is kept.
-        log.open(to.email.takeIf { to === tekio })
+        log.open(if (to === tekio) tekio.email else null)
         sessions = SessionForm(this)
         stretching = MobilityForm(this)
         opened()
@@ -275,6 +286,51 @@ class AppModel(
         }
     }
 
+    // ── The account ───────────────────────────────────────────────────────
+
+    /** The device being signed out, by its id; every other one is [OTHERS]. */
+    var ending by mutableStateOf<String?>(null)
+        private set
+
+    fun endDevice(id: String) = end(id, "Signed out there.", { it.endDevice(id) }) { it.id != id }
+    fun endOtherDevices() = end(OTHERS, "Signed out everywhere else.", { it.endOtherDevices() }) { it.thisOne }
+
+    private fun end(which: String, said: String, call: (Person) -> Unit, left: (Device) -> Boolean) {
+        val of = person ?: return
+        if (ending != null) return
+        ending = which
+        work("devices", { call(of) }, failed = { say("Could not sign it out. Check your connection and try again.") }, done = { ending = null }) {
+            viewed(Ask.Account).view?.let { a -> views[Ask.Account] = Viewed(a.copy(devices = a.devices.filter(left)), fresh = true) }
+            say(said)
+            read(Ask.Account)
+        }
+    }
+
+    /** One step of an account's change, which answers to `form` alone. */
+    internal fun <T> step(form: AccountForm, call: (Person) -> T, failed: (Exception) -> Unit, then: (T) -> Unit) {
+        val of = person ?: return
+        work(form, { call(of) }, failed) { then(it) }
+    }
+
+    internal fun emailChanged() {
+        log.moved(tekio.email)
+        if (sheet is Sheet.ChangeEmail) closeSheet()
+        say("Email changed. Your other devices were signed out.")
+        read(Ask.Account)
+    }
+
+    /** What this phone kept for the person goes with the account. */
+    internal fun accountDeleted() {
+        deleted = true
+        leave(forget = true)
+        folded = emptySet()
+        store?.write(FOLDED, null)
+    }
+
+    fun deletedSeen() {
+        deleted = false
+    }
+
     /** Nobody is signed in any more: none of their rows stay in memory.
      *
      *  @param forget they signed out themselves, so a half-typed form goes too. */
@@ -291,6 +347,7 @@ class AppModel(
         sheet = null
         editing = emptyList()
         writing = false
+        ending = null
         views.clear()
         homeFailed = false
         homeReading = false
@@ -565,10 +622,11 @@ class AppModel(
         }
     }
 
-    private companion object {
-        const val FOLDED = "folded"
-        const val CHECK_EVERY_MS = 5 * 60_000L
-        const val POLL_MS = 4_000L
-        const val GIVE_UP_MS = 3 * 60_000L
+    companion object {
+        const val OTHERS = "others"
+        private const val FOLDED = "folded"
+        private const val CHECK_EVERY_MS = 5 * 60_000L
+        private const val POLL_MS = 4_000L
+        private const val GIVE_UP_MS = 3 * 60_000L
     }
 }

@@ -12,6 +12,7 @@ import fyi.tekio.api.Refused
 import fyi.tekio.api.Setting
 import fyi.tekio.api.Wire
 import fyi.tekio.api.words
+import fyi.tekio.client.models.Account
 import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
@@ -45,7 +46,6 @@ import kotlinx.serialization.builtins.serializer
 fun samplePerson(app: Application): Person? = Sample { app.assets.open(it).bufferedReader().use { f -> f.readText() } }
 
 class Sample(private val home: String = "home-plan", private val readiness: String = "readiness", private val adaptations: String = "adaptations", private val profile: String = "profile", private val file: (String) -> String) : Person {
-    override val email = "sample data, nobody's"
     private val run = SyncRun(1, SyncRun.Status.OK, Instant.now().toString(), Instant.now().toString())
 
     private fun <T> view(name: String, of: KSerializer<T>): T =
@@ -79,6 +79,7 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
         val late = ChronoUnit.DAYS.between(Days.parse(DAY), Days.parse(Days.today()))
         copy(plans = plans.map { it.copy(date = Days.plus(it.date, late)) }, sessionPlans = sessionPlans.map { it.copy(date = Days.plus(it.date, late)) })
     }
+    override fun account(): Account = view("account", Account.serializer())
     override fun week(start: String, date: String): WeekView = view("week", WeekView.serializer())
 
     private fun nothing(): Nothing = throw Refused("This is sample data: nothing is saved.")
@@ -100,6 +101,13 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
     override fun show(section: String, on: Boolean) = nothing()
     override fun morningHrv(ms: Double, date: String) = nothing()
     override fun checkIn(answers: CheckInAnswers, date: String) = nothing()
+    override fun endDevice(id: String) = nothing()
+    override fun endOtherDevices() = nothing()
+    override fun sendConfirmCode(): String = nothing()
+    override fun confirm(id: String, code: String) = nothing()
+    override fun sendChangeCode(email: String): String = nothing()
+    override fun changeEmail(id: String, code: String, email: String) = nothing()
+    override fun deleteAccount() = nothing()
 
     override fun lastSync(): SyncRun = run
     override fun askSync(): SyncRun = run

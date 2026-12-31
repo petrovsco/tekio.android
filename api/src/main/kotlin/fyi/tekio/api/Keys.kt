@@ -19,7 +19,7 @@ interface KeyStore {
      *  a code works only on the device that asked for it. */
     var deviceKey: String?
 
-    /** The address signed in with, for the menu to print. */
+    /** The address signed in with: a half-typed form is kept for it alone. */
     var email: String?
     var asked: AskedCode?
 }
