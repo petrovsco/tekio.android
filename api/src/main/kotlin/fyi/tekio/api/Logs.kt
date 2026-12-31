@@ -110,7 +110,7 @@ fun Person.load(copy: Logs): Int {
         try {
             add(entry)
         } catch (no: Refused) {
-            throw Refused("Stopped after $i of ${missing.size}: ${no.reason}")
+            throw Refused("Stopped after $i of ${missing.size}: ${no.reason}", no.code)
         }
     }
     return missing.size

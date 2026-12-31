@@ -18,6 +18,7 @@ import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.FinishView
+import fyi.tekio.client.models.HealthConsent
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
@@ -79,6 +80,14 @@ class Sample(private val home: String = "home-plan", private val readiness: Stri
         val late = ChronoUnit.DAYS.between(Days.parse(DAY), Days.parse(Days.today()))
         copy(plans = plans.map { it.copy(date = Days.plus(it.date, late)) }, sessionPlans = sessionPlans.map { it.copy(date = Days.plus(it.date, late)) })
     }
+    // The question can be answered here, to see it: nothing is sent either way.
+    private var agreed = false
+    override fun healthConsent(): HealthConsent = view(if (agreed) "consent-given" else "consent", HealthConsent.serializer())
+    override fun agreeToHealthData(version: String): HealthConsent {
+        agreed = true
+        return healthConsent()
+    }
+    override fun withdrawHealthConsent() = nothing()
     override fun account(): Account = view("account", Account.serializer())
     override fun week(start: String, date: String): WeekView = view("week", WeekView.serializer())
 

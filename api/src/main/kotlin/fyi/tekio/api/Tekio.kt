@@ -1,5 +1,6 @@
 package fyi.tekio.api
 
+import fyi.tekio.client.apis.ConsentApi
 import fyi.tekio.client.apis.DefaultApi
 import fyi.tekio.client.apis.DefaultApi.LensGetCardioProgress
 import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
@@ -10,6 +11,7 @@ import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
 import fyi.tekio.client.models.ApiCardioPostRequest
+import fyi.tekio.client.models.ApiConsentHealthPutRequest
 import fyi.tekio.client.models.ApiDonationsPostRequest
 import fyi.tekio.client.models.ApiMobilityPostRequest
 import fyi.tekio.client.models.ApiMobilityPostRequestExercisesInner
@@ -31,6 +33,7 @@ import fyi.tekio.client.models.CardioProgressView
 import fyi.tekio.client.models.CardioView
 import fyi.tekio.client.models.CheckInAnswers
 import fyi.tekio.client.models.FinishView
+import fyi.tekio.client.models.HealthConsent
 import fyi.tekio.client.models.HomeView
 import fyi.tekio.client.models.LiftSet
 import fyi.tekio.client.models.LiftView
@@ -90,6 +93,7 @@ class Tekio(
     private val base = baseUrl.trimEnd('/')
     private val api = DefaultApi(base, http)
     private val signIn = SignInApi(base, http)
+    private val consent = ConsentApi(base, http)
 
     val signedIn: Boolean get() = keys.sessionKey != null
 
@@ -279,6 +283,10 @@ class Tekio(
     override fun askSync(): SyncRun = authed { api.apiSyncGarminPost() }
 
     override fun syncRun(id: Int): SyncRun = authed { api.apiSyncRunsIdGet(id) }
+
+    override fun healthConsent(): HealthConsent = authed { consent.apiConsentHealthGet() }
+    override fun agreeToHealthData(version: String): HealthConsent = authed { consent.apiConsentHealthPut(ApiConsentHealthPutRequest(version)) }
+    override fun withdrawHealthConsent() = authed { consent.apiConsentHealthDelete() }
 
     override fun account(): Account = authed { signIn.apiAuthV1AccountGet() }
     override fun endDevice(id: String) = authed { signIn.apiAuthV1AccountSessionsIdDelete(UUID.fromString(id)) }
