@@ -116,7 +116,7 @@ class Tekio(
     fun answerCode(code: String) {
         val question = keys.asked ?: throw Refused("That code no longer works.", "CODE_ENDED")
         val answer = answered { signIn.apiAuthV1CodesIdPost(UUID.fromString(question.id), ApiAuthV1CodesIdPostRequest(code)) }
-        keys.sessionKey = answer.sessionKey ?: throw NoAnswer(IllegalStateException("Signed in with no key."))
+        keys.sessionKey = answer.sessionKey ?: throw NoAnswer(IllegalStateException("Signed in with no key."), reached = true)
         keys.email = question.email
         keys.asked = null
     }
