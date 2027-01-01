@@ -13,11 +13,12 @@ import fyi.tekio.app.ui.App
 
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels {
-        viewModelFactory { initializer { (application as TekioApplication).run { AppModel(tekio, samplePerson(this), store) } } }
+        viewModelFactory { initializer { (application as TekioApplication).run { AppModel(tekio, passkeys, samplePerson(this), store) } } }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        (application as TekioApplication).passkeys.window = this
         // Paper in light and dark alike (SIGNAL has no dark theme yet), so the
         // bars keep dark icons whatever the system theme.
         val bars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
@@ -28,5 +29,10 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         model.opened()
+    }
+
+    override fun onDestroy() {
+        (application as TekioApplication).passkeys.run { if (window === this@MainActivity) window = null }
+        super.onDestroy()
     }
 }

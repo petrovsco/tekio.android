@@ -74,16 +74,25 @@ abstract class Screens {
         override fun write(name: String, value: String?) { if (value == null) all -= name else all[name] = value }
     }
 
+    /** The phone's passkey window, with somebody at it: what they were asked, and what they do. */
+    protected class Window(override val work: Boolean = true, override val ready: Boolean = work) : Passkeys {
+        val asked = mutableListOf<String>()
+        var person: suspend () -> String? = { """{"id":"cred-1"}""" }
+        override suspend fun use(question: String): String? = person().also { asked += "use $question" }
+        override suspend fun make(question: String): String? = person().also { asked += "make $question" }
+    }
+
     /** The app as opened, on a phone that remembers `keys`. */
-    protected fun open(keys: KeyStore = MemoryKeyStore(), sample: Person? = null, store: DeviceStore? = null): AppModel {
-        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), sample, store, io = Dispatchers.Unconfined)
+    protected fun open(keys: KeyStore = MemoryKeyStore(), sample: Person? = null, store: DeviceStore? = null, passkeys: Passkeys = Window()): AppModel {
+        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), passkeys, sample, store, io = Dispatchers.Unconfined)
         compose.setContent { App(model) }
         compose.runOnIdle { model.opened() }
         return model
     }
 
     /** The app with nobody signed in, looking around in the sample data. */
-    protected fun around(sample: Person): AppModel = open(sample = sample).also { compose.runOnIdle(it::lookAround) }
+    protected fun around(sample: Person, passkeys: Passkeys = Window()): AppModel =
+        open(sample = sample, passkeys = passkeys).also { compose.runOnIdle(it::lookAround) }
     protected fun back() = compose.activity.onBackPressedDispatcher.onBackPressed()
     protected fun shot(name: String) = compose.onRoot().captureRoboImage("build/shots/$name.png")
     protected fun answer(body: String, code: Int = 200) = server.enqueue(

@@ -2,6 +2,7 @@ package fyi.tekio.app
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import fyi.tekio.api.AskedCode
 import fyi.tekio.api.BodyMap
 import fyi.tekio.api.Days
 import fyi.tekio.api.DraftLift
@@ -25,6 +27,7 @@ import fyi.tekio.api.LogDraft
 import fyi.tekio.api.Logged
 import fyi.tekio.api.MemoryKeyStore
 import fyi.tekio.api.NoAnswer
+import fyi.tekio.api.PasskeyFault
 import fyi.tekio.api.Person
 import fyi.tekio.api.SetText
 import fyi.tekio.api.Tekio
@@ -40,12 +43,14 @@ import fyi.tekio.client.models.MuscleView
 import fyi.tekio.client.models.PlannedExercise
 import fyi.tekio.client.models.StartRows
 import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.RecordedRequest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -639,7 +644,7 @@ class ScreensTest : Screens() {
             override fun dispatch(request: RecordedRequest) =
                 MockResponse.Builder().code(if (request.url.encodedPath.startsWith("/api/auth")) 204 else 500).build()
         }
-        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), null, store, Dispatchers.Unconfined)
+        val model = AppModel(Tekio(server.url("/").toString(), keys, "A phone"), Window(), null, store, Dispatchers.Unconfined)
         assertEquals("Sled Drag", model.log.draft.lift.name)
         model.log.type(0, SetText("80", "12"))
         assertEquals("12", LogDraft.read(store.read("draft"), "someone@example.com").lift.texts.single().count)
@@ -746,6 +751,110 @@ class ScreensTest : Screens() {
         assertTrue(model.signedIn)
         assertEquals("session-1", keys.sessionKey)
         assertEquals("someone@example.com", keys.email)
+    }
+
+    /** A server that signs in and has an account to show; `code` is what it says of a new passkey. */
+    private fun letIn(passkeyAdded: Int = 200) {
+        server.dispatcher = object : mockwebserver3.Dispatcher() {
+            override fun dispatch(request: mockwebserver3.RecordedRequest): MockResponse {
+                val at = request.url.encodedPath.removePrefix("/api")
+                val body = when {
+                    at == "/auth/v1/codes" -> """{"id":"0b8f4c1e-5a0e-4c53-9d58-3c1f6d6f2a11","deviceKey":"device-1"}"""
+                    at == "/auth/v1/passkey/start" -> """{"options":{"challenge":"ch"},"deviceKey":"device-1"}"""
+                    at == "/auth/v1/account/passkeys/start" -> """{"challenge":"new"}"""
+                    at == "/auth/v1/account/passkeys" && passkeyAdded != 200 ->
+                        return MockResponse.Builder().code(passkeyAdded).body("""{"error":"The sign-in said no.","code":"EMAIL_NOT_SENT"}""").build()
+                    at == "/auth/v1/account/passkeys" -> """{"id":"p","name":"A phone"}"""
+                    at == "/auth/v1/account" -> fixture("views/account.json")
+                    at.startsWith("/auth/v1/codes/") || at == "/auth/v1/passkey" -> """{"sessionKey":"session-1"}"""
+                    at == "/view/home" -> fixture("views/home.json")
+                    at == "/start" -> fixture("views/start.json")
+                    at == "/sync/garmin" -> "null"
+                    else -> """{"userId":"u","renewalDue":false}"""
+                }
+                return MockResponse.Builder().addHeader("Content-Type", "application/json").body(body).build()
+            }
+        }
+    }
+
+    @Test fun `signing in with a passkey`() {
+        letIn()
+        val keys = MemoryKeyStore()
+        val phone = Window()
+        val kept = Kept()
+        val model = open(keys, store = kept, passkeys = phone)
+        val held = CompletableDeferred<String?>()
+        phone.person = { held.await() }
+        compose.onNodeWithContentDescription("Email").performTextInput("someone@example.com")
+        compose.onNodeWithText("Use a passkey").performClick()
+        compose.onNodeWithText("Waiting for your passkey…").assertIsNotEnabled()
+        compose.onNodeWithText("Send code").assertIsNotEnabled()
+        shot("sign-in-passkey")
+        // Closing the phone's window is no fault, and a phone with none says so.
+        held.complete(null)
+        compose.onNodeWithText("Send code").assertIsEnabled()
+        phone.person = { throw PasskeyFault(PasskeyFault.Why.HasNone) }
+        compose.onNodeWithText("Use a passkey").performClick()
+        compose.onNodeWithText("This phone has no passkey for Tekiō. Use a code from your email instead.").assertIsDisplayed()
+        shot("sign-in-passkey-none")
+        assertFalse(model.signedIn)
+
+        phone.person = { """{"id":"cred-1"}""" }
+        compose.onNodeWithText("Use a passkey").performClick()
+        compose.onNodeWithText("WHAT IS MISSING").assertExists()
+        assertEquals("""use {"challenge":"ch"}""", phone.asked.last())
+        assertEquals("session-1" to "someone@example.com", keys.sessionKey to keys.email)
+        // Whoever signs in with one is not offered one.
+        assertNull(model.offer)
+    }
+
+    @Test fun `after a code a passkey is offered, once on each phone`() {
+        letIn(passkeyAdded = 502)
+        val phone = Window()
+        val kept = Kept()
+        val model = open(MemoryKeyStore(), store = kept, passkeys = phone)
+        fun signIn() {
+            compose.onNodeWithContentDescription("Email").performTextReplacement("someone@example.com")
+            compose.onNodeWithText("Send code").performClick()
+            compose.onNodeWithContentDescription("Code").performTextInput("12345678")
+        }
+        signIn()
+        compose.onNodeWithText("Skip the code next time?").assertIsDisplayed()
+        shot("sign-in-offer")
+        phone.person = { null }
+        compose.onNodeWithText("Add a passkey").performClick()
+        phone.person = { """{"id":"cred-2"}""" }
+        compose.onNodeWithText("Add a passkey").performClick()
+        compose.onNodeWithText("The email could not be sent. Try again in a moment.").assertIsDisplayed()
+        letIn()
+        compose.onNodeWithText("Add a passkey").performClick()
+        assertEquals("""make {"challenge":"new"}""", phone.asked.last())
+        compose.onNodeWithText("WHAT IS MISSING").assertExists()
+        assertNull(model.offer)
+        compose.runOnIdle { model.signOut() }
+        signIn()
+        compose.onNodeWithText("WHAT IS MISSING").assertExists()
+    }
+
+    @Test fun `Back says not now to the passkey`() {
+        letIn()
+        val model = open(MemoryKeyStore(deviceKey = "d", asked = AskedCode("0b8f4c1e-5a0e-4c53-9d58-3c1f6d6f2a11", "someone@example.com", System.currentTimeMillis() / 1000)), store = Kept())
+        compose.onNodeWithContentDescription("Code").performTextInput("12345678")
+        compose.onNodeWithText("Not now").assertIsDisplayed()
+        compose.runOnIdle { back() }
+        compose.onNodeWithText("WHAT IS MISSING").assertExists()
+        assertTrue(model.signedIn)
+    }
+
+    @Test fun `a phone with no screen lock can use a passkey but is not offered one`() {
+        letIn()
+        val model = open(MemoryKeyStore(), store = Kept(), passkeys = Window(work = true, ready = false))
+        compose.onNodeWithText("Use a passkey").assertIsEnabled()
+        compose.onNodeWithContentDescription("Email").performTextInput("someone@example.com")
+        compose.onNodeWithText("Send code").performClick()
+        compose.onNodeWithContentDescription("Code").performTextInput("12345678")
+        compose.onNodeWithText("WHAT IS MISSING").assertExists()
+        assertNull(model.offer)
     }
 
     @Test fun `a session ended elsewhere brings the sign-in back, and leaves nothing behind`() {

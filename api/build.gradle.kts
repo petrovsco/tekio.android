@@ -21,7 +21,9 @@ val sharedDir: File = layout.buildDirectory.dir("generated/shared").get().asFile
 // as `anyOf: [object, null]` it reads right. And it reads a map whose values
 // are one of a few words as one of those words, and "1, 2 or 3" as the words
 // "1.0", "2.0" and "3.0": such a map says only that its values are strings, and
-// such a number only that it is one.
+// such a number only that it is one. And an object that may hold more than it
+// names comes out as a class that is no Kotlin: a passkey's question, which the
+// app passes on by hand (Tekio.kt).
 val nullableObjects by tasks.registering {
     val from = spec.file("openapi.json").asFile
     val to = layout.buildDirectory.file("spec/openapi.json").get().asFile
@@ -35,8 +37,10 @@ val nullableObjects by tasks.registering {
                     if (k == "additionalProperties" && v is Map<*, *>) said(v - "enum") else said(v)
                 }
                 val numbers = (all["anyOf"] as? List<*>)?.all { o -> o == mapOf("type" to "number") } == true
+                val open = "properties" in all && "additionalProperties" in all
                 val it = if (numbers) all - "anyOf" + ("type" to "number")
-                    else if (all["type"] == "number") all - "enum" else all
+                    else if (all["type"] == "number") all - "enum"
+                    else if (open) all - "additionalProperties" else all
                 val type = it["type"] as? List<*>
                 if (type == null || "null" !in type || type.none { t -> t == "object" || t == "array" }) it
                 else mapOf(

@@ -13,6 +13,7 @@ import fyi.tekio.api.Device
 import fyi.tekio.api.FinishLift
 import fyi.tekio.api.LiftNames
 import fyi.tekio.api.Logged
+import fyi.tekio.api.Passkey
 import fyi.tekio.api.Person
 import fyi.tekio.api.PlanKind
 import fyi.tekio.api.Refused
@@ -66,13 +67,14 @@ enum class Tab(val title: String) {
     Adaptations("Adaptations"), Account("My account"), Profile("Profile"), Settings("Settings"),
 }
 
-/** The sign-in screen: an address, then the code sent to it. */
+/** The sign-in screen: an address, then the code sent to it; or a passkey. */
 data class SignInState(
     val asked: AskedCode? = null,
     val busy: Busy? = null,
     val problem: SignInProblem? = null,
 ) {
-    enum class Busy { Sending, Checking }
+    /** `Passkey` while the phone's own window waits for the person. */
+    enum class Busy { Sending, Checking, Passkey }
 }
 
 /** A view the API prints, and the call that answers it. */
@@ -121,8 +123,12 @@ sealed interface Sheet {
 
     /** What changes the account (RFC 0119). A closed one is forgotten: it holds
      *  codes that were asked for. */
-    class ChangeEmail(val form: AccountForm) : Sheet
-    class DeleteAccount(val form: AccountForm) : Sheet
+    sealed class OfAccount(val form: AccountForm) : Sheet
+    class ChangeEmail(form: AccountForm) : OfAccount(form)
+    class AddPasskey(form: AccountForm) : OfAccount(form)
+    class RenamePasskey(form: AccountForm, val passkey: Passkey) : OfAccount(form)
+    class RemovePasskey(form: AccountForm, val passkey: Passkey) : OfAccount(form)
+    class DeleteAccount(form: AccountForm) : OfAccount(form)
 
     /** The week of plans of every kind (RFC 0114). */
     data object Week : Sheet
@@ -148,6 +154,7 @@ data class SyncState(val last: String? = null, val syncing: Boolean = false, val
  */
 class AppModel(
     private val tekio: Tekio,
+    private val passkeys: Passkeys,
     private val sample: Person? = null,
     private val store: DeviceStore? = null,
     private val io: CoroutineDispatcher = Dispatchers.IO,
@@ -238,6 +245,33 @@ class AppModel(
         withContext(io) { tekio.answerCode(code) }
         signIn = SignInState()
         enter(tekio)
+        offerPasskey()
+    }
+
+    /** Signs in with a passkey of this phone. Closing its window leaves the screen as it was. */
+    fun usePasskey() = signInCall(SignInState.Busy.Passkey) {
+        val said = passkeys.use(withContext(io) { tekio.askSignInPasskey() })
+        if (said == null) signIn = signIn.copy(busy = null)
+        else {
+            withContext(io) { tekio.answerPasskey(said) }
+            signIn = SignInState()
+            enter(tekio)
+        }
+    }
+
+    /** Signed in with a code, and asked about a passkey for the next time: once
+     *  on each phone, and only where it can make one. */
+    var offer by mutableStateOf<AccountForm?>(null)
+        private set
+
+    private fun offerPasskey() {
+        if (!passkeys.ready || store == null || store.read(OFFERED) != null) return
+        store.write(OFFERED, "yes")
+        offer = AccountForm(this)
+    }
+
+    fun offerSeen() {
+        offer = null
     }
 
     fun startOver() {
@@ -370,17 +404,50 @@ class AppModel(
         }
     }
 
+    /** The address the account's own codes go to. */
+    val address: String get() = viewed(Ask.Account).view?.email ?: tekio.email.orEmpty()
+
+    /** Whether this phone can use and make passkeys. */
+    val passkeysWork: Boolean get() = passkeys.work
+
+    /** Whether "Is it you?" can be answered with one of the account's own. */
+    val passkeyProves: Boolean get() = passkeysWork && !viewed(Ask.Account).view?.passkeys.isNullOrEmpty()
+
     /** One step of a form that says itself how it went. */
     internal fun <T> step(form: Any, call: (Person) -> T, failed: (Exception) -> Unit, then: (T) -> Unit) {
         val of = person ?: return
         work(form, { call(of) }, failed) { then(it) }
     }
 
-    internal fun emailChanged() {
-        log.moved(tekio.email)
-        if (sheet is Sheet.ChangeEmail) closeSheet()
-        say("Email changed. Your other devices were signed out.")
+    /** A step that the person answers at the phone's own passkey window; whether they did. */
+    internal fun passkey(
+        form: Any,
+        ask: (Person) -> String,
+        phone: suspend Passkeys.(String) -> String?,
+        answer: (Person, String) -> Unit,
+        failed: (Exception) -> Unit,
+        then: (Boolean) -> Unit,
+    ) {
+        val of = person ?: return
+        doing(form, {
+            val said = passkeys.phone(sent { ask(of) })
+            if (said != null) sent { answer(of, said) }
+            said != null
+        }, failed) { then(it) }
+    }
+
+    /** A change of the account is done: its form goes, unless another is open by now. */
+    internal fun accountChanged(form: AccountForm, said: String) {
+        // Right after the sign-in the app itself is the answer.
+        if (offer === form) return offerSeen()
+        if ((sheet as? Sheet.OfAccount)?.form === form) closeSheet()
+        say(said)
         read(Ask.Account)
+    }
+
+    internal fun emailChanged(form: AccountForm) {
+        log.moved(tekio.email)
+        accountChanged(form, "Email changed. Your other devices were signed out.")
     }
 
     /** What this phone kept for the person goes with the account. */
@@ -409,6 +476,7 @@ class AppModel(
         rows = null
         rowsFailed = false
         sheet = null
+        offer = null
         editing = emptyList()
         writing = false
         ending = null
@@ -670,11 +738,19 @@ class AppModel(
         failed: (Exception) -> Unit = {},
         done: () -> Unit = {},
         then: suspend (T) -> Unit,
+    ) = doing(kind, { sent(call) }, failed, done, then)
+
+    private fun <T> doing(
+        kind: Any,
+        call: suspend () -> T,
+        failed: (Exception) -> Unit = {},
+        done: () -> Unit = {},
+        then: suspend (T) -> Unit,
     ) {
         working[kind]?.cancel()
         working[kind] = viewModelScope.launch {
             try {
-                val answer = sent(call)
+                val answer = call()
                 done()
                 then(answer)
             } catch (e: CancellationException) {
@@ -691,6 +767,7 @@ class AppModel(
     companion object {
         const val OTHERS = "others"
         private const val FOLDED = "folded"
+        private const val OFFERED = "passkey offered"
         private const val CHECK_EVERY_MS = 5 * 60_000L
         private const val POLL_MS = 4_000L
         private const val GIVE_UP_MS = 3 * 60_000L

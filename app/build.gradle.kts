@@ -8,6 +8,11 @@ plugins {
 val appVersion = providers.gradleProperty("tekio.version").get()
 val (major, minor, patch) = appVersion.split(".").map { it.toInt() }
 
+// The test build's own key, for who has it: GitHub's secrets and the laptop that
+// installs it. The one beside the app is public, so a build signed with that one
+// is not let near anybody's passkeys (RFC 0119).
+val testKey = providers.environmentVariable("TEKIO_TEST_KEYSTORE").orNull?.let(::file)
+
 android {
     namespace = "fyi.tekio.app"
     compileSdk = 36
@@ -20,15 +25,16 @@ android {
         versionCode = major * 1_000_000 + minor * 1_000 + patch
     }
 
-    // Test builds are signed with one debug key kept beside the app, so a new
-    // build installs over the last one on the phone instead of asking for an
-    // uninstall. It signs nothing that goes to the store.
+    // Test builds are signed with one key, so a new build installs over the last
+    // one on the phone instead of asking for an uninstall. Neither key signs
+    // anything that goes to the store.
     signingConfigs {
         getByName("debug") {
-            storeFile = file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            val password = if (testKey == null) "android" else providers.environmentVariable("TEKIO_TEST_KEYSTORE_PASSWORD").get()
+            storeFile = testKey ?: file("debug.keystore")
+            storePassword = password
+            keyAlias = if (testKey == null) "androiddebugkey" else "tekio-test"
+            keyPassword = password
         }
     }
 
@@ -40,11 +46,13 @@ android {
             versionNameSuffix = "-test"
             buildConfigField("String", "API_URL", "\"https://stg-api.tekio.fyi/\"")
             buildConfigField("boolean", "STAGING", "true")
+            buildConfigField("boolean", "PASSKEYS", "${testKey != null}")
         }
         release {
             isMinifyEnabled = false
             buildConfigField("String", "API_URL", "\"https://api.tekio.fyi/\"")
             buildConfigField("boolean", "STAGING", "false")
+            buildConfigField("boolean", "PASSKEYS", "true")
         }
     }
 
@@ -96,6 +104,9 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.coroutines.android)
+    implementation(libs.credentials)
+    // What answers on a phone older than Android 14.
+    implementation(libs.credentials.play)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
     testImplementation(libs.junit)

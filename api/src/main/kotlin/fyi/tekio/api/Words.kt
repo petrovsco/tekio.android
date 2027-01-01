@@ -83,6 +83,27 @@ fun Device.words(zone: ZoneId = ZoneId.systemDefault()): String {
     return listOfNotNull(place, "signed in ${day(signedInAt)}", if (thisOne) null else "last used ${day(lastSeenAt)}").joinToString(" · ")
 }
 
+/** When a passkey was added and last used: "added 3 Dec · last used yesterday". */
+fun Passkey.words(zone: ZoneId = ZoneId.systemDefault()): String {
+    fun day(at: String) = dayAmongOthers(Instant.parse(at).atZone(zone).toLocalDate().toString(), midSentence = true)
+    return "added ${day(addedAt)} · ${lastUsedAt?.let { "last used ${day(it)}" } ?: "not used yet"}"
+}
+
+/** The phone's own no to a passkey. Closing its window is none. */
+class PasskeyFault(val why: Why, cause: Throwable? = null) : Exception("The phone said no to a passkey: $why.", cause) {
+    enum class Why {
+        /** It holds one for this account already. */
+        HasOne,
+
+        /** It holds none for Tekiō. */
+        HasNone,
+
+        /** Tekiō does not know the key this build of the app is signed with. */
+        NotThisApp,
+        Other,
+    }
+}
+
 /** Why the sign-in said no. `next` when the code in hand is worth nothing any
  *  more: ask for another one, or for another address. */
 data class SignInProblem(val text: String, val next: Next? = null) {
@@ -98,6 +119,14 @@ const val TAKEN_ALREADY = "That is your address already."
 fun signInProblem(e: Throwable, taken: String): SignInProblem {
     val trouble = SignInProblem("Tekiō's server has a problem right now. It is not your connection. Try again later.")
     if (e is NoAnswer && e.reached) return trouble
+    if (e is PasskeyFault) return SignInProblem(
+        when (e.why) {
+            PasskeyFault.Why.HasOne -> "This phone already has a passkey for your account."
+            PasskeyFault.Why.HasNone -> "This phone has no passkey for Tekiō. Use a code from your email instead."
+            PasskeyFault.Why.NotThisApp -> "Passkeys do not work in this version of the app. A code from your email still works."
+            PasskeyFault.Why.Other -> "Your phone could not do that with a passkey. A code from your email still works."
+        },
+    )
     if (e !is Refused) return SignInProblem("No answer from the server. Check your connection and try again.")
     return when (e.code) {
         "EMAIL_NOT_VALID" -> SignInProblem("That is not a full email address.")
@@ -109,6 +138,10 @@ fun signInProblem(e: Throwable, taken: String): SignInProblem {
             else -> SignInProblem("That is not the code. $left ${if (left == 1) "try" else "tries"} left.")
         }
         "CODE_ENDED" -> SignInProblem("That code no longer works. Ask for a new one.", Next.Code)
+        "PASSKEY_REFUSED" -> SignInProblem("That passkey was not accepted. Use a code from your email instead.")
+        "TOO_MANY_PASSKEYS" -> SignInProblem("An account has ten passkeys at most. Remove one first.")
+        "TOO_MANY_TRIES" -> SignInProblem("Too many tries. Use a code from your email, or wait ${waitFor(e.waitSeconds ?: 3600)}.")
+        "NAME_NOT_VALID" -> SignInProblem("A name needs a letter or a number.")
         // A refusal that names no code carries its own words.
         null -> SignInProblem(e.reason)
         else -> trouble

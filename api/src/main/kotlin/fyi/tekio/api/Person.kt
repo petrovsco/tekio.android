@@ -2,6 +2,7 @@ package fyi.tekio.api
 
 import fyi.tekio.client.models.Account
 import fyi.tekio.client.models.AccountDevicesInner
+import fyi.tekio.client.models.AccountPasskeysInner
 import fyi.tekio.client.models.AdaptationsView
 import fyi.tekio.client.models.AskFinishViewRequestLiftsInner
 import fyi.tekio.client.models.CardioProgressView
@@ -32,6 +33,9 @@ typealias FinishLift = AskFinishViewRequestLiftsInner
 
 /** A phone or a browser signed in to the account. */
 typealias Device = AccountDevicesInner
+
+/** A passkey that signs in to the account. */
+typealias Passkey = AccountPasskeysInner
 
 /** Everything the app draws, asks for or writes once somebody is signed in.
  *  [Tekio] answers it from the API; a test build's sample data from files. */
@@ -164,10 +168,11 @@ interface Person {
     /** Takes the yes back, which deletes the health data. The training stays. */
     fun withdrawHealthConsent()
 
-    // The account itself (RFC 0119). A new address and the end of it all come
-    // back as FRESH_SIGN_IN_NEEDED until the person proved lately who they are.
+    // The account itself (RFC 0119). A new address, a passkey more or less and
+    // the end of it all come back as FRESH_SIGN_IN_NEEDED until the person
+    // proved lately who they are.
 
-    /** The address that signs in, and every device signed in with it. */
+    /** The address and the passkeys that sign in, and every device signed in. */
     fun account(): Account
 
     /** Signs another device out. */
@@ -177,6 +182,19 @@ interface Person {
     /** Emails a code to the account's own address; answers what it is confirmed under. */
     fun sendConfirmCode(): String
     fun confirm(id: String, code: String)
+
+    // A passkey is asked in three steps: what to ask it with, which the phone
+    // takes as it is; the phone's own window; and its answer, sent as it is.
+
+    /** What to ask a passkey of this account with, to say "it is me". */
+    fun askPasskey(): String
+    fun confirmWithPasskey(said: String)
+
+    /** What to make a new passkey with. */
+    fun askNewPasskey(): String
+    fun addPasskey(made: String)
+    fun renamePasskey(id: String, name: String)
+    fun removePasskey(id: String)
 
     /** Emails a code to a new address; answers what the address is changed under. */
     fun sendChangeCode(email: String): String

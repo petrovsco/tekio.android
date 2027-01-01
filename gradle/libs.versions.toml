@@ -6,6 +6,7 @@ okhttp = "5.1.0"
 serialization = "1.9.0"
 coroutines = "1.10.2"
 composeBom = "2025.08.00"
+credentials = "1.6.0"
 activityCompose = "1.10.1"
 lifecycle = "2.9.2"
 junit = "4.13.2"
@@ -26,6 +27,8 @@ compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
+credentials-play = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 junit = { module = "junit:junit", version.ref = "junit" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4" }

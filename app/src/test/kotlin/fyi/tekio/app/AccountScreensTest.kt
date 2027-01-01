@@ -3,19 +3,27 @@ package fyi.tekio.app
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.hasAnySibling
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import fyi.tekio.api.MemoryKeyStore
 import fyi.tekio.api.NoAnswer
+import fyi.tekio.api.Passkey
+import fyi.tekio.api.PasskeyFault
 import fyi.tekio.api.Person
 import fyi.tekio.api.Refused
 import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.RecordedRequest
@@ -33,10 +41,10 @@ import org.robolectric.annotation.Config
 @Config(qualifiers = "w412dp-h1060dp-420dpi")
 class AccountScreensTest : Screens() {
     /** An account that notes what it was asked, and says no in the order of `noes`. */
-    private inner class Mine(on: Person = sample("home")) : Person by on {
+    private inner class Mine(on: Person = sample("home"), passkeys: Boolean = false) : Person by on {
         val asked = mutableListOf<String>()
         val noes = mutableMapOf<String, ArrayDeque<Exception>>()
-        private var account = on.account()
+        private var account = on.account().run { if (passkeys) this else copy(passkeys = emptyList()) }
         private fun <T> did(what: String, vararg with: String, answer: () -> T): T {
             asked += listOf(what, *with).joinToString(" ")
             noes[what]?.removeFirstOrNull()?.let { throw it }
@@ -51,10 +59,20 @@ class AccountScreensTest : Screens() {
         override fun sendChangeCode(email: String) = did("move", email) { "move-${asked.count { it.startsWith("move") }}" }
         override fun changeEmail(id: String, code: String, email: String) = did("change", id, code) { account = account.copy(email = email) }
         override fun deleteAccount() = did("delete") {}
+        override fun askPasskey() = did("ask") { "the account's" }
+        override fun confirmWithPasskey(said: String) = did("confirm with", said) {}
+        override fun askNewPasskey() = did("ask new") { "a new one" }
+        override fun addPasskey(made: String) = did("add", made) {
+            account = account.copy(passkeys = account.passkeys + Passkey("66666666-6666-4666-8666-666666666666", "A phone", "2026-12-30T08:00:00.000Z", null))
+        }
+        override fun renamePasskey(id: String, name: String) = did("rename", id.take(1), name) {
+            account = account.copy(passkeys = account.passkeys.map { if (it.id == id) it.copy(name = name) else it })
+        }
+        override fun removePasskey(id: String) = did("remove", id.take(1)) { account = account.copy(passkeys = account.passkeys.filter { it.id != id }) }
         val changes get() = asked.filter { it != "account" }
     }
     private fun no(code: String, tries: Int? = null) = Refused("The sign-in said no.", code, tries)
-    private fun mine(on: Mine = Mine()): AppModel = around(on).also { compose.runOnIdle { it.go(Tab.Account) } }
+    private fun mine(on: Mine = Mine(), phone: Window = Window()): AppModel = around(on, phone).also { compose.runOnIdle { it.go(Tab.Account) } }
     private val code get() = compose.onNodeWithContentDescription("Code")
     private fun askFor(address: String) {
         compose.onNodeWithText("Change email").performClick()
@@ -62,8 +80,11 @@ class AccountScreensTest : Screens() {
     }
 
     @Test fun `My account says where the codes go and what is signed in, this device first`() {
-        val model = mine()
+        val model = mine(Mine(passkeys = true))
         shot("account")
+        compose.onNodeWithText("added 3 Dec · last used yesterday").assertIsDisplayed()
+        compose.onNodeWithText("added today · not used yet").assertIsDisplayed()
+        compose.onNodeWithText("or a passkey above.", substring = true).assertIsDisplayed()
         compose.onNodeWithText("someone@example.com").assertIsDisplayed()
         compose.onNodeWithText("Sofia BG · signed in today").assertIsDisplayed()
         compose.onNodeWithText("This device").assertIsDisplayed()
@@ -103,6 +124,90 @@ class AccountScreensTest : Screens() {
         shot("account-failed")
         tap("Try again")
         compose.onNodeWithText("someone@example.com").assertIsDisplayed()
+    }
+
+    @Test fun `a passkey is added at the phone's own window, and closing it changes nothing`() {
+        val on = Mine()
+        val phone = Window()
+        mine(on, phone)
+        compose.onNodeWithText("Sign in with your finger, face or screen lock, without a code.").assertIsDisplayed()
+        tap("Add a passkey")
+        shot("account-passkey-add")
+        val add = compose.onAllNodesWithText("Add a passkey").filterToOne(hasClickAction() and hasAnySibling(hasText("Add one only", substring = true)))
+        phone.person = { null }
+        add.performClick()
+        assertEquals(listOf("ask new"), on.changes)
+        phone.person = { throw PasskeyFault(PasskeyFault.Why.HasOne) }
+        add.performClick()
+        compose.onNodeWithText("This phone already has a passkey for your account.").assertIsDisplayed()
+        shot("account-passkey-has-one")
+        phone.person = { "made" }
+        add.performClick()
+        assertEquals("add made", on.changes.last())
+        assertEquals("make a new one", phone.asked.last())
+        compose.onNodeWithText("Passkey added.").assertIsDisplayed()
+        compose.onNodeWithText("Add one only", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("added today · not used yet").assertExists()
+    }
+
+    @Test fun `whoever has a passkey shows it is them with that one first, and nothing is emailed`() {
+        val on = Mine(passkeys = true).says("remove", no("FRESH_SIGN_IN_NEEDED"))
+        val phone = Window()
+        val model = mine(on, phone)
+        compose.onNodeWithContentDescription("Remove Chrome on Windows").performScrollTo().performClick()
+        compose.onNodeWithText("Chrome on Windows will not sign you in any more.").assertIsDisplayed()
+        shot("account-passkey-remove")
+        compose.onNodeWithText("Remove it").performClick()
+        compose.onNodeWithText("Show it with your passkey, or with a code sent to your email.").assertIsDisplayed()
+        shot("account-is-it-you-passkey")
+        val held = CompletableDeferred<String?>()
+        phone.person = { held.await() }
+        compose.onNodeWithText("Use a passkey").performClick()
+        compose.onNodeWithText("Waiting for your passkey…").assertIsDisplayed()
+        compose.onNodeWithText("Email me a code").assertIsNotEnabled()
+        held.complete("picked")
+        compose.onNodeWithText("Passkey removed.").assertIsDisplayed()
+        assertEquals(listOf("remove 5", "ask", "confirm with picked", "remove 5"), on.changes)
+        assertNull(model.sheet)
+        compose.onNodeWithContentDescription("Remove Chrome on Windows").assertDoesNotExist()
+    }
+
+    @Test fun `a passkey that is not taken leaves the code by email`() {
+        val on = Mine(passkeys = true).says("move", no("FRESH_SIGN_IN_NEEDED")).says("confirm with", no("PASSKEY_REFUSED"))
+        mine(on)
+        askFor("new@example.com")
+        compose.onNodeWithText("Use a passkey").performClick()
+        compose.onNodeWithText("That passkey was not accepted. Use a code from your email instead.").assertIsDisplayed()
+        compose.onNodeWithText("Email me a code").performClick()
+        compose.onNodeWithText("We sent a code to someone@example.com.").assertIsDisplayed()
+        code.performTextInput("11111111")
+        compose.onNodeWithText("We sent a code to new@example.com.").assertIsDisplayed()
+    }
+
+    @Test fun `a passkey gets another name, which needs no proof`() {
+        val on = Mine(passkeys = true).says("rename", no("NAME_NOT_VALID"))
+        mine(on)
+        compose.onNodeWithContentDescription("Rename Chrome on Windows").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Name").assert(hasText("Chrome on Windows")).performTextReplacement(" ")
+        compose.onNodeWithText("Save").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Name").performTextReplacement("...")
+        compose.onNodeWithText("Save").performClick()
+        compose.onNodeWithText("A name needs a letter or a number.").assertIsDisplayed()
+        shot("account-passkey-rename")
+        compose.onNodeWithContentDescription("Name").run { performTextReplacement("The laptop"); performImeAction() }
+        assertEquals("rename 5 The laptop", on.changes.last())
+        compose.onNodeWithText("Renamed.").assertIsDisplayed()
+        compose.onNodeWithText("The laptop").assertExists()
+    }
+
+    @Test fun `where the phone cannot use one, they are listed and a code proves who it is`() {
+        val on = Mine(passkeys = true).says("move", no("FRESH_SIGN_IN_NEEDED"))
+        mine(on, Window(work = false))
+        compose.onNodeWithText("Add a passkey").assertDoesNotExist()
+        compose.onNodeWithText("You cannot make one here.").assertExists()
+        shot("account-passkeys-elsewhere")
+        askFor("new@example.com")
+        compose.onNodeWithText("We sent a code to someone@example.com.").assertIsDisplayed()
     }
 
     @Test fun `after a fresh sign-in a new address asks for its own code only`() {

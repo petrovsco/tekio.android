@@ -7,6 +7,7 @@ import fyi.tekio.client.apis.DefaultApi.QualityGetQualityView
 import fyi.tekio.client.apis.SignInApi
 import fyi.tekio.client.models.Account
 import fyi.tekio.client.models.AdaptationsView
+import fyi.tekio.client.models.ApiAuthV1AccountPasskeysIdPatchRequest
 import fyi.tekio.client.models.ApiAuthV1CodesIdPostRequest
 import fyi.tekio.client.models.ApiAuthV1CodesPostRequest
 import fyi.tekio.client.models.ApiBodyweightPostRequest
@@ -58,6 +59,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -118,6 +120,29 @@ class Tekio(
         val answer = answered { signIn.apiAuthV1CodesIdPost(UUID.fromString(question.id), ApiAuthV1CodesIdPostRequest(code)) }
         keys.sessionKey = answer.sessionKey ?: throw NoAnswer(IllegalStateException("Signed in with no key."), reached = true)
         keys.email = question.email
+        keys.asked = null
+    }
+
+    /** What to ask the phone for a passkey with. It names nobody: the passkey
+     *  the person picks says who they are. */
+    fun askSignInPasskey(): String {
+        val asked = answered { Wire.json.parseToJsonElement(byHand("/api/auth/v1/passkey/start") { post(NOTHING) }).jsonObject }
+        asked["deviceKey"]?.let { keys.deviceKey = it.jsonPrimitive.content }
+        return asked.getValue("options").toString()
+    }
+
+    /** Signs this phone in with what the passkey answered. */
+    fun answerPasskey(said: String) {
+        val answer = answered { Wire.json.parseToJsonElement(byHand("/api/auth/v1/passkey") { post(toSend(said)) }).jsonObject }
+        keys.sessionKey = answer["sessionKey"]?.jsonPrimitive?.content ?: throw NoAnswer(IllegalStateException("Signed in with no key."), reached = true)
+        // Whose passkey it was is asked before anything else: what the phone
+        // keeps for a person is kept under their address.
+        try {
+            keys.email = account().email
+        } catch (e: Exception) {
+            forgetSession()
+            throw e
+        }
         keys.asked = null
     }
 
@@ -296,6 +321,19 @@ class Tekio(
     override fun confirm(id: String, code: String) =
         authed { signIn.apiAuthV1AccountConfirmIdPost(UUID.fromString(id), ApiAuthV1CodesIdPostRequest(code)) }
 
+    override fun askPasskey(): String = authed { byHand("$PASSKEYS/confirm/start") { post(NOTHING) } }
+    override fun confirmWithPasskey(said: String) {
+        authed { byHand("$PASSKEYS/confirm") { post(toSend(said)) } }
+    }
+
+    override fun askNewPasskey(): String = authed { byHand("$PASSKEYS/start") { post(NOTHING) } }
+    override fun addPasskey(made: String) {
+        authed { byHand(PASSKEYS) { post(toSend(made)) } }
+    }
+    override fun renamePasskey(id: String, name: String) =
+        authed { signIn.apiAuthV1AccountPasskeysIdPatch(UUID.fromString(id), ApiAuthV1AccountPasskeysIdPatchRequest(name)) }
+    override fun removePasskey(id: String) = authed { signIn.apiAuthV1AccountPasskeysIdDelete(UUID.fromString(id)) }
+
     override fun sendChangeCode(email: String): String =
         authed { signIn.apiAuthV1AccountEmailPost(ApiAuthV1CodesPostRequest(email.trim())).id }
     override fun changeEmail(id: String, code: String, email: String) {
@@ -328,6 +366,17 @@ class Tekio(
 }
 
 private fun JsonObject.toBody() = toString().toRequestBody("application/json".toMediaType())
+
+private const val PASSKEYS = "/api/auth/v1/account/passkeys"
+private val NOTHING = ByteArray(0).toRequestBody()
+
+/** What the phone answered for a passkey, as the API takes it: it reads no
+ *  extensions, and a field that holds nothing is left out. */
+private fun toSend(said: String) =
+    JsonObject(Wire.json.parseToJsonElement(said).jsonObject.filled() + ("clientExtensionResults" to JsonObject(emptyMap()))).toBody()
+
+private fun JsonObject.filled(): JsonObject =
+    JsonObject(filterValues { it !is JsonNull }.mapValues { (_, v) -> if (v is JsonObject) v.filled() else v })
 private fun Entry.Lift.sent() = ApiWeightsPostRequest(
     date, exercise, sets, supersetId?.let(UUID::fromString),
     pattern?.let { p -> ApiWeightsPostRequest.Pattern.entries.first { it.value == p.value } },
