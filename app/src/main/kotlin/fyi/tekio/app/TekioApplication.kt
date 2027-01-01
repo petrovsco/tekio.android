@@ -8,6 +8,8 @@ import fyi.tekio.api.Tekio
 class TekioApplication : Application() {
     val tekio: Tekio by lazy { Tekio(BuildConfig.API_URL, SealedKeyStore(this), deviceName()) }
 
+    val passkeys: PhonePasskeys by lazy { PhonePasskeys(this) }
+
     /** The log form's draft and what is folded, in the app's own private storage. */
     val store: DeviceStore by lazy {
         object : DeviceStore {

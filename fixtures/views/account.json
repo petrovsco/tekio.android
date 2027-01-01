@@ -1,5 +1,9 @@
 {
   "email": "someone@example.com",
+  "passkeys": [
+    { "id": "44444444-4444-4444-8444-444444444444", "name": "An invented phone", "addedAt": "2026-12-03T08:12:00.000Z", "lastUsedAt": "2026-12-29T19:40:00.000Z" },
+    { "id": "55555555-5555-4555-8555-555555555555", "name": "Chrome on Windows", "addedAt": "2026-12-30T07:58:00.000Z", "lastUsedAt": null }
+  ],
   "devices": [
     { "id": "11111111-1111-4111-8111-111111111111", "name": "Firefox on Linux", "place": "Sofia BG", "signedInAt": "2026-12-03T08:10:00.000Z", "lastSeenAt": "2026-12-29T19:40:00.000Z", "thisOne": false },
     { "id": "22222222-2222-4222-8222-222222222222", "name": "An invented phone", "place": "Sofia BG", "signedInAt": "2026-12-30T07:55:00.000Z", "lastSeenAt": "2026-12-30T08:00:00.000Z", "thisOne": true },

@@ -91,6 +91,72 @@ class TekioTest {
         assertEquals("device-1", keys.deviceKey)
     }
 
+    /** What a phone says of a passkey, with more in it than the API reads. Invented. */
+    private val picked = """{"id":"cred-1","rawId":"cred-1","type":"public-key","authenticatorAttachment":null,
+        "clientExtensionResults":{"credProps":{"rk":true}},
+        "response":{"clientDataJSON":"c","authenticatorData":"a","signature":"s","userHandle":null}}"""
+    private val pickedAsSent = """{"id":"cred-1","rawId":"cred-1","type":"public-key","clientExtensionResults":{},
+        "response":{"clientDataJSON":"c","authenticatorData":"a","signature":"s"}}"""
+
+    @Test fun `a passkey is asked with the API's own question, and signs in whoever it belongs to`() {
+        val keys = MemoryKeyStore(asked = AskedCode(codeId, "other@example.com", now))
+        val tekio = tekio(keys)
+        answer("""{"options":{"challenge":"ch","rpId":"tekio.fyi","timeout":300000},"deviceKey":"device-1"}""")
+        assertEquals("""{"challenge":"ch","rpId":"tekio.fyi","timeout":300000}""", tekio.askSignInPasskey())
+        val asked = server.takeRequest()
+        assertEquals("POST /api/auth/v1/passkey/start", "${asked.method} ${asked.url.encodedPath}")
+        assertNull(asked.headers["Origin"])
+
+        answer("""{"sessionKey":"session-1"}""")
+        answer(javaClass.getResource("/views/account.json")!!.readText())
+        tekio.answerPasskey(picked)
+        val answered = server.takeRequest()
+        assertEquals("/api/auth/v1/passkey", answered.url.encodedPath)
+        // The device that asked is the one that answers.
+        assertEquals("device-1", answered.headers["X-Device-Key"])
+        assertEquals(Json.parseToJsonElement(pickedAsSent), sent(answered.body))
+        assertEquals("Bearer session-1", server.takeRequest().headers["Authorization"])
+        assertEquals("someone@example.com", tekio.email)
+        assertNull(tekio.asked)
+    }
+
+    @Test fun `a passkey that is refused, or whose account cannot be read, signs nobody in`() {
+        val tekio = tekio(MemoryKeyStore(deviceKey = "device-1"))
+        refuse("PASSKEY_REFUSED", 400)
+        assertEquals("PASSKEY_REFUSED", assertThrows(Refused::class.java) { tekio.answerPasskey(picked) }.code)
+        assertFalse(tekio.signedIn)
+        answer("""{"sessionKey":"session-1"}""")
+        refuse("UNAVAILABLE", 503)
+        assertThrows(NoAnswer::class.java) { tekio.answerPasskey(picked) }
+        assertFalse(tekio.signedIn)
+    }
+
+    @Test fun `the account's passkeys prove who it is, and are added, renamed and removed`() {
+        val tekio = tekio(MemoryKeyStore("session-1", "device-1"))
+        answer("""{"challenge":"ch","allowCredentials":[{"id":"cred-1","type":"public-key"}]}""")
+        assertEquals("""{"challenge":"ch","allowCredentials":[{"id":"cred-1","type":"public-key"}]}""", tekio.askPasskey())
+        answer("", 204)
+        tekio.confirmWithPasskey(picked)
+        answer("""{"challenge":"ch","rp":{"id":"tekio.fyi","name":"Tekiō"}}""")
+        assertEquals("""{"challenge":"ch","rp":{"id":"tekio.fyi","name":"Tekiō"}}""", tekio.askNewPasskey())
+        answer("""{"id":"$codeId","name":"Pixel"}""")
+        tekio.addPasskey("""{"id":"cred-2","rawId":"cred-2","type":"public-key","clientExtensionResults":{},"response":{"clientDataJSON":"c","attestationObject":"o","transports":["internal","hybrid"]}}""")
+        repeat(2) { answer("", 204) }
+        tekio.renamePasskey(codeId, "My phone")
+        tekio.removePasskey(codeId)
+        val asked = List(6) { server.takeRequest() }
+        assertEquals(
+            listOf("POST /confirm/start", "POST /confirm", "POST /start", "POST ", "PATCH /$codeId", "DELETE /$codeId"),
+            asked.map { "${it.method} ${it.url.encodedPath.removePrefix("/api/auth/v1/account/passkeys")}" },
+        )
+        assertEquals(setOf("Bearer session-1" to "device-1"), asked.map { it.headers["Authorization"] to it.headers["X-Device-Key"] }.toSet())
+        assertEquals(Json.parseToJsonElement(pickedAsSent), sent(asked[1].body))
+        assertEquals("""{"clientDataJSON":"c","attestationObject":"o","transports":["internal","hybrid"]}""", sent(asked[3].body)["response"].toString())
+        assertEquals("My phone", sent(asked[4].body)["name"]!!.jsonPrimitive.content)
+        refuse("FRESH_SIGN_IN_NEEDED", 403)
+        assertEquals("FRESH_SIGN_IN_NEEDED", assertThrows(Refused::class.java) { tekio.askNewPasskey() }.code)
+    }
+
     @Test fun `a code outlives a closed app, for as long as it works`() {
         val keys = MemoryKeyStore(asked = AskedCode(codeId, "someone@example.com", now))
         now += 599
@@ -239,6 +305,8 @@ class TekioTest {
             assertEquals("Sofia BG · signed in 3 Dec · last used yesterday", account.devices[0].words(sofia))
             assertEquals("Sofia BG · signed in today", account.devices[1].words(sofia))
             assertEquals("signed in 19 Oct · last used 2 Nov", account.devices[2].words(sofia))
+            assertEquals("added 3 Dec · last used yesterday", account.passkeys[0].words(sofia))
+            assertEquals("added today · not used yet", account.passkeys[1].words(sofia))
         } finally {
             Days.clock = LocalDateTime::now
         }
@@ -441,6 +509,10 @@ class SharedTest {
         assertEquals(Next.Code, words("CODE_ENDED").next)
         assertEquals(SignInProblem(TAKEN_MOVING, Next.Address), words("EMAIL_TAKEN"))
         assertNull(words("EMAIL_NOT_VALID").next)
+        assertEquals("Too many tries. Use a code from your email, or wait 20 minutes.", words("TOO_MANY_TRIES", wait = 1200).text)
+        // None of these is said to be the server's trouble or the connection's.
+        for (code in listOf("PASSKEY_REFUSED", "TOO_MANY_PASSKEYS", "NAME_NOT_VALID")) assertFalse("server" in words(code).text)
+        for (why in PasskeyFault.Why.entries) assertFalse("server" in signInProblem(PasskeyFault(why), TAKEN_MOVING).text)
     }
 
     @Test fun `the body map has a zone for every anchor`() {

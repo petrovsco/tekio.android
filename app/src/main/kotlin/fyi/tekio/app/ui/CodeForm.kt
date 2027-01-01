@@ -60,7 +60,7 @@ fun CodeForm(
     LaunchedEffect(question) { focus.requestFocus() }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        title?.let { Text(it, style = type(14, weight = FontWeight.Bold), modifier = Modifier.semantics { heading() }) }
+        title?.let { FormTitle(it) }
         Text(
             buildAnnotatedString {
                 append("We sent a code to ")
@@ -97,6 +97,9 @@ fun CodeForm(
         }
     }
 }
+
+@Composable
+internal fun FormTitle(text: String) = Text(text, style = type(14, weight = FontWeight.Bold), modifier = Modifier.semantics { heading() })
 
 @Composable
 internal fun Problem(problem: SignInProblem?) {

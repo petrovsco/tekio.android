@@ -43,7 +43,9 @@ fun App(model: AppModel) {
             .background(Ink.paper)
             .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)),
     ) {
+        val offer = model.offer
         when {
+            offer != null -> OfferPasskey(model, offer)
             model.signedIn -> Shell(model)
             model.deleted -> AccountDeleted(model)
             else -> SignInScreen(model)
@@ -101,6 +103,9 @@ private fun Shell(model: AppModel) {
                 Sheet.Terms -> TermsSheet(model)
                 is Sheet.HealthConsent -> HealthConsentSheet(sheet.form, model::closeSheet)
                 is Sheet.ChangeEmail -> ChangeEmailSheet(model, sheet.form)
+                is Sheet.AddPasskey -> AddPasskeySheet(model, sheet.form)
+                is Sheet.RenamePasskey -> RenamePasskeySheet(model, sheet.form, sheet.passkey)
+                is Sheet.RemovePasskey -> RemovePasskeySheet(model, sheet.form, sheet.passkey)
                 is Sheet.DeleteAccount -> DeleteAccountSheet(model, sheet.form)
                 Sheet.Week -> WeekSheet(model, tab.adds)
                 is Sheet.Lift -> PlanSheet(model, sheet)

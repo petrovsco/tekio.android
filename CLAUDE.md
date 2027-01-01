@@ -54,6 +54,11 @@ Keystore ([SealedKeyStore.kt](app/src/main/kotlin/fyi/tekio/app/SealedKeyStore.k
   deletion is asked for first; `FRESH_SIGN_IN_NEEDED` brings up "Is it you?", and
   the right code there runs the same change again (`AccountForm.kt`).
 - **A renewed key is kept before it is used.** The old one works until then.
+- **A passkey's question and answer pass through as they are** ([Passkeys.kt](app/src/main/kotlin/fyi/tekio/app/Passkeys.kt)):
+  the API writes the one, Android's Credential Manager the other, and nothing here
+  reads them. A passkey is `tekio.fyi`'s, so Android gives it only to an app whose
+  key `https://tekio.fyi/.well-known/assetlinks.json` names (`petrovsco/tekio.site`),
+  and the API takes it only from a key in its `SIGNIN_ANDROID_KEYS`.
 - A request must never carry `Origin` or `Sec-Fetch-Site`: the API would take the
   app for a browser and answer with a cookie.
 
@@ -73,8 +78,14 @@ be done again. The words are the API's, never the phone's.
 | debug, "the test build" | `fyi.tekio.app.test` | staging, **which shares its database with production** |
 | release | `fyi.tekio.app` | `https://api.tekio.fyi` |
 
-The key in `app/debug.keystore` signs only test builds and is no secret. The
-release is signed with a key that never enters this repository.
+The test build's own key is a GitHub secret (`TEST_KEYSTORE`, base64, with
+`TEST_KEYSTORE_PASSWORD`; the alias is `tekio-test`), and Gradle takes it from
+`TEKIO_TEST_KEYSTORE`, a path, and `TEKIO_TEST_KEYSTORE_PASSWORD`. Without it a
+test build is signed with `app/debug.keystore`, which is public: **that key is
+never named in `assetlinks.json` or `SIGNIN_ANDROID_KEYS`**, or anybody could sign
+an app that is handed people's passkeys, so such a build offers none
+(`BuildConfig.PASSKEYS`). The release is signed with a key that never enters this
+repository.
 
 ## Checks
 

@@ -2,8 +2,8 @@ name: Android
 
 # The app's tests, pictures of every screen, and a test build to install on a
 # phone. The test build is `fyi.tekio.app.test`: it talks to staging and is
-# signed with the test key in app/, so one build installs over the last. The
-# build for the store is signed with a key that lives outside this repository.
+# always signed with one key, so one build installs over the last. The build for
+# the store is signed with a key that lives outside this repository.
 
 on:
   push:
@@ -38,7 +38,19 @@ jobs:
       - name: Test
         run: ./gradlew :api:test :app:testDebugUnitTest
 
+      # The test build's own key is a secret, and only a build signed with it may
+      # use passkeys. Without the secret the public key in app/ signs it.
+      - name: Take the test build's key
+        env:
+          KEYSTORE: ${{ secrets.TEST_KEYSTORE }}
+        run: |
+          [ -n "$KEYSTORE" ] || { echo "::notice::Signed with the public test key, so without passkeys."; exit 0; }
+          base64 -d <<<"$KEYSTORE" > "$RUNNER_TEMP/test.keystore"
+          echo "TEKIO_TEST_KEYSTORE=$RUNNER_TEMP/test.keystore" >> "$GITHUB_ENV"
+
       - name: Build
+        env:
+          TEKIO_TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
         run: ./gradlew :app:assembleDebug :app:lintDebug
 
       - uses: actions/upload-artifact@v4

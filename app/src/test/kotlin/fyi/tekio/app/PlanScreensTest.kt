@@ -77,7 +77,7 @@ class PlanScreensTest : Screens() {
 
     @Test fun `a folded card says what it holds, and stays folded on this phone`() {
         val store = Kept()
-        fun opened() = AppModel(Tekio(server.url("/").toString(), MemoryKeyStore(), "A phone"), Log(), store, Dispatchers.Unconfined)
+        fun opened() = AppModel(Tekio(server.url("/").toString(), MemoryKeyStore(), "A phone"), Window(), Log(), store, Dispatchers.Unconfined)
         val model = opened()
         compose.setContent { App(model) }
         compose.runOnIdle { model.opened(); model.lookAround(); model.go(Tab.Weights) }
